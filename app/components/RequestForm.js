@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // Where submissions go.
 // 1) Create a free form at formspree.io using devgio2026@gmail.com and paste its id below (the part after /f/).
@@ -47,7 +47,15 @@ const Input = ({ name, label, type = "text", required, hint, wide, ...r }) => (
 export default function RequestForm() {
   const [type, setType] = useState("");
   const [status, setStatus] = useState("idle"); // idle | sending | sent | opened | error
+  const [dirty, setDirty] = useState(false);
   const extras = TYPES[type] || [];
+
+  useEffect(() => {
+    if (!dirty || status === "sent" || status === "opened") return;
+    const warn = (e) => { e.preventDefault(); e.returnValue = ""; };
+    addEventListener("beforeunload", warn);
+    return () => removeEventListener("beforeunload", warn);
+  }, [dirty, status]);
 
   async function submit(e) {
     e.preventDefault();
@@ -83,15 +91,15 @@ export default function RequestForm() {
   );
 
   return (
-    <form className="form" onSubmit={submit}>
+    <form className="form" onSubmit={submit} onChange={() => setDirty(true)}>
       <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
       <fieldset>
         <legend>About you</legend>
         <div className="grid">
           <Input name="name" label="Your name" required autoComplete="name" />
-          <Input name="business" label="Business or project name" />
-          <Input name="email" label="Email" type="email" required autoComplete="email" />
+          <Input name="business" label="Business or project name" autoComplete="organization" />
+          <Input name="email" label="Email" type="email" required autoComplete="email" spellCheck={false} inputMode="email" />
           <Input name="phone" label="Phone" type="tel" autoComplete="tel" />
           <Select name="contact_by" label="Best way to reach you" options={CONTACT} />
         </div>
@@ -133,13 +141,13 @@ export default function RequestForm() {
         <div className="grid">
           <Input name="examples" label="Websites you like" hint="Paste links, one per line or separated by commas" wide />
           <label className="fld wide">Describe what you have in mind
-            <textarea name="details" placeholder="What does your business do, and who is the website for?" />
+            <textarea name="details" placeholder="What does your business do, and who is the website for…" />
           </label>
         </div>
       </fieldset>
 
       <div className="send">
-        <button className="cta" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send my request"}</button>
+        <button className="cta" type="submit" disabled={status === "sending"}>{status === "sending" && <span className="spin" aria-hidden="true" />}Send my request</button>
         <p className={`status${status === "error" ? " err" : ""}`} role="status" aria-live="polite">
           {status === "opened" && "Your email app should open with the request ready to send."}
           {status === "error" && `That did not send. Please try again, or email ${TO}.`}

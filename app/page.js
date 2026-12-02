@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Work from "./components/Work";
 
-// Replace each href with the live link of the project, and edit the notes as you like.
+// The first project is real; the other two are samples. Replace freely.
 const projects = [
   { name: "VYRA Nexus", hue: 14, note: "A social-network-style platform with profiles, posts and community spaces, built from a design prototype for a client in Puerto Rico.", meta: "Web app, 2026", href: "#" },
   { name: "Maris Studio", hue: 330, note: "A website for a nail studio, made to show their services and work clearly on a phone.", meta: "Website", href: "#" },
@@ -37,6 +37,7 @@ function Line({ text, start }) {
 export default function Home() {
   return (
     <>
+      <a className="skip" href="#work">Skip to content</a>
       <div className="progress" aria-hidden="true" />
       <header className="bar wrap">
         <a href="#top">Geovany Cardoza</a>
