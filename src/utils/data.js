@@ -176,6 +176,7 @@ export const services = [
 
 export const education = [
   { title: "Certificate in Full-Stack Web Development", place: "Penn LPS Coding Boot Camp, University of Pennsylvania", year: "2020" },
+  { title: "The Web Developer Bootcamp (online course, 47 hours)", place: "Udemy, taught by Colt Steele", year: "2020" },
   { title: "PC Repair and Maintenance", place: "ICPR Junior College, Mayagüez, Puerto Rico", year: "2011" },
 ];
 
@@ -195,6 +196,19 @@ export const certifications = [
     summary:
       "An intensive full stack program built on the MERN stack. It shows I can build a web application end to end: the interface, the server, the database and the deployment.",
     covers: ["HTML, CSS and JavaScript", "React", "Node.js and Express", "MongoDB and MySQL", "REST APIs", "Git and teamwork"],
+  },
+  {
+    kind: "training",
+    name: "The Web Developer Bootcamp",
+    badge: "47h",
+    issuer: "Udemy, taught by Colt Steele",
+    year: "2020",
+    verb: "Completed",
+    url: "https://www.udemy.com",
+    verify: "https://www.udemy.com/certificate/UC-c31b4994-3478-4f49-8f25-f9ade037f53d/",
+    summary:
+      "A 47-hour online web development course I finished before the Penn boot camp, covering the front end, the back end and databases.",
+    covers: ["HTML and CSS", "JavaScript", "Node.js and Express", "MongoDB", "REST"],
   },
   {
     kind: "certification",

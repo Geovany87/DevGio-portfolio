@@ -36,7 +36,7 @@ export default function Resume() {
         ))}
       </section>
 
-      <section aria-labelledby="edu-title">
+      <section className="edu" aria-labelledby="edu-title">
         <h2 id="edu-title">Education</h2>
         {education.map((e) => (
           <div className="entry" key={e.title}>
