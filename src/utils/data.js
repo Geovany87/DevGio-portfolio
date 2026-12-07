@@ -7,11 +7,13 @@ export const profile = {
   email: "devgio2026@gmail.com",
   github: "https://github.com/Geovany87",
   linkedin: "https://www.linkedin.com/in/geovany-cardoza-b4b251317",
-  photo: "/images/geovany.jpg",
+  photo: "/images/geovany.jpg", // used for search engines and link previews
+  photo400: "/images/geovany-400.webp",
+  photo756: "/images/geovany-756.webp",
   resume: "/Geovany-Cardoza-Resume.pdf",
 };
 
-// Each project: the image opens the live site, and the repo link opens its GitHub repository.
+// Each project: `image` is the base name of two WebP files (-720 and -1280 wide). The image opens the live site, and the repo link opens its GitHub repository.
 export const projects = [
   {
     slug: "maris",
@@ -28,21 +30,21 @@ export const projects = [
     stack: ["Next.js 16", "React 19", "Vercel Blob", "PWA", "CSS Grid"],
     live: "https://www.marisnailstudio.com/",
     repo: "https://github.com/Geovany87/marisstudio",
-    image: "/images/maris-poster.jpg",
+    image: "/images/maris-poster",
     imageAlt: "Maris Nails Studio home page: the headline “Uñas hechas con calma y al detalle” next to a photo of a manicure",
     media: [
       {
         label: "Admin panel walkthrough",
         src: "/videos/maris-walkthrough.mp4",
         ratio: "2 / 1",
-        poster: "/images/maris-poster.jpg",
+        poster: "/images/maris-poster-1280.webp",
         shape: "wide",
         note: "The owner signs in and edits the home page, business details, services and gallery.",
       },
       {
         label: "Phone scroll-through",
         src: "/videos/maris-scroll.mp4",
-        poster: "/images/maris-mobile.jpg",
+        poster: "/images/maris-mobile.webp",
         shape: "tall",
         note: "The live site at 390 px wide, with the booking bar fixed at the bottom.",
       },
@@ -63,13 +65,13 @@ export const projects = [
     stack: ["Next.js 16", "React 19", "Vercel Blob", "JSON-LD", "PWA"],
     live: "https://blooming-grace-site.vercel.app/",
     repo: "https://github.com/Geovany87/blooming-grace-site",
-    image: "/images/blooming-desktop.jpg",
+    image: "/images/blooming-desktop",
     imageAlt: "Blooming Grace Studio home page: gold headline on dark blue, beside a photo of the studio's sign",
     media: [
       {
         label: "Phone scroll-through",
         src: "/videos/blooming-scroll.mp4",
-        poster: "/images/blooming-mobile.jpg",
+        poster: "/images/blooming-mobile.webp",
         shape: "tall",
         note: "The live site at 390 px wide: hero, services and promotions.",
       },
@@ -90,21 +92,21 @@ export const projects = [
     stack: ["Next.js 16", "React 19", "Three.js", "GSAP", "Paper.js", "Vercel Blob", "PWA"],
     live: "https://blessed-bakes-site.vercel.app/",
     repo: "https://github.com/Geovany87/blessed-bakes-site",
-    image: "/images/blessed-desktop.jpg",
+    image: "/images/blessed-desktop",
     imageAlt: "Blessed Bakes home page: the headline “Sweet treats for every craving” beside a 3D chocolate-dipped strawberry",
     media: [
       {
         label: "Laptop scroll-through",
         src: "/videos/blessed-walkthrough.mp4",
         ratio: "16 / 10",
-        poster: "/images/blessed-desktop.jpg",
+        poster: "/images/blessed-desktop-1280.webp",
         shape: "wide",
         note: "The 3D hero turning with the scroll, then the menu with an animation for each treat.",
       },
       {
         label: "Phone scroll-through",
         src: "/videos/blessed-scroll.mp4",
-        poster: "/images/blessed-mobile.jpg",
+        poster: "/images/blessed-mobile.webp",
         shape: "tall",
         note: "The live site at 390 px wide, with the quick order bar at the bottom.",
       },
@@ -125,7 +127,7 @@ export const projects = [
     stack: ["React 19", "Vite", "React Router", "Three.js", "Paper.js"],
     live: "/",
     repo: "https://github.com/Geovany87/geovany-portfolio",
-    image: "/images/portfolio-desktop.jpg",
+    image: "/images/portfolio-desktop",
     imageAlt: "This portfolio's About page: a portrait made of dots beside the headline",
     media: [],
   },
@@ -166,7 +168,7 @@ export const certifications = ["CompTIA A+"];
 
 export const experience = [
   {
-    title: "Founder and web developer, Genticore",
+    title: "Independent web developer",
     place: "Philadelphia, PA",
     when: "2022 to now",
     points: [

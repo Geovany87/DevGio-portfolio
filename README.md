@@ -4,6 +4,9 @@
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-0.187-000000?logo=threedotjs&logoColor=white)
 ![Paper.js](https://img.shields.io/badge/Paper.js-0.17-5A9E4B)
+![Motion](https://img.shields.io/badge/Motion-15-FFF312?logo=framer&logoColor=black)
+![Vitest](https://img.shields.io/badge/tested%20with-Vitest-6E9F18?logo=vitest&logoColor=white)
+![Lighthouse](https://img.shields.io/badge/Lighthouse-SEO%20100%20%C2%B7%20A11y%20100-F44B21?logo=lighthouse&logoColor=white)
 
 ## Description
 
@@ -17,8 +20,10 @@ My portfolio as a full stack developer. It is a React single-page application bu
   - Simulating a row of springs in Paper.js and redrawing only while something moves.
   - Loading heavy libraries with `import()` so the page text arrives first.
   - Routing with React Router, so sections change without a page reload.
+  - Prerendering every route to static HTML at build time, so search engines and slow phones get the full page before any JavaScript runs.
+  - Testing a React form with Vitest and Testing Library, and running lint, tests and the build on every push with GitHub Actions.
 
-![The About page: a portrait made of dots beside the headline](public/images/portfolio-desktop.jpg)
+![The About page: a portrait made of dots beside the headline](public/og-image.jpg)
 
 ## Table of Contents
 
@@ -27,6 +32,8 @@ My portfolio as a full stack developer. It is a React single-page application bu
 - [Installation](#installation)
 - [Usage](#usage)
 - [Project Structure](#project-structure)
+- [Tests and Quality](#tests-and-quality)
+- [SEO](#seo)
 - [Projects Shown](#projects-shown)
 - [Deployment](#deployment)
 - [Credits](#credits)
@@ -47,7 +54,7 @@ SO THAT I can assess whether they're a good candidate for an open position
 | --- | --- |
 | A header, a section for content and a footer | `App.jsx`: `Header`, `<Outlet />`, `Footer` |
 | The developer's name and navigation with About Me, Portfolio, Contact and Resume, with the current section highlighted | `Header.jsx` and `Navigation.jsx`. The current link is bold, and the Paper.js line rises under it. |
-| Clicking a title loads that section without a page reload | React Router routes in `main.jsx` |
+| Clicking a title loads that section without a page reload | React Router routes in `routes.jsx` |
 | About Me is the default section on first load | the index route `/` |
 | About Me has a recent photo and a short bio | `pages/About.jsx` |
 | Portfolio shows titled images of applications, linking to the deployed app and its GitHub repo | `pages/Portfolio.jsx` and `components/Project.jsx` |
@@ -72,13 +79,18 @@ Open http://localhost:5173.
 
 ## Usage
 
-- `npm run dev` starts the development server.
-- `npm run build` builds the site into `dist/`.
-- `npm run preview` serves the built site at http://localhost:4173.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server at http://localhost:5173 |
+| `npm run build` | Builds the site into `dist/`, prerenders every route and writes the sitemap |
+| `npm run preview` | Serves the built site at http://localhost:4173 |
+| `npm run lint` | Checks the code with ESLint |
+| `npm test` | Runs the Vitest tests |
+| `npm run check` | Lint, tests and build, the same steps CI runs |
 
 To change any text, project or link, edit `src/utils/data.js`. Colors and fonts are at the top of `src/index.css`.
 
-To add a project, add an object to the `projects` array in `data.js`, then put its screenshot in `public/images/` and any videos in `public/videos/`.
+To add a project, add an object to the `projects` array in `data.js`, then put its screenshot in `public/images/` as two WebP files (`name-720.webp` and `name-1280.webp`) and any videos in `public/videos/`. `npm test` checks that every file a project points to exists.
 
 To update the resume PDF, edit the resume data, open `/resume` in Chrome, print it, and choose **Save as PDF**. Save the file as `public/Geovany-Cardoza-Resume.pdf`.
 
@@ -89,6 +101,10 @@ public/
   images/                 Photo and project screenshots
   videos/                 Project recordings (H.264, no audio)
   Geovany-Cardoza-Resume.pdf
+  og-image.jpg            Picture shown when the site is shared (1200 x 630)
+scripts/
+  prerender.mjs           Writes each route as HTML, plus sitemap.xml and robots.txt
+.github/workflows/ci.yml  Lint, test and build on every push
 src/
   components/
     Header.jsx            Name and navigation, on every page
@@ -106,11 +122,35 @@ src/
   utils/
     data.js               Every word and link on the site
     helpers.js            Email check and reduced-motion check
+    seo.js                Titles, descriptions and structured data for each route
     three-lite.js         Only the Three.js parts that are used
-  App.jsx                 Header, content, footer
-  main.jsx                Routes
+  test/setup.js           Test setup
+  App.jsx                 Header, content, footer, and the section transition
+  routes.jsx              The routes, shared by the browser and the prerender
+  main.jsx                Starts React in the browser
+  entry-server.jsx        Renders a route to HTML at build time
   index.css               Mobile-first styles (600, 900 and 1200 px steps)
 ```
+
+## Tests and Quality
+
+- **ESLint** with the React Hooks rules (`npm run lint`).
+- **Vitest and Testing Library** (`npm test`):
+  - the email check;
+  - the contact form: required fields, email format, focus on the first error, and the email it opens;
+  - project data: every image, video and poster exists, and every repo link points to GitHub;
+  - SEO data: every route has a title of 60 characters or fewer and a description of 70 to 170.
+- **GitHub Actions** runs lint, tests and the build on every push and pull request.
+- **Lighthouse** (mobile): 100 for accessibility, best practices and SEO on every page; performance 91 to 98. No layout shift.
+- Tested by hand at 320, 390, 768 and 1366 px wide, with no sideways scrolling and no tap target under 44 px.
+
+## SEO
+
+- Every route is real HTML at build time, with its own title, description and canonical link.
+- Open Graph and Twitter tags, with a 1200 x 630 preview image.
+- JSON-LD structured data: a `Person` (linked to GitHub and LinkedIn, alumnus of the University of Pennsylvania), the `WebSite`, and a `ProfilePage` on the home page.
+- `sitemap.xml` and `robots.txt`, and a real 404 page that asks search engines not to index it.
+- Responsive WebP images, preloaded fonts, and Three.js and Paper.js loaded after the page text.
 
 ## Projects Shown
 
@@ -123,13 +163,15 @@ src/
 
 ## Deployment
 
-- **Vercel:** import the repository. Vercel detects Vite, and `vercel.json` sends every route to `index.html`.
-- **Netlify:** build command `npm run build`, publish directory `dist`. `public/_redirects` does the same job as `vercel.json`.
+- **Vercel:** import the repository. `vercel.json` sets the build and serves `/portfolio` from `portfolio.html` (`cleanUrls`).
+- **Netlify:** build command `npm run build`, publish directory `dist`.
+- **Site address:** set the environment variable `VITE_SITE_URL` to the final address (for example `https://geovanycardoza.com`). Canonical links, the sitemap and link previews use it. Without it they use `https://geovany-portfolio.vercel.app`.
 
 ## Credits
 
 - Brief and curriculum: Penn LPS Coding Boot Camp, University of Pennsylvania.
-- [React](https://react.dev/), [React Router](https://reactrouter.com/), [Vite](https://vite.dev/), [Three.js](https://threejs.org/) and [Paper.js](http://paperjs.org/).
+- [React](https://react.dev/), [React Router](https://reactrouter.com/), [Vite](https://vite.dev/), [Three.js](https://threejs.org/), [Paper.js](http://paperjs.org/) and [Motion](https://motion.dev/).
+- Testing: [Vitest](https://vitest.dev/) and [Testing Library](https://testing-library.com/).
 - Fonts: [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) and [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), self-hosted through [Fontsource](https://fontsource.org/).
 
 ## License

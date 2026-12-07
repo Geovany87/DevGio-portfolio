@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 
 // One project. The boot camp brief uses a single Project component, repeated for each piece of work:
 // a titled image that opens the deployed app, plus a link to its GitHub repository.
-export default function Project({ project }) {
+// `first` marks the project at the top of the page: its image is the first thing seen, so it loads
+// right away instead of waiting to be scrolled into view.
+export default function Project({ project, first = false }) {
   const { slug, title, status, summary, built, stack, live, repo, image, imageAlt, media } = project;
   const external = live.startsWith("http");
   const linkProps = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
@@ -15,7 +17,13 @@ export default function Project({ project }) {
     <article className="project" id={slug} aria-labelledby={`${slug}-title`}>
       {go(
         { className: "project-shot", "aria-label": `Open ${title}${external ? " (new tab)" : ""}` },
-        <img src={image} alt={imageAlt} width="1440" height="900" loading="lazy" decoding="async" />
+        <img
+          src={`${image}-1280.webp`}
+          srcSet={`${image}-720.webp 720w, ${image}-1280.webp 1280w`}
+          sizes="(min-width: 1200px) 640px, (min-width: 900px) 52vw, calc(100vw - 40px)"
+          alt={imageAlt} width="1280" height="800"
+          loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : "auto"} decoding="async"
+        />
       )}
 
       <div className="project-body">

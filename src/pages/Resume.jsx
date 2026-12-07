@@ -5,7 +5,8 @@ export default function Resume() {
   return (
     <div className="wrap page resume">
       <header className="page-head">
-        <h1><span className="screen-only">Resume</span><span className="print-only">{profile.name}</span></h1>
+        <p className="print-only print-name" aria-hidden="true">{profile.name}</p>
+        <h1 className="screen-only">Resume</h1>
         <p className="print-only contact-line">{profile.city}, {profile.email}, github.com/Geovany87, linkedin.com/in/geovany-cardoza-b4b251317</p>
         <p className="lead">Full stack developer with an IT support background, trained at the University of Pennsylvania.</p>
         <p><a className="btn" href={profile.resume} download><DownloadIcon /> Download my resume (PDF)</a></p>

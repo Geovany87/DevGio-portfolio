@@ -6,7 +6,7 @@ export default function About() {
   return (
     <>
       <section className="hero wrap" aria-labelledby="hero-title">
-        <PortraitField src={profile.photo} alt="Portrait of Geovany Cardoza, drawn in dots that move away from your pointer" />
+        <PortraitField src={profile.photo756} alt="Portrait of Geovany Cardoza, drawn in dots that move away from your pointer" />
         <div className="hero-copy">
           <h1 id="hero-title">I build websites that small businesses run themselves.</h1>
           <p className="lead">
@@ -21,7 +21,7 @@ export default function About() {
       </section>
 
       <section className="bio wrap" aria-labelledby="bio-title">
-        <img className="bio-photo" src={profile.photo} alt="Geovany Cardoza in a dark suit and tie, black-and-white portrait" width="756" height="781" loading="lazy" />
+        <img className="bio-photo" src={profile.photo400} srcSet={`${profile.photo400} 400w, ${profile.photo756} 756w`} sizes="(min-width: 900px) 220px, 160px" alt="Geovany Cardoza in a dark suit and tie, black-and-white portrait" width="756" height="781" loading="lazy" />
         <div className="bio-text">
           <h2 id="bio-title">About me</h2>
           <p>

@@ -1,34 +1,20 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/instrument-sans";
 import "./index.css";
+import { routes } from "./routes.jsx";
 
-import App from "./App.jsx";
-import About from "./pages/About.jsx";
-import Portfolio from "./pages/Portfolio.jsx";
-import Contact from "./pages/Contact.jsx";
-import Resume from "./pages/Resume.jsx";
-import NotFound from "./pages/NotFound.jsx";
-
-// About is the index route, so it is the section shown on first load.
-const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <App />,
-    errorElement: <NotFound />,
-    children: [
-      { index: true, element: <About /> },
-      { path: "portfolio", element: <Portfolio /> },
-      { path: "contact", element: <Contact /> },
-      { path: "resume", element: <Resume /> },
-    ],
-  },
-]);
-
-createRoot(document.getElementById("root")).render(
+const router = createBrowserRouter(routes);
+const root = document.getElementById("root");
+const app = (
   <StrictMode>
     <RouterProvider router={router} />
   </StrictMode>
 );
+
+// Built pages arrive as finished HTML (see scripts/prerender.mjs), so React attaches to it instead of
+// drawing the page again. In development the page starts empty and React draws it.
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);

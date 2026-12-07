@@ -64,7 +64,10 @@ export default function Navigation() {
       const xAt = (i) => 4 + (i / (POINTS - 1)) * (width - 8);
 
       function layout() {
-        width = canvas.current.clientWidth;
+        // Measure the box around the canvas: Paper.js gives the canvas itself a fixed pixel width.
+        const w = canvas.current?.parentElement.clientWidth || 0;
+        if (w <= 0) return;
+        width = w;
         scope.view.viewSize = new scope.Size(width, HEIGHT);
         line.removeSegments();
         for (let i = 0; i < POINTS; i++) {
@@ -154,7 +157,6 @@ export default function Navigation() {
 
     return () => { cancelled = true; teardown(); };
     // The scene is built once; route changes go through api.current.moveTo below.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => { api.current?.moveTo(targetX()); });
@@ -168,7 +170,9 @@ export default function Navigation() {
           </li>
         ))}
       </ul>
-      <canvas ref={canvas} className="nav-line" height={HEIGHT} aria-hidden="true" />
+      <div className="nav-line-box">
+        <canvas ref={canvas} className="nav-line" height={HEIGHT} aria-hidden="true" />
+      </div>
     </nav>
   );
 }

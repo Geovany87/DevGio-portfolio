@@ -5,5 +5,12 @@ import react from "@vitejs/plugin-react";
 // after the text of the page.
 export default defineConfig({
   plugins: [react()],
+  // Multi-page: every route is its own prerendered HTML file, and unknown paths are 404s, not the home page.
+  appType: "mpa",
   build: { chunkSizeWarningLimit: 600 },
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.js"],
+    css: false,
+  },
 });

@@ -12,7 +12,7 @@ export default function Portfolio() {
         </p>
       </header>
       <div className="projects">
-        {projects.map((p) => <Project key={p.slug} project={p} />)}
+        {projects.map((p, i) => <Project key={p.slug} project={p} first={i === 0} />)}
       </div>
     </div>
   );
