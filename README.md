@@ -34,6 +34,7 @@ My portfolio as a full stack developer. It is a React single-page application bu
 - [Project Structure](#project-structure)
 - [Tests and Quality](#tests-and-quality)
 - [SEO](#seo)
+- [Logo](#logo)
 - [Projects Shown](#projects-shown)
 - [Deployment](#deployment)
 - [Credits](#credits)
@@ -102,6 +103,7 @@ public/
   videos/                 Project recordings (H.264, no audio)
   Geovany-Cardoza-Resume.pdf
   og-image.jpg            Picture shown when the site is shared (1200 x 630)
+  brand/                  Logo files: SVG for the web, PNG for profiles and slides
 scripts/
   prerender.mjs           Writes each route as HTML, plus sitemap.xml and robots.txt
 .github/workflows/ci.yml  Lint, test and build on every push
@@ -113,6 +115,7 @@ src/
     Footer.jsx            GitHub, LinkedIn and email, on every page
     PortraitField.jsx     The Three.js portrait on the About page
     Icons.jsx             Inline SVG icons
+    Logo.jsx              The logo mark, in its line and dots versions
   pages/
     About.jsx             Bio, photo, and what the boot camp taught
     Portfolio.jsx
@@ -151,6 +154,20 @@ src/
 - JSON-LD structured data: a `Person` (linked to GitHub and LinkedIn, alumnus of the University of Pennsylvania), the `WebSite`, and a `ProfilePage` on the home page.
 - `sitemap.xml` and `robots.txt`, and a real 404 page that asks search engines not to index it.
 - Responsive WebP images, preloaded fonts, and Three.js and Paper.js loaded after the page text.
+
+## Logo
+
+<img src="public/brand/logo-dots.svg" alt="The logo's large version: eight dots on a 3 by 3 grid joined by one line into a G, ending on a blue centre dot" width="120"> <img src="public/brand/logo.svg" alt="The logo: a single thick stroke drawing a G that ends on a blue dot" width="120">
+
+One stroke on a 3 x 3 grid draws a **G**. Its first three sides are a **C**, for Cardoza. The stroke ends on the centre point, in the site's one accent color, the same dot that marks the current section in the navigation. The idea comes from the site itself: the dots of the portrait joined into one line, the way separate parts of a business are connected into one working website.
+
+| Version | Use it for | File |
+| --- | --- | --- |
+| Line mark | Header, small sizes, anything under 64 px | `public/brand/logo.svg`, `logo-light.svg` for dark backgrounds |
+| Dots mark | Large sizes only: slides, profile banners, print | `public/brand/logo-dots.svg` |
+| App icon | Favicon, GitHub and LinkedIn avatar, phone home screen | `public/favicon.svg`, `public/brand/icon-512.png` |
+
+Colors: ink `#0E1B3D`, accent `#3048E0` (`#6F86FF` on dark), paper `#F3F4F1`. The mark also works in one color, without the accent dot. Keep clear space around it equal to the dot's width, and do not stretch, rotate or outline it.
 
 ## Projects Shown
 

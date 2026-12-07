@@ -57,8 +57,9 @@ main:focus { outline: none; }
 
 /* Header and navigation */
 .header { padding-top: 18px; }
-.header-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.brand { font: 700 1.2rem/1.2 var(--display); color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.header-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 700 1.2rem/1.2 var(--display); color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.brand-mark { flex: none; width: 28px; height: 28px; }
 .brand-role { color: var(--slate); font-size: 0.95rem; }
 
 .nav { position: relative; margin-top: 8px; }
