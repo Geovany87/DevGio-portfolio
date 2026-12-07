@@ -34,6 +34,7 @@ export const projects = [
       {
         label: "Admin panel walkthrough",
         src: "/videos/maris-walkthrough.mp4",
+        ratio: "2 / 1",
         poster: "/images/maris-poster.jpg",
         shape: "wide",
         note: "The owner signs in and edits the home page, business details, services and gallery.",
@@ -75,6 +76,41 @@ export const projects = [
     ],
   },
   {
+    slug: "blessed",
+    title: "Blessed Bakes",
+    status: "Live on Vercel, in English and Spanish",
+    summary:
+      "A bilingual website and installable app for a home treat maker in Philadelphia. Customers browse chocolate-covered strawberries, cakesicles and cake pops with prices, then send a complete order by WhatsApp or text instead of messaging back and forth on Instagram.",
+    built: [
+      "Three.js hero of a strawberry dipped in cream that tilts toward the mouse and turns as you scroll, driven by GSAP ScrollTrigger",
+      "A 3D or Paper.js animation for each treat on the menu, loaded only near the screen and paused when it leaves",
+      "English at / and Spanish at /es from one set of components, with an admin panel where the owner edits both languages",
+      "Order form that writes the whole order for WhatsApp or SMS, storing nothing on the server",
+    ],
+    stack: ["Next.js 16", "React 19", "Three.js", "GSAP", "Paper.js", "Vercel Blob", "PWA"],
+    live: "https://blessed-bakes-site.vercel.app/",
+    repo: "https://github.com/Geovany87/blessed-bakes-site",
+    image: "/images/blessed-desktop.jpg",
+    imageAlt: "Blessed Bakes home page: the headline “Sweet treats for every craving” beside a 3D chocolate-dipped strawberry",
+    media: [
+      {
+        label: "Laptop scroll-through",
+        src: "/videos/blessed-walkthrough.mp4",
+        ratio: "16 / 10",
+        poster: "/images/blessed-desktop.jpg",
+        shape: "wide",
+        note: "The 3D hero turning with the scroll, then the menu with an animation for each treat.",
+      },
+      {
+        label: "Phone scroll-through",
+        src: "/videos/blessed-scroll.mp4",
+        poster: "/images/blessed-mobile.jpg",
+        shape: "tall",
+        note: "The live site at 390 px wide, with the quick order bar at the bottom.",
+      },
+    ],
+  },
+  {
     slug: "portfolio",
     title: "This portfolio",
     status: "The site you are on",
@@ -105,12 +141,12 @@ export const bootcamp = [
   {
     phase: "Back end",
     learned: ["Node.js and npm", "object-oriented JavaScript and tests", "Express.js and REST routes", "MySQL and Sequelize", "MVC with Handlebars", "MongoDB and Mongoose"],
-    applied: "The salon admin panels validate and save content on the server, behind a password and a signed cookie.",
+    applied: "The client admin panels validate and save content on the server, behind a password and a signed cookie.",
   },
   {
     phase: "Full stack",
     learned: ["React components and state", "the MERN stack", "authentication with JSON Web Tokens", "progressive web apps", "deployment", "group projects on a shared repo"],
-    applied: "Both salon sites install on a phone as apps, and this portfolio is the React portfolio from the course, rebuilt.",
+    applied: "All three client sites install on a phone as apps, and this portfolio is the React portfolio from the course, rebuilt.",
   },
 ];
 
@@ -135,7 +171,7 @@ export const experience = [
     when: "2022 to now",
     points: [
       "Design, build and maintain websites, admin panels and installable apps for small businesses",
-      "Shipped Maris Nails Studio and Blooming Grace Studio for salons in Puerto Rico",
+      "Shipped Maris Nails Studio and Blooming Grace Studio for salons in Puerto Rico, and Blessed Bakes for a Philadelphia treat maker",
     ],
   },
   {

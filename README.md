@@ -55,7 +55,7 @@ SO THAT I can assess whether they're a good candidate for an open position
 | Resume has a link to download the resume and a list of proficiencies | `pages/Resume.jsx` and `public/Geovany-Cardoza-Resume.pdf` |
 | The footer has GitHub, LinkedIn and a third profile | `components/Footer.jsx` (GitHub, LinkedIn and email) |
 
-The course asks for six applications. This portfolio shows only real, finished client work, so it lists three, and more will be added as they ship.
+The course asks for six applications. This portfolio shows only real, finished work: three client sites plus this portfolio. More will be added as they ship.
 
 ## Installation
 
@@ -118,6 +118,7 @@ src/
 | --- | --- | --- |
 | Maris Nails Studio | [marisnailstudio.com](https://www.marisnailstudio.com/) | [marisstudio](https://github.com/Geovany87/marisstudio) |
 | Blooming Grace Studio | [blooming-grace-site.vercel.app](https://blooming-grace-site.vercel.app/) | [blooming-grace-site](https://github.com/Geovany87/blooming-grace-site) |
+| Blessed Bakes | [blessed-bakes-site.vercel.app](https://blessed-bakes-site.vercel.app/) | [blessed-bakes-site](https://github.com/Geovany87/blessed-bakes-site) |
 | This portfolio | this site | [geovany-portfolio](https://github.com/Geovany87/geovany-portfolio) |
 
 ## Deployment

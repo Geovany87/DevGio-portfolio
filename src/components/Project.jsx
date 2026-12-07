@@ -39,7 +39,7 @@ export default function Project({ project }) {
         <div className="media">
           {media.map((m) => (
             <figure key={m.src} className={`clip clip-${m.shape}`}>
-              <video src={m.src} poster={m.poster} controls muted playsInline preload="none" aria-label={`${title}: ${m.label}`} />
+              <video src={m.src} poster={m.poster} style={m.ratio ? { aspectRatio: m.ratio } : undefined} controls muted playsInline preload="none" aria-label={`${title}: ${m.label}`} />
               <figcaption><strong>{m.label}.</strong> {m.note}</figcaption>
             </figure>
           ))}
