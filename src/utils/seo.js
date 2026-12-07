@@ -48,7 +48,15 @@ export function structuredData(path) {
     knowsAbout: ["React", "Next.js", "Node.js", "Express.js", "MongoDB", "JavaScript", "Three.js", "Progressive web apps", "Responsive web design"],
     sameAs: [profile.github, profile.linkedin],
   };
-  const site = { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: profile.name, inLanguage: "en" };
+  const site = {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: `${SITE_URL}/`,
+    name: profile.name,
+    alternateName: ["Geovany Cardoza Portfolio", "Geovany Cardoza, full stack developer"],
+    inLanguage: "en",
+    publisher: { "@id": `${SITE_URL}/#person` },
+  };
   const page = {
     "@type": path === "/" ? "ProfilePage" : "WebPage",
     "@id": `${SITE_URL}${path === "/" ? "/" : path}#page`,

@@ -26,6 +26,9 @@ function head(p, { index = true } = {}) {
     `<meta name="description" content="${esc(description)}" />`,
     ...fonts,
   ];
+  // Search Console and Bing Webmaster Tools ownership codes, set as environment variables in Vercel.
+  if (process.env.GOOGLE_SITE_VERIFICATION) tags.push(`<meta name="google-site-verification" content="${esc(process.env.GOOGLE_SITE_VERIFICATION)}" />`);
+  if (process.env.BING_SITE_VERIFICATION) tags.push(`<meta name="msvalidate.01" content="${esc(process.env.BING_SITE_VERIFICATION)}" />`);
   if (index) {
     tags.push(
       `<link rel="canonical" href="${url}" />`,

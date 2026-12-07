@@ -154,6 +154,9 @@ src/
 - JSON-LD structured data: a `Person` (linked to GitHub and LinkedIn, alumnus of the University of Pennsylvania), the `WebSite`, and a `ProfilePage` on the home page.
 - `sitemap.xml` and `robots.txt`, and a real 404 page that asks search engines not to index it.
 - Responsive WebP images, preloaded fonts, and Three.js and Paper.js loaded after the page text.
+- Favicon in the sizes Google uses next to search results (48, 96 and 192 px, plus `favicon.ico`), and a web app manifest.
+- **Search Console:** add the site as a URL-prefix property, choose the HTML tag method, and copy only the `content` code into a Vercel environment variable named `GOOGLE_SITE_VERIFICATION` (for Bing: `BING_SITE_VERIFICATION`). Redeploy, verify, then submit `sitemap.xml`.
+- **IndexNow:** the key file in `public/` lets Bing and other IndexNow engines be told about new pages.
 
 ## Logo
 
