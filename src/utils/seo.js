@@ -1,4 +1,4 @@
-import { profile, projects } from "./data.js";
+import { profile, projects, certifications } from "./data.js";
 
 // The public address of the site. Set VITE_SITE_URL in the hosting settings once the final domain is
 // known; canonical links, the sitemap and social previews are all built from it.
@@ -10,7 +10,7 @@ export const pages = {
   "/": {
     title: "Geovany Cardoza, full stack developer in Philadelphia",
     description:
-      "Full stack developer in Philadelphia, trained at Penn LPS Coding Boot Camp. Fast, mobile-first websites and admin panels for small businesses.",
+      "Full stack developer in Philadelphia with an IT support background (CompTIA A+, 2020). Fast, mobile-first websites and admin panels for small businesses.",
   },
   "/portfolio": {
     title: "Portfolio | Geovany Cardoza",
@@ -23,7 +23,7 @@ export const pages = {
   "/resume": {
     title: "Resume | Geovany Cardoza",
     description:
-      "Resume of Geovany Cardoza: React, Next.js, Node.js, Express and MongoDB, CompTIA A+ certified, Penn LPS Coding Boot Camp graduate. Download the PDF.",
+      "Resume of Geovany Cardoza: React, Next.js, Node.js, Express and MongoDB, CompTIA A+ (2020), Penn LPS Coding Boot Camp graduate. Download the PDF.",
   },
 };
 
@@ -43,9 +43,15 @@ export function structuredData(path) {
     email: `mailto:${profile.email}`,
     address: { "@type": "PostalAddress", addressLocality: "Philadelphia", addressRegion: "PA", addressCountry: "US" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "University of Pennsylvania" },
-    hasCredential: { "@type": "EducationalOccupationalCredential", name: "CompTIA A+" },
+    hasCredential: certifications.filter((c) => c.kind === "certification").map((c) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: c.name,
+      credentialCategory: "certification",
+      dateCreated: c.year,
+      recognizedBy: { "@type": "Organization", name: c.issuer, url: "https://www.comptia.org" },
+    })),
     knowsLanguage: ["English", "Spanish"],
-    knowsAbout: ["React", "Next.js", "Node.js", "Express.js", "MongoDB", "JavaScript", "Three.js", "Progressive web apps", "Responsive web design"],
+    knowsAbout: ["IT support", "Windows troubleshooting", "React", "Next.js", "Node.js", "Express.js", "MongoDB", "JavaScript", "Three.js", "Progressive web apps", "Responsive web design"],
     sameAs: [profile.github, profile.linkedin],
   };
   const site = {

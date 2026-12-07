@@ -1,5 +1,6 @@
 import { profile, proficiencies, experience, education, certifications } from "../utils/data.js";
 import { DownloadIcon } from "../components/Icons.jsx";
+import Certification from "../components/Certification.jsx";
 
 export default function Resume() {
   return (
@@ -8,7 +9,7 @@ export default function Resume() {
         <p className="print-only print-name" aria-hidden="true">{profile.name}</p>
         <h1 className="screen-only">Resume</h1>
         <p className="print-only contact-line">{profile.city}, {profile.email}, github.com/Geovany87, linkedin.com/in/geovany-cardoza-b4b251317</p>
-        <p className="lead">Full stack developer with an IT support background, trained at the University of Pennsylvania.</p>
+        <p className="lead">Full stack developer with an IT support background (CompTIA A+, 2020), trained at the University of Pennsylvania.</p>
         <p><a className="btn" href={profile.resume} download><DownloadIcon /> Download my resume (PDF)</a></p>
       </header>
 
@@ -47,7 +48,7 @@ export default function Resume() {
 
       <section aria-labelledby="cert-title">
         <h2 id="cert-title">Certifications</h2>
-        <ul className="plain">{certifications.map((c) => <li key={c}>{c}</li>)}</ul>
+        {certifications.filter((c) => c.kind === "certification").map((c) => <Certification key={c.name} cert={c} />)}
       </section>
     </div>
   );

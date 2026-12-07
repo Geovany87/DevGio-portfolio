@@ -2,7 +2,7 @@
 
 export const profile = {
   name: "Geovany Cardoza",
-  role: "Full stack developer",
+  role: "Full stack developer and IT support",
   city: "Philadelphia, Pennsylvania",
   email: "devgio2026@gmail.com",
   github: "https://github.com/Geovany87",
@@ -153,10 +153,25 @@ export const bootcamp = [
 ];
 
 export const proficiencies = [
-  { area: "Front end", items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "Next.js", "Responsive, mobile-first design", "Tailwind CSS", "Three.js and Paper.js"] },
-  { area: "Back end", items: ["Node.js", "Express.js", "REST APIs", "MongoDB and Mongoose", "MySQL", "Authentication"] },
+  { area: "Front end", items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "Next.js", "Responsive, mobile-first design", "Tailwind CSS", "Three.js, GSAP and Paper.js"] },
+  { area: "Back end", items: ["Node.js", "Express.js", "REST APIs", "MongoDB and Mongoose", "MySQL", "Authentication and signed cookies"] },
+  { area: "Quality", items: ["Vitest and Testing Library", "ESLint", "GitHub Actions CI", "Accessibility (WCAG 2.2)", "SEO and structured data", "Core Web Vitals"] },
   { area: "Cloud and tools", items: ["Git and GitHub", "Vercel and Netlify", "Docker", "Bash and PowerShell", "VS Code and Postman"] },
-  { area: "IT support", items: ["CompTIA A+ certified", "Windows troubleshooting", "PC repair and maintenance", "Workstation setup"] },
+  { area: "IT support", items: ["CompTIA A+ (2020)", "Windows troubleshooting", "PC repair and maintenance", "Network setup and troubleshooting", "Workstation setup"] },
+];
+
+// What I offer, written for the person hiring.
+export const services = [
+  {
+    title: "Websites and web apps",
+    text: "Fast, mobile-first sites with an admin panel, so the owner changes prices, photos and promotions without calling a developer.",
+    items: ["React and Next.js", "Admin panels and installable apps", "English and Spanish", "Search and accessibility built in"],
+  },
+  {
+    title: "IT support",
+    text: "Hands-on support for small offices and shop floors: the computers, printers and network that a business runs on.",
+    items: ["PC setup, repair and upgrades", "Windows troubleshooting", "Network and Wi-Fi problems", "Preventive maintenance"],
+  },
 ];
 
 export const education = [
@@ -164,7 +179,37 @@ export const education = [
   { title: "PC Repair and Maintenance", place: "ICPR Junior College, Mayagüez, Puerto Rico", year: "2011" },
 ];
 
-export const certifications = ["CompTIA A+"];
+// Each credential: what it is, who issues it, the year earned, and one plain sentence on what it proves.
+// `kind` is "certification" (an exam) or "training" (a completed program). `verify` is an optional link to the
+// official record (a Credly badge or the issuer's verification page); paste it in when you have it.
+export const certifications = [
+  {
+    kind: "training",
+    name: "Full-Stack Web Development",
+    badge: "</>",
+    issuer: "Penn LPS Coding Boot Camp, University of Pennsylvania",
+    year: "2020",
+    verb: "Completed",
+    url: "https://lps.upenn.edu",
+    verify: "",
+    summary:
+      "An intensive full stack program built on the MERN stack. It shows I can build a web application end to end: the interface, the server, the database and the deployment.",
+    covers: ["HTML, CSS and JavaScript", "React", "Node.js and Express", "MongoDB and MySQL", "REST APIs", "Git and teamwork"],
+  },
+  {
+    kind: "certification",
+    verb: "Earned",
+    verify: "",
+    name: "CompTIA A+",
+    badge: "A+",
+    issuer: "CompTIA",
+    year: "2020",
+    url: "https://www.comptia.org/certifications/a",
+    summary:
+      "The industry-standard certification for IT support. It shows I can set up, repair and troubleshoot computers, phones, printers, operating systems and small networks, and keep them secure.",
+    covers: ["Hardware", "Windows and other operating systems", "Networking", "Mobile devices", "Security", "Troubleshooting"],
+  },
+];
 
 export const experience = [
   {

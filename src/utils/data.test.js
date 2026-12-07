@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { projects, profile } from "./data.js";
+import { projects, profile, certifications } from "./data.js";
 import { pages, structuredData } from "./seo.js";
 import { staticPaths } from "../routes.jsx";
 
@@ -42,5 +42,25 @@ describe("SEO data", () => {
   it("links the person to GitHub and LinkedIn", () => {
     const person = structuredData("/")["@graph"].find((n) => n["@type"] === "Person");
     expect(person.sameAs).toEqual([profile.github, profile.linkedin]);
+  });
+});
+
+describe("certifications", () => {
+  it.each(certifications.map((c) => [c.name, c]))("%s has an issuer, a year, a short explanation and what it covers", (_, c) => {
+    expect(c.issuer).toBeTruthy();
+    expect(c.badge).toBeTruthy();
+    expect(c.year).toMatch(/^(19|20)\d\d$/);
+    expect(c.url).toMatch(/^https:\/\//);
+    expect(["certification", "training"]).toContain(c.kind);
+    expect(c.verb).toBeTruthy();
+    if (c.verify) expect(c.verify).toMatch(/^https:\/\//);
+    expect(c.summary.length).toBeGreaterThan(40);
+    expect(c.summary.length).toBeLessThanOrEqual(220);
+    expect(c.covers.length).toBeGreaterThan(0);
+  });
+
+  it("lists CompTIA A+ and the Penn LPS boot camp, both from 2020", () => {
+    expect(certifications.find((c) => c.name === "CompTIA A+")?.year).toBe("2020");
+    expect(certifications.find((c) => c.issuer.startsWith("Penn LPS"))?.year).toBe("2020");
   });
 });
