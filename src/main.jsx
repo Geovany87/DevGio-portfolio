@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import "@fontsource-variable/bricolage-grotesque/opsz.css";
+import "@fontsource-variable/outfit";
 import "@fontsource-variable/instrument-sans";
 import "./index.css";
 import { routes } from "./routes.jsx";

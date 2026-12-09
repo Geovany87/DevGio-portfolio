@@ -3,6 +3,7 @@ import { profile } from "../utils/data.js";
 import { LLink, splitLang, useT } from "../i18n.jsx";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./Icons.jsx";
 import Logo from "./Logo.jsx";
+import LogoScene from "./LogoScene.jsx";
 
 // Every page ends on the same ink band: one large invitation to talk, the email, and the profiles.
 // On the contact page the invitation is left out, because the form is already there.
@@ -14,6 +15,7 @@ export default function Footer() {
       <div className="wrap">
         {!onContact && (
           <section className="cta" aria-labelledby="cta-title">
+            <LogoScene variant="mark" label={t.home.logoAlt} />
             <h2 id="cta-title" className="cta-title">{t.cta.title}</h2>
             <p className="cta-text">{t.cta.text}</p>
             <p className="actions">

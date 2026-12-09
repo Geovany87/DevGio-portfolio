@@ -29,9 +29,11 @@ const es = {
 
   home: {
     availability: "Aceptando clientes nuevos y abierto a empleo a tiempo completo",
-    title: "Hago páginas web que los pequeños negocios manejan solos, y mantengo sus computadoras funcionando.",
-    lead: "Desarrollador full stack y técnico CompTIA A+ en Filadelfia. Trabajo en español e inglés para negocios aquí y en Puerto Rico.",
-    portraitAlt: "Retrato de Geovany Cardoza hecho de puntos que se apartan de tu cursor",
+    title: "Páginas web que tu negocio maneja solo.",
+    lead: "Sitios rápidos y bilingües con un panel para cambiar precios, fotos y promociones tú mismo. Y si las computadoras o el Wi-Fi de la oficina fallan, también los arreglo.",
+    byline: "Desarrollador full stack y técnico CompTIA A+ en Filadelfia. Trabajo en español e inglés para negocios aquí y en Puerto Rico.",
+    photoAlt: "Geovany Cardoza",
+    logoAlt: "La marca DevGio, una G trazada por nueve puntos, armada en 3D",
     doorsLabel: "Escoge qué te trae por aquí",
     doors: {
       business: { title: "Tengo un negocio", text: "Páginas, apps, logos, video y soporte técnico, y los sitios que he hecho." },
@@ -136,8 +138,8 @@ const es = {
   },
 
   cta: {
-    title: "¿Tienes un proyecto o una posición en mente?",
-    text: "Páginas, apps, marcas, video o soporte técnico. Contesto en un día laborable, en español o en inglés.",
+    title: "Se hace una vez. Lo manejas tú.",
+    text: "¿Tienes un proyecto o una posición en mente? Páginas, apps, marcas, video o soporte técnico. Contesto en un día laborable, en español o en inglés.",
     button: "Empecemos a hablar",
   },
 

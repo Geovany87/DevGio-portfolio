@@ -28,7 +28,7 @@ describe("project data", () => {
   });
 
   it("has the photo and resume files", () => {
-    for (const f of [profile.photo, profile.photo400, profile.photo756, profile.resume]) expect(exists(f)).toBe(true);
+    for (const f of [profile.photo, profile.photo480, profile.photo960, profile.resume]) expect(exists(f)).toBe(true);
   });
 
   it.each(["en", "es"])("has the words for every project and recording in %s", (lang) => {

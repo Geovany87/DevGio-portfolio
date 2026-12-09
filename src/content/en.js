@@ -30,9 +30,11 @@ const en = {
 
   home: {
     availability: "Taking on new clients and open to full-time roles",
-    title: "I build websites small businesses run themselves, and I keep their computers working.",
-    lead: "Full stack developer and CompTIA A+ technician in Philadelphia, working in English and Spanish for businesses here and in Puerto Rico.",
-    portraitAlt: "Portrait of Geovany Cardoza, drawn in dots that move away from your pointer",
+    title: "Websites small businesses run themselves.",
+    lead: "Fast, bilingual sites with an owner panel for prices, photos and promotions. And when the office computers or Wi-Fi act up, I fix those too.",
+    byline: "Full stack developer and CompTIA A+ technician in Philadelphia, working in English and Spanish for businesses here and in Puerto Rico.",
+    photoAlt: "Geovany Cardoza",
+    logoAlt: "The DevGio mark, a G drawn through nine points, assembled in 3D",
     doorsLabel: "Choose what brings you here",
     doors: {
       business: { title: "I run a business", text: "Websites, apps, logos, video and IT support, and the sites I have built." },
@@ -137,8 +139,8 @@ const en = {
   },
 
   cta: {
-    title: "Have a project or a role in mind?",
-    text: "Websites, apps, brands, video or IT. I answer within one business day, in English or Spanish.",
+    title: "Build once. Run it yourself.",
+    text: "Have a project or a role in mind? Websites, apps, brands, video or IT. I answer within one business day, in English or Spanish.",
     button: "Start a conversation",
   },
 

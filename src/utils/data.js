@@ -8,8 +8,8 @@ export const profile = {
   github: "https://github.com/Geovany87",
   linkedin: "https://www.linkedin.com/in/geovany-cardoza-b4b251317",
   photo: "/images/geovany.jpg", // used for search engines and link previews
-  photo400: "/images/geovany-400.webp",
-  photo756: "/images/geovany-756.webp",
+  photo480: "/images/geovany-480.webp",
+  photo960: "/images/geovany-960.webp",
   resume: "/Geovany-Cardoza-Resume.pdf",
 };
 

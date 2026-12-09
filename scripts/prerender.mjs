@@ -16,7 +16,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
 
 // Preload the two Latin font files so text appears in its final font without a swap.
 const fonts = fs.readdirSync(path.join(dist, "assets"))
-  .filter((f) => /^(bricolage-grotesque-latin-opsz|instrument-sans-latin-wght)-normal-.*\.woff2$/.test(f))
+  .filter((f) => /^(outfit-latin-wght|instrument-sans-latin-wght)-normal-.*\.woff2$/.test(f))
   .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`);
 
 const alternates = (base) => [

@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import PortraitField from "../components/PortraitField.jsx";
+import LogoScene from "../components/LogoScene.jsx";
 import Certification from "../components/Certification.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
 import LocalTime from "../components/LocalTime.jsx";
@@ -28,7 +28,7 @@ export default function Home() {
   const t = useT();
   const h = t.home;
   const stage = useRef(null);
-  // The visitor's choice to pause the moving portrait, remembered between visits.
+  // The visitor's choice to pause the moving 3D mark, remembered between visits.
   const [paused, setPaused] = useState(false);
   // Storage can be blocked (private modes, strict settings); the toggle still works for this visit.
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function Home() {
     <>
       <section className="band hero" ref={stage} aria-labelledby="hero-title">
         <div className="hero-scene">
-          <PortraitField src={profile.photo756} alt={h.portraitAlt} stage={stage} paused={paused} />
+          <LogoScene label={h.logoAlt} stage={stage} paused={paused} />
         </div>
         <div className="wrap hero-inner">
           <p className="availability"><span className="dot" aria-hidden="true" /> {h.availability}</p>
@@ -64,6 +64,10 @@ export default function Home() {
             </a>
           </nav>
           <div className="hero-foot">
+            <div className="who">
+              <img className="who-photo" src={profile.photo480} alt="" width="480" height="480" fetchPriority="high" />
+              <p><strong>{profile.name}</strong> <span>{h.byline}</span></p>
+            </div>
             <LocalTime label={h.timeLabel} />
             <button type="button" className="motion-toggle" onClick={toggleMotion}>
               {paused ? t.ui.playMotion : t.ui.pauseMotion}
@@ -138,7 +142,7 @@ export default function Home() {
         </header>
 
         <div className="bio">
-          <img className="bio-photo" src={profile.photo400} srcSet={`${profile.photo400} 400w, ${profile.photo756} 756w`} sizes="(min-width: 900px) 260px, 160px" alt="" width="756" height="781" loading="lazy" />
+          <img className="bio-photo" src={profile.photo480} srcSet={`${profile.photo480} 480w, ${profile.photo960} 960w`} sizes="(min-width: 900px) 280px, 160px" alt={h.photoAlt} width="960" height="960" loading="lazy" />
           <div className="bio-text">
             {h.hiring.bio.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
             <dl className="facts">

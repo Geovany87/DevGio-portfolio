@@ -1,10 +1,18 @@
 import { configDefaults } from "vitest/config";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+// On Windows a shell can start in "c:\" while Node resolves files under "C:\". Vitest then loads two copies
+// of itself and every suite fails with "failed to find the current suite". Pinning the root with an
+// upper-case drive letter keeps one copy, whatever the shell's working directory looks like.
+const root = dirname(fileURLToPath(import.meta.url)).replace(/^[a-z]:/, (d) => d.toUpperCase());
 
 // Three.js and Paper.js are loaded with dynamic import(), so they arrive in their own files
 // after the text of the page.
 export default defineConfig({
+  root,
   plugins: [react()],
   // Multi-page: every route is its own prerendered HTML file, and unknown paths are 404s, not the home page.
   appType: "mpa",
