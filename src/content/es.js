@@ -87,8 +87,9 @@ const es = {
     hiring: {
       title: "Para empleadores",
       bio: [
+        "Construyo y mantengo aplicaciones web que negocios reales usan a diario: tres sitios de clientes en línea, cada uno con panel para el dueño y app instalable, y un plugin de código abierto para Claude Code con 66 pruebas automáticas.",
         "Llegué al desarrollo por el soporte técnico. Reparé computadoras, preparé estaciones de trabajo y mantuve funcionando los sistemas de un fabricante de puertas y marcos en Filadelfia. Eso me enseñó a construir cosas que sigan funcionando después del lanzamiento.",
-        "En 2020 completé el Penn LPS Coding Boot Camp de la Universidad de Pensilvania. Desde entonces he entregado tres sitios de clientes con paneles de administración y apps instalables, y un plugin de código abierto para Claude Code con 66 pruebas automáticas.",
+        "Me formé en la Universidad de Pensilvania (Penn LPS Coding Boot Camp, 2020) y tengo la certificación CompTIA A+. Trabajo en español e inglés.",
       ],
       facts: [
         ["Vivo en", "Filadelfia, PA"],
@@ -203,7 +204,7 @@ const es = {
         "Inglés en / y español en /es con los mismos componentes, y un panel donde la dueña edita los dos idiomas",
         "Formulario que escribe el pedido completo para WhatsApp o SMS, sin guardar nada en el servidor",
       ],
-      imageAlt: "Página principal de Blessed Bakes: el titular “Sweet treats for every craving” junto a una fresa 3D bañada en chocolate",
+      imageAlt: "Página principal de Blessed Bakes: el titular “Sweet treats for every craving” junto a una fresa 3D bañada en crema",
       media: {
         laptop: { label: "Recorrido en laptop", note: "La fresa 3D girando al bajar, y luego el menú con una animación para cada dulce." },
         phone: { label: "Recorrido en el celular", note: "El sitio en línea a 390 px de ancho, con la barra de pedido rápido abajo." },

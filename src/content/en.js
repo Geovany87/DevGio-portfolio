@@ -88,8 +88,9 @@ const en = {
     hiring: {
       title: "For employers",
       bio: [
-        "I came to development through IT support. I repaired PCs, set up workstations and kept the systems of a Philadelphia door and frame manufacturer running. That taught me to build things that keep working after launch day.",
-        "In 2020 I completed the Penn LPS Coding Boot Camp at the University of Pennsylvania. Since then I have shipped three client sites with admin panels and installable apps, and an open-source Claude Code plugin with 66 automated tests.",
+        "I build and maintain web apps that real businesses use every day: three client sites are live, each with an owner admin panel and an installable app, plus an open-source Claude Code plugin with 66 automated tests.",
+        "I came to development through IT support. I repaired PCs, set up workstations and kept a Philadelphia door and frame manufacturer's systems running. That taught me to build things that keep working after launch day.",
+        "I trained at the University of Pennsylvania (Penn LPS Coding Boot Camp, 2020) and hold CompTIA A+. I work in English and Spanish.",
       ],
       facts: [
         ["Based in", "Philadelphia, PA"],
@@ -204,7 +205,7 @@ const en = {
         "English at / and Spanish at /es from one set of components, with an admin panel where the owner edits both languages",
         "Order form that writes the whole order for WhatsApp or SMS, storing nothing on the server",
       ],
-      imageAlt: "Blessed Bakes home page: the headline “Sweet treats for every craving” beside a 3D chocolate-dipped strawberry",
+      imageAlt: "Blessed Bakes home page: the headline “Sweet treats for every craving” beside a 3D strawberry dipped in cream",
       media: {
         laptop: { label: "Laptop scroll-through", note: "The 3D hero turning with the scroll, then the menu with an animation for each treat." },
         phone: { label: "Phone scroll-through", note: "The live site at 390 px wide, with the quick order bar at the bottom." },
