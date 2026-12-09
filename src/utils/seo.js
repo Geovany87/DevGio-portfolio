@@ -23,7 +23,7 @@ export function structuredData(path, lang = "en") {
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
     name: profile.name,
-    jobTitle: "Full stack developer",
+    jobTitle: "Full-stack developer",
     url: `${SITE_URL}/`,
     image: `${SITE_URL}${profile.photo}`,
     email: `mailto:${profile.email}`,
@@ -45,7 +45,7 @@ export function structuredData(path, lang = "en") {
     "@id": `${SITE_URL}/#website`,
     url: `${SITE_URL}/`,
     name: profile.name,
-    alternateName: ["Geovany Cardoza Portfolio", "Geovany Cardoza, full stack developer"],
+    alternateName: ["Geovany Cardoza Portfolio", "Geovany Cardoza, full-stack developer"],
     inLanguage: ["en", "es"],
     publisher: { "@id": `${SITE_URL}/#person` },
   };

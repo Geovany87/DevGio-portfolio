@@ -3,7 +3,7 @@
 
 const en = {
   lang: "en",
-  role: "Full stack developer and IT support",
+  role: "Full-stack developer and IT support",
 
   ui: {
     skip: "Skip to content",
@@ -32,7 +32,7 @@ const en = {
     availability: "Taking on new clients and open to full-time roles",
     title: "Websites small businesses run themselves.",
     lead: "Fast, bilingual sites with an owner panel for prices, photos and promotions. And when the office computers or Wi-Fi act up, I fix those too.",
-    byline: "Full stack developer and CompTIA A+ technician in Philadelphia, working in English and Spanish for businesses here and in Puerto Rico.",
+    byline: "Full-stack developer and CompTIA A+ technician in Philadelphia, working in English and Spanish for businesses here and in Puerto Rico.",
     photoAlt: "Geovany Cardoza",
     logoAlt: "The DevGio mark, a G drawn through nine points, assembled in 3D",
     doorsLabel: "Choose what brings you here",
@@ -47,7 +47,7 @@ const en = {
     allWork: "See all work",
     business: {
       title: "For businesses",
-      intro: "You get a site that brings in bookings and orders, and an admin panel so you change prices, photos and promotions yourself. If the office computers or Wi-Fi act up, I fix those too.",
+      intro: "For salons, bakeries and other local businesses: a site that brings in bookings and orders, and an admin panel so you change prices, photos and promotions yourself. If the office computers or Wi-Fi act up, I fix those too.",
       servicesTitle: "What I make",
       serviceGroups: [
         {
@@ -56,7 +56,7 @@ const en = {
             { title: "Websites", text: "Fast, bilingual business sites with your own admin panel for prices, photos and promotions." },
             { title: "Web apps and SaaS", text: "Client portals, dashboards and subscription products with sign-in, payments and a database." },
             { title: "Online ordering and stores", text: "Menus, catalogs and checkouts, or orders sent complete to WhatsApp." },
-            { title: "AI assistants and automation", text: "Chat assistants trained on your business, and workflows that connect the apps you already use." },
+            { title: "AI assistants and automation", text: "Chat assistants that know your business, and workflows that connect the apps you already use." },
           ],
         },
         {
@@ -70,7 +70,7 @@ const en = {
         {
           title: "Grow and support",
           items: [
-            { title: "Search and Google presence", text: "Google Business Profile, Search Console, structured data and a fast site that ranks." },
+            { title: "Search and Google presence", text: "Google Business Profile, Search Console, structured data and a fast site Google can read." },
             { title: "IT support and networks", text: "PC setup and repair, Windows problems, Wi-Fi and networks, and preventive maintenance." },
           ],
         },
@@ -96,6 +96,7 @@ const en = {
         ["Trained at", "University of Pennsylvania, 2020"],
         ["Certified", "CompTIA A+, 2020"],
         ["Works in", "English and Spanish"],
+        ["Looking for", "A full-time full-stack or front-end role"],
       ],
       stackTitle: "What I work with",
       credentialsTitle: "Credentials",
@@ -120,7 +121,7 @@ const en = {
 
   contact: {
     title: "Contact",
-    lead: "Tell me what you need. I answer within one business day, in English or Spanish.",
+    lead: "Tell me what your business does and what you need. I answer within one business day, in English or Spanish.",
     direct: "Or write to me directly at",
     topicLegend: "I'm writing about",
     topics: { business: "A website or IT help for my business", job: "A job opening", other: "Something else" },
@@ -146,7 +147,7 @@ const en = {
 
   resume: {
     title: "Resume",
-    lead: "Full stack developer with an IT support background (CompTIA A+, 2020), trained at the University of Pennsylvania.",
+    lead: "Full-stack developer with an IT support background (CompTIA A+, 2020), trained at the University of Pennsylvania.",
     proficiencies: "Proficiencies",
     experience: "Experience",
     education: "Education",
@@ -249,7 +250,7 @@ const en = {
       name: "Full-Stack Web Development",
       issuer: "Penn LPS Coding Boot Camp, University of Pennsylvania",
       verb: "completed",
-      summary: "An intensive full stack program built on the MERN stack: the interface, the server, the database and the deployment.",
+      summary: "An intensive full-stack program built on the MERN stack: the interface, the server, the database and the deployment.",
       covers: ["HTML, CSS and JavaScript", "React", "Node.js and Express", "MongoDB and MySQL", "REST APIs", "Git and teamwork"],
     },
     udemy: {
@@ -324,8 +325,8 @@ const en = {
   // Title and description for each route: browser tab, search results and link previews.
   pages: {
     "/": {
-      title: "Geovany Cardoza, full stack developer in Philadelphia",
-      description: "Websites, admin panels and IT support for small businesses in Philadelphia and Puerto Rico, in English and Spanish. CompTIA A+, Penn LPS Coding Boot Camp.",
+      title: "Geovany Cardoza | DevGio, full-stack developer in Philadelphia",
+      description: "Bilingual websites with an owner admin panel, plus IT support, for small businesses in Philadelphia and Puerto Rico. Open to full-time full-stack roles. CompTIA A+.",
     },
     "/portfolio": {
       title: "Work | Geovany Cardoza",
@@ -342,7 +343,7 @@ const en = {
   },
   caseStudyTitle: (title) => `${title}, case study | Geovany Cardoza`,
   notFoundPage: { title: "Page not found | Geovany Cardoza", description: "This page does not exist." },
-  ogAlt: "DevGio: websites small businesses run themselves. Geovany Cardoza, full stack developer and IT support in Philadelphia",
+  ogAlt: "DevGio: websites small businesses run themselves. Geovany Cardoza, full-stack developer and IT support in Philadelphia",
 };
 
 export default en;

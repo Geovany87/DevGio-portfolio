@@ -9,7 +9,7 @@
 
 ## Description
 
-My portfolio as a full stack developer. It is a React single-page application built on the portfolio brief from the **Penn LPS Coding Boot Camp** at the University of Pennsylvania (Full-Stack Web Development, 2020), and it shows client work that is live on the web.
+My portfolio as a full-stack developer. It is a React single-page application built on the portfolio brief from the **Penn LPS Coding Boot Camp** at the University of Pennsylvania (Full-Stack Web Development, 2020), and it shows client work that is live on the web.
 
 - **Motivation:** show employers and clients real, deployed work, each with its live site, its code and a recording of it in use.
 - **Why I built it:** to rebuild the course's React portfolio with what I have learned since, using real projects.

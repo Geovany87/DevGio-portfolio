@@ -46,7 +46,7 @@ const es = {
     allWork: "Ver todos los trabajos",
     business: {
       title: "Para negocios",
-      intro: "Recibes una página que te trae citas y pedidos, y un panel para cambiar precios, fotos y promociones tú mismo. Y si las computadoras o el Wi-Fi de la oficina fallan, también los arreglo.",
+      intro: "Para salones, reposterías y otros negocios locales: una página que te trae citas y pedidos, y un panel para cambiar precios, fotos y promociones tú mismo. Y si las computadoras o el Wi-Fi de la oficina fallan, también los arreglo.",
       servicesTitle: "Lo que hago",
       serviceGroups: [
         {
@@ -63,13 +63,13 @@ const es = {
           items: [
             { title: "Logos e identidad de marca", text: "Un logo construido sobre una retícula, colores, tipografía y una guía corta, con archivos para imprimir y para la web." },
             { title: "Edición de video", text: "Reels, Shorts, videos de producto y recorridos, editados, con subtítulos y exportados para cada plataforma." },
-            { title: "Impresos y gráficos para redes", text: "Hojas sueltas, tarjetas de presentación, tarjetas con QR y publicaciones del tamaño correcto." },
+            { title: "Impresos y gráficos para redes", text: "Volantes, tarjetas de presentación, tarjetas con QR y publicaciones del tamaño correcto." },
           ],
         },
         {
           title: "Crecer y mantener",
           items: [
-            { title: "Búsqueda y presencia en Google", text: "Perfil de Negocio en Google, Search Console, datos estructurados y un sitio rápido que aparece." },
+            { title: "Búsqueda y presencia en Google", text: "Perfil de Negocio en Google, Search Console, datos estructurados y un sitio rápido que Google entiende." },
             { title: "Soporte técnico y redes", text: "Instalación y reparación de PC, problemas de Windows, Wi-Fi y redes, y mantenimiento preventivo." },
           ],
         },
@@ -95,6 +95,7 @@ const es = {
         ["Estudié en", "Universidad de Pensilvania, 2020"],
         ["Certificado", "CompTIA A+, 2020"],
         ["Idiomas", "Español e inglés"],
+        ["Busco", "Empleo a tiempo completo como desarrollador full stack o front end"],
       ],
       stackTitle: "Con qué trabajo",
       credentialsTitle: "Credenciales",
@@ -102,7 +103,7 @@ const es = {
       bootcampTitle: "Lo que aprendí en el boot camp, y dónde se ve",
       bootcampIntro: "El curso va del navegador al servidor y a aplicaciones completas. Estas son las tres etapas en el orden en que las aprendí, y dónde se ven en trabajos que están en línea hoy.",
       inMyWork: "En mi trabajo:",
-      cta: "Escríbeme sobre una posición",
+      cta: "Escríbeme sobre un puesto",
     },
   },
 
@@ -119,7 +120,7 @@ const es = {
 
   contact: {
     title: "Contacto",
-    lead: "Cuéntame qué necesitas. Contesto en un día laborable, en español o en inglés.",
+    lead: "Cuéntame a qué se dedica tu negocio y qué necesitas. Contesto en un día laborable o menos, en español o en inglés.",
     direct: "O escríbeme directamente a",
     topicLegend: "Te escribo por",
     topics: { business: "Una página web o soporte técnico para mi negocio", job: "Una oferta de empleo", other: "Otra cosa" },
@@ -139,7 +140,7 @@ const es = {
 
   cta: {
     title: "Se hace una vez. Lo manejas tú.",
-    text: "¿Tienes un proyecto o una posición en mente? Páginas, apps, marcas, video o soporte técnico. Contesto en un día laborable, en español o en inglés.",
+    text: "¿Tienes un proyecto o un puesto en mente? Páginas, apps, marcas, video o soporte técnico. Contesto en un día laborable o menos, en español o en inglés.",
     button: "Empecemos a hablar",
   },
 
@@ -165,7 +166,7 @@ const es = {
         "Panel donde la dueña edita precios, servicios, promociones, fotos y políticas, con cambios en línea en segundos y sin volver a publicar",
         "Contenido guardado como un archivo JSON en Vercel Blob, con validación en el servidor e inicio de sesión con cookie firmada, sin base de datos",
         "App instalable con pasos distintos para Android, iPhone y navegadores dentro de otras apps",
-        "Códigos QR en hojas sueltas impresas que llevan directo a la página",
+        "Códigos QR en volantes impresos que llevan directo a la página",
       ],
       imageAlt: "Página principal de Maris Nails Studio: el titular “Uñas hechas con calma y al detalle” junto a la foto de un manicure",
       media: {
@@ -229,11 +230,11 @@ const es = {
       title: "Este portafolio",
       client: "Aplicación React de una página, en español e inglés",
       status: "El sitio en el que estás",
-      summary: "Reconstruido a partir del proyecto de portafolio del Penn LPS Coding Boot Camp: páginas pre-renderizadas en dos idiomas, un caso para cada proyecto y el logo de DevGio en 3D.",
+      summary: "Reconstruido a partir del proyecto de portafolio del Penn LPS Coding Boot Camp: páginas prerrenderizadas en dos idiomas, un caso para cada proyecto y el logo de DevGio en 3D.",
       goal: "Mostrar a empleadores y clientes trabajo real y publicado en un solo lugar, rápido en un celular lento y legible sin JavaScript.",
       built: [
         "El logo de DevGio en Three.js: se arma desde puntos dispersos, sigue tu cursor, se desarma al bajar y se detiene fuera de la pantalla o en pausa",
-        "Cada ruta en español e inglés pre-renderizada a HTML estático, con enlaces hreflang para los buscadores",
+        "Cada ruta en español e inglés prerrenderizada a HTML estático, con enlaces hreflang para los buscadores",
         "Formulario de contacto que se organiza por tema, con campos requeridos y revisión del correo",
         "Lint, pruebas y compilación en cada push con GitHub Actions",
       ],
@@ -322,8 +323,8 @@ const es = {
 
   pages: {
     "/": {
-      title: "Geovany Cardoza, desarrollador web en Filadelfia",
-      description: "Páginas web, paneles de administración y soporte técnico para pequeños negocios en Filadelfia y Puerto Rico, en español e inglés. CompTIA A+.",
+      title: "Geovany Cardoza | DevGio, desarrollador full stack en Filadelfia",
+      description: "Páginas web bilingües con panel para el dueño, y soporte técnico, para pequeños negocios en Filadelfia y Puerto Rico. Abierto a empleo full stack. CompTIA A+.",
     },
     "/portfolio": {
       title: "Trabajos | Geovany Cardoza",
@@ -331,7 +332,7 @@ const es = {
     },
     "/contact": {
       title: "Contacto | Geovany Cardoza",
-      description: "Cuéntale a Geovany Cardoza de tu negocio, tu proyecto o tu oferta de empleo. Contesta en un día laborable, en español o en inglés.",
+      description: "Cuéntale a Geovany Cardoza de tu negocio, tu proyecto o tu oferta de empleo. Contesta en un día laborable o menos, en español o en inglés.",
     },
     "/resume": {
       title: "Currículum | Geovany Cardoza",
