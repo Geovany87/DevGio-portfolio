@@ -185,9 +185,9 @@ main { min-height: 60vh; }
 .card-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .card-body { display: grid; gap: 8px; padding: 18px 20px 22px; }
 .card-body p { color: var(--slate); font-size: 0.97rem; }
-.card h4 { font-size: 1.35rem; }
-.card h4 a { color: var(--ink); text-decoration: none; }
-.card h4 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.card-title { font-size: 1.35rem; }
+.card-title a { color: var(--ink); text-decoration: none; }
+.card-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .card-client { color: var(--signal); font-weight: 600; font-size: 0.9rem; }
 .card-body .card-client { color: var(--signal); }
 .card-stack { font-size: 0.9rem; color: var(--slate); }
@@ -270,7 +270,7 @@ main { min-height: 60vh; }
 .topics legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 .topic {
   display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px;
-  background: var(--field); border: 1.5px solid #9AA2B1; border-radius: 10px; cursor: pointer;
+  background: var(--field); border: 1.5px solid #7C8598; border-radius: 10px; cursor: pointer;
 }
 .topic:has(input:checked) { border-color: var(--signal); box-shadow: inset 0 0 0 1px var(--signal); }
 .topic input { width: 20px; height: 20px; margin: 0; accent-color: var(--signal); flex: none; }
@@ -278,7 +278,7 @@ main { min-height: 60vh; }
 .field label { font-weight: 600; }
 .field input, .field textarea {
   width: 100%; font: 400 16px/1.5 var(--text); color: var(--ink);
-  background: var(--field); border: 1.5px solid #9AA2B1; border-radius: 10px; padding: 12px 14px; min-height: 48px;
+  background: var(--field); border: 1.5px solid #7C8598; border-radius: 10px; padding: 12px 14px; min-height: 48px;
 }
 .field textarea { resize: vertical; }
 .field input:focus, .field textarea:focus { border-color: var(--signal); outline: 2px solid var(--signal); outline-offset: 0; }

@@ -2,7 +2,8 @@ import { LLink } from "../i18n.jsx";
 
 // A project in a list: its screenshot, who it is for and one line on what it does.
 // The title is the link to the case study; the image repeats that link for pointer users only.
-export default function ProjectCard({ project, wide = false, eager = false }) {
+export default function ProjectCard({ project, wide = false, eager = false, level = 4 }) {
+  const H = `h${level}`;
   const { slug, title, client, summary, stack, image, imageAlt } = project;
   const to = `/portfolio/${slug}`;
   return (
@@ -18,7 +19,7 @@ export default function ProjectCard({ project, wide = false, eager = false }) {
       </LLink>
       <div className="card-body">
         <p className="card-client">{client}</p>
-        <h4 id={`card-${slug}`}><LLink to={to}>{title}</LLink></h4>
+        <H id={`card-${slug}`} className="card-title"><LLink to={to}>{title}</LLink></H>
         <p>{summary}</p>
         <p className="card-stack">{stack.slice(0, 4).join(", ")}</p>
       </div>

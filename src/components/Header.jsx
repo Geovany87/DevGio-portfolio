@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import Logo from "./Logo.jsx";
 import { LLink, LNavLink, localize, splitLang, useLang, useT } from "../i18n.jsx";
 import { profile } from "../utils/data.js";
+import { pageFor } from "../utils/seo.js";
 
 const links = [
   { to: "/", key: "about", end: true },
@@ -15,9 +16,12 @@ const links = [
 export default function Header() {
   const t = useT();
   const lang = useLang();
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   const other = lang === "en" ? "es" : "en";
-  const switchTo = localize(splitLang(pathname).path, other) + hash;
+  // The same page in the other language; from a page that does not exist, that language's home page.
+  const { path } = splitLang(pathname);
+  const known = pageFor(path, lang) !== t.notFoundPage;
+  const switchTo = known ? localize(path, other) : localize("/", other);
 
   return (
     <header className="header wrap">

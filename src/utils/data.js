@@ -78,4 +78,3 @@ export const certifications = [
   { key: "aplus", kind: "certification", badge: "A+", year: "2020", url: "https://www.comptia.org/certifications/a", verify: "" },
 ];
 
-export const languages = ["en", "es"];

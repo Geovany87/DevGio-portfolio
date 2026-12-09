@@ -13,11 +13,11 @@ export default function Work() {
       </header>
       <h2 className="sub-title">{t.clientWork}</h2>
       <div className="cards">
-        {projects.filter((p) => p.forClient).map((p, i) => <ProjectCard key={p.slug} project={p} eager={i === 0} />)}
+        {projects.filter((p) => p.forClient).map((p, i) => <ProjectCard key={p.slug} project={p} eager={i === 0} level={3} />)}
       </div>
       <h2 className="sub-title">{t.otherWork}</h2>
       <div className="cards cards-two">
-        {projects.filter((p) => !p.forClient).map((p) => <ProjectCard key={p.slug} project={p} />)}
+        {projects.filter((p) => !p.forClient).map((p) => <ProjectCard key={p.slug} project={p} level={3} />)}
       </div>
     </div>
   );

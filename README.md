@@ -3,7 +3,6 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-0.187-000000?logo=threedotjs&logoColor=white)
-![Paper.js](https://img.shields.io/badge/Paper.js-0.17-5A9E4B)
 ![Motion](https://img.shields.io/badge/Motion-15-FFF312?logo=framer&logoColor=black)
 ![Vitest](https://img.shields.io/badge/tested%20with-Vitest-6E9F18?logo=vitest&logoColor=white)
 ![Lighthouse](https://img.shields.io/badge/Lighthouse-SEO%20100%20%C2%B7%20A11y%20100-F44B21?logo=lighthouse&logoColor=white)
@@ -17,7 +16,8 @@ My portfolio as a full stack developer. It is a React single-page application bu
 - **Problem it solves:** in one place, a visitor can see who I am, what I have built, how to contact me and my resume.
 - **What I learned:**
   - Turning a photo into a Three.js point cloud with a custom shader, and stopping it when it is off screen.
-  - Simulating a row of springs in Paper.js and redrawing only while something moves.
+  - Serving every page in English and Spanish from one set of components, with `hreflang` links and a test that keeps both languages' content the same shape.
+  - Splitting one home page into two clear paths for two audiences: business owners and employers.
   - Loading heavy libraries with `import()` so the page text arrives first.
   - Routing with React Router, so sections change without a page reload.
   - Prerendering every route to static HTML at build time, so search engines and slow phones get the full page before any JavaScript runs.
@@ -54,11 +54,11 @@ SO THAT I can assess whether they're a good candidate for an open position
 | The course asks for | Where it is |
 | --- | --- |
 | A header, a section for content and a footer | `App.jsx`: `Header`, `<Outlet />`, `Footer` |
-| The developer's name and navigation with About Me, Portfolio, Contact and Resume, with the current section highlighted | `Header.jsx` and `Navigation.jsx`. The current link is bold, and the Paper.js line rises under it. |
+| The developer's name and navigation with About Me, Portfolio, Contact and Resume, with the current section highlighted | `Header.jsx`. The current link is bold and sits on the accent dot from the logo. Labeled About, Work, Contact and Resume (and in Spanish at `/es`). |
 | Clicking a title loads that section without a page reload | React Router routes in `routes.jsx` |
 | About Me is the default section on first load | the index route `/` |
-| About Me has a recent photo and a short bio | `pages/About.jsx` |
-| Portfolio shows titled images of applications, linking to the deployed app and its GitHub repo | `pages/Portfolio.jsx` and `components/Project.jsx` |
+| About Me has a recent photo and a short bio | `pages/Home.jsx` (the hero portrait and the "For employers" bio) |
+| Portfolio shows titled images of applications, linking to the deployed app and its GitHub repo | `pages/Work.jsx` and `components/ProjectCard.jsx`; each project has a case study (`pages/CaseStudy.jsx`) with the live site and GitHub links |
 | Contact has name, email and message, with required-field and email-format validation | `pages/Contact.jsx` and `utils/helpers.js` |
 | Resume has a link to download the resume and a list of proficiencies | `pages/Resume.jsx` and `public/Geovany-Cardoza-Resume.pdf` |
 | The footer has GitHub, LinkedIn and a third profile | `components/Footer.jsx` (GitHub, LinkedIn and email) |
@@ -89,9 +89,9 @@ Open http://localhost:5173.
 | `npm test` | Runs the Vitest tests |
 | `npm run check` | Lint, tests and build, the same steps CI runs |
 
-To change any text, project or link, edit `src/utils/data.js`. Colors and fonts are at the top of `src/index.css`.
+Words live in `src/content/en.js` and `src/content/es.js` (same keys in both; `npm test` fails if they drift apart). Links, files and years that are the same in both languages live in `src/utils/data.js`. Colors and fonts are at the top of `src/index.css`.
 
-To add a project, add an object to the `projects` array in `data.js`, then put its screenshot in `public/images/` as two WebP files (`name-720.webp` and `name-1280.webp`) and any videos in `public/videos/`. `npm test` checks that every file a project points to exists.
+To add a project, add an object to the `projects` array in `data.js` and its words under `projects` in both content files, then put its screenshot in `public/images/` as two WebP files (`name-720.webp` and `name-1280.webp`) and any videos in `public/videos/`. `npm test` checks that every file a project points to exists.
 
 To update the resume PDF, edit the resume data, open `/resume` in Chrome, print it, and choose **Save as PDF**. Save the file as `public/Geovany-Cardoza-Resume.pdf`.
 
@@ -109,27 +109,31 @@ scripts/
 .github/workflows/ci.yml  Lint, test and build on every push
 src/
   components/
-    Header.jsx            Name and navigation, on every page
-    Navigation.jsx        The four sections and the Paper.js spring line
-    Project.jsx           One project, repeated for each piece of work
+    Header.jsx            Name, the four sections and the language switch
+    ProjectCard.jsx       One project in a list, linking to its case study
+    Certification.jsx     One credential card
     Footer.jsx            GitHub, LinkedIn and email, on every page
-    PortraitField.jsx     The Three.js portrait on the About page
+    PortraitField.jsx     The Three.js portrait on the home page
     Icons.jsx             Inline SVG icons
     Logo.jsx              The logo mark, in its line and dots versions
   pages/
-    About.jsx             Bio, photo, and what the boot camp taught
-    Portfolio.jsx
+    Home.jsx              About Me: hero, the business path and the employer path
+    Work.jsx              Portfolio: every project
+    CaseStudy.jsx         One project in depth (/portfolio/:slug)
     Contact.jsx
     Resume.jsx
     NotFound.jsx
   utils/
-    data.js               Every word and link on the site
+    data.js               Links, files and years shared by both languages
     helpers.js            Email check and reduced-motion check
     seo.js                Titles, descriptions and structured data for each route
     three-lite.js         Only the Three.js parts that are used
+  content/
+    en.js, es.js          Every word on the site, in English and Spanish
   test/setup.js           Test setup
   App.jsx                 Header, content, footer, and the section transition
-  routes.jsx              The routes, shared by the browser and the prerender
+  i18n.jsx                Language from the URL (/es), localized links, content merging
+  routes.jsx              The routes in both languages, shared by the browser and the prerender
   main.jsx                Starts React in the browser
   entry-server.jsx        Renders a route to HTML at build time
   index.css               Mobile-first styles (600, 900 and 1200 px steps)
@@ -142,18 +146,19 @@ src/
   - the email check;
   - the contact form: required fields, email format, focus on the first error, and the email it opens;
   - project data: every image, video and poster exists, and every repo link points to GitHub;
-  - SEO data: every route has a title of 60 characters or fewer and a description of 70 to 170.
+  - SEO data: every route in both languages has a title and a description of search-friendly length;
+  - content: the English and Spanish files have the same keys and no empty text.
 - **GitHub Actions** runs lint, tests and the build on every push and pull request.
-- **Lighthouse** (mobile): 100 for accessibility, best practices and SEO on every page; performance 91 to 98. No layout shift.
+- **Lighthouse:** version 2 scored 100 for accessibility, best practices and SEO. Run it again on the redesign after deploying.
 - Tested by hand at 320, 390, 768 and 1366 px wide, with no sideways scrolling and no tap target under 44 px.
 
 ## SEO
 
-- Every route is real HTML at build time, with its own title, description and canonical link.
+- Every route is real HTML at build time in English and Spanish, with its own title, description, canonical link, `hreflang` alternates and `og:locale`.
 - Open Graph and Twitter tags, with a 1200 x 630 preview image.
 - JSON-LD structured data: a `Person` (linked to GitHub and LinkedIn, alumnus of the University of Pennsylvania), the `WebSite`, and a `ProfilePage` on the home page.
-- `sitemap.xml` and `robots.txt`, and a real 404 page that asks search engines not to index it.
-- Responsive WebP images, preloaded fonts, and Three.js and Paper.js loaded after the page text.
+- `sitemap.xml` (with language alternates) and `robots.txt`, and a real 404 page that asks search engines not to index it.
+- Responsive WebP images, preloaded fonts, and Three.js loaded after the page text.
 - Favicon in the sizes Google uses next to search results (48, 96 and 192 px, plus `favicon.ico`), and a web app manifest.
 - **Search Console:** add the site as a URL-prefix property, choose the HTML tag method, and copy only the `content` code into a Vercel environment variable named `GOOGLE_SITE_VERIFICATION` (for Bing: `BING_SITE_VERIFICATION`). Redeploy, verify, then submit `sitemap.xml`.
 - **IndexNow:** the key file in `public/` lets Bing and other IndexNow engines be told about new pages.
@@ -191,7 +196,7 @@ Colors: ink `#0E1B3D`, accent `#3048E0` (`#6F86FF` on dark), paper `#F3F4F1`. Th
 ## Credits
 
 - Brief and curriculum: Penn LPS Coding Boot Camp, University of Pennsylvania.
-- [React](https://react.dev/), [React Router](https://reactrouter.com/), [Vite](https://vite.dev/), [Three.js](https://threejs.org/), [Paper.js](http://paperjs.org/) and [Motion](https://motion.dev/).
+- [React](https://react.dev/), [React Router](https://reactrouter.com/), [Vite](https://vite.dev/), [Three.js](https://threejs.org/) and [Motion](https://motion.dev/).
 - Testing: [Vitest](https://vitest.dev/) and [Testing Library](https://testing-library.com/).
 - Fonts: [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) and [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), self-hosted through [Fontsource](https://fontsource.org/).
 

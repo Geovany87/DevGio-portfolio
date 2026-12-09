@@ -2,7 +2,7 @@
 // and ends on the centre point, marked in the accent color. It is the dots of the portrait joined into
 // a line: separate pieces connected into one working thing.
 // "line" is the everyday mark; "dots" shows the grid points and is for large sizes only.
-export const MARK_PATH = "M38 10H10v28h28V24H24";
+const MARK_PATH = "M38 10H10v28h28V24H24";
 const GRID = [10, 24, 38];
 
 export default function Logo({ size = 28, variant = "line", className }) {
