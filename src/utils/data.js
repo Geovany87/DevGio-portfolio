@@ -113,6 +113,28 @@ export const projects = [
     ],
   },
   {
+    slug: "devgio-agentkit",
+    title: "DevGio AgentKit",
+    status: "Open source on GitHub, version 1.0.0, MIT license",
+    openSource: true,
+    summary:
+      "A Claude Code plugin that works like a small studio of AI specialists: 26 agents for web apps, logos and brands, client quotes for Puerto Rico and the US mainland, security reviews, industrial automation and R&D. It plans first, builds in git worktrees and checks its own work before saying done. Researched and built with Claude Code.",
+    built: [
+      "26 agents, each with a narrow job, its own tool permissions and isolated worktrees for builders, generated from one Python source so they never drift",
+      "A router skill with 13 references, every fact checked against official documentation and primary sources, dated and tagged with a confidence level",
+      "Cross-platform safety hooks in Node: block edits to secret files, TLS bypasses and root deletes, plus a test gate a cloned repository cannot switch on by itself",
+      "Auto-activation at session start, so Claude brings in the right agents whenever you ask it to create, build, design or price something",
+      "A classical-first optimizer that shrinks test suites, a validator and 66 automated tests running on Ubuntu and Windows",
+    ],
+    stack: ["Claude Code plugins", "Agent Skills", "Node.js", "Python", "GitHub Actions"],
+    live: "https://github.com/Geovany87/devgio-agentkit#install",
+    liveLabel: "See how to install it",
+    repo: "https://github.com/Geovany87/devgio-agentkit",
+    image: "/images/devgio-agentkit",
+    imageAlt: "DevGio AgentKit cover: 26 agents, 13 researched references, 66 automated tests and the two install commands",
+    media: [],
+  },
+  {
     slug: "portfolio",
     title: "This portfolio",
     status: "The site you are on",

@@ -14,7 +14,7 @@ export const pages = {
   },
   "/portfolio": {
     title: "Portfolio | Geovany Cardoza",
-    description: `Live client work by Geovany Cardoza: ${projects.filter((p) => p.live.startsWith("http")).map((p) => p.title).join(", ")}. Each project links to the live site and its code on GitHub.`,
+    description: `Live client work by Geovany Cardoza: ${projects.filter((p) => p.live.startsWith("http") && !p.openSource).map((p) => p.title).join(", ")}. Each project links to the live site and its code on GitHub.`,
   },
   "/contact": {
     title: "Contact | Geovany Cardoza",

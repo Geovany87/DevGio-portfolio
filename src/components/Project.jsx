@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 // `first` marks the project at the top of the page: its image is the first thing seen, so it loads
 // right away instead of waiting to be scrolled into view.
 export default function Project({ project, first = false }) {
-  const { slug, title, status, summary, built, stack, live, repo, image, imageAlt, media } = project;
+  const { slug, title, status, summary, built, stack, live, liveLabel, repo, image, imageAlt, media } = project;
   const external = live.startsWith("http");
   const linkProps = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
   // Outside sites open in a new tab; a link back into this site stays in the app, with no reload.
@@ -38,7 +38,7 @@ export default function Project({ project, first = false }) {
         <p className="stack"><span>Built with</span> {stack.join(", ")}</p>
 
         <p className="project-links">
-          {go({ className: "btn" }, external ? "Visit the live site" : "Back to About Me")}
+          {go({ className: "btn" }, liveLabel || (external ? "Visit the live site" : "Back to About Me"))}
           <a className="btn btn-quiet" href={repo} target="_blank" rel="noopener noreferrer">See the code on GitHub</a>
         </p>
       </div>
