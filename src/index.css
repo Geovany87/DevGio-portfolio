@@ -28,7 +28,7 @@
   --pad: 20px;
   --max: 1240px;
   --section: 88px;
-  --header: 64px;
+  --header: 106px;  /* two rows (brand, then nav) below 900px; one row of 64px from 900px */
   color-scheme: light;
 }
 
@@ -358,6 +358,7 @@ main { min-height: 60vh; }
 
 /* ---------- Laptop and desktop ---------- */
 @media (min-width: 900px) {
+  :root { --header: 64px; }
   :root { --pad: 48px; --section: 140px; }
   body { font-size: 18px; }
   .header-inner { grid-template-columns: auto 1fr auto; gap: 32px; padding-block: 8px; }
@@ -436,10 +437,11 @@ main { min-height: 60vh; }
 @keyframes settle { from { transform: scale(1.14); } to { transform: none; } }
 @keyframes draw-y { from { transform: scaleY(0); } to { transform: none; } }
 @keyframes draw-x { from { transform: scaleX(0); } to { transform: none; } }
-@keyframes rise { from { opacity: 0.2; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0.6; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .portrait img, .card-shot img, .btn, .door::after { transition: none; }
+  .motion-toggle { display: none; } /* the portrait is already still, so there is nothing to pause */
 }
 
 .print-only { display: none; }

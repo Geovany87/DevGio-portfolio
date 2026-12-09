@@ -235,7 +235,7 @@ export default function PortraitField({ src, alt, stage, paused = false }) {
       }
 
       const render = () => renderer.render(scene, camera);
-      let raf = 0, last = 0, visible = true, introStart = 0;
+      let raf = 0, last = 0, visible = true, introStart = 0, frozen = false;
       function frame(now) {
         raf = 0;
         const dt = Math.min(0.05, (now - (last || now)) / 1000);
@@ -253,7 +253,12 @@ export default function PortraitField({ src, alt, stage, paused = false }) {
       }
       function wake() {
         if (still) return;
-        if (pausedRef.current) { uniforms.uIntro.value = 1; render(); return; }
+        // Paused: draw the finished frame once, then stay idle until motion resumes or the size changes.
+        if (pausedRef.current) {
+          if (!frozen && visible && !document.hidden) { uniforms.uIntro.value = 1; render(); frozen = true; }
+          return;
+        }
+        frozen = false;
         if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); }
       }
 
@@ -293,12 +298,13 @@ export default function PortraitField({ src, alt, stage, paused = false }) {
         mat.dispose();
         dustGeo?.dispose();
         dustMat?.dispose();
+        renderer.forceContextLoss();
         renderer.dispose();
         renderer.domElement.remove();
       };
     }).catch(() => {});
 
-    return () => { cancelled = true; teardown(); };
+    return () => { cancelled = true; teardown(); setReady(false); };
   }, [src, stage]);
 
   return (

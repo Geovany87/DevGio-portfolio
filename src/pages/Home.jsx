@@ -30,11 +30,15 @@ export default function Home() {
   const stage = useRef(null);
   // The visitor's choice to pause the moving portrait, remembered between visits.
   const [paused, setPaused] = useState(false);
-  useEffect(() => { setPaused(localStorage.getItem("motion") === "paused"); }, []);
-  const toggleMotion = () => setPaused((p) => {
-    localStorage.setItem("motion", p ? "on" : "paused");
-    return !p;
-  });
+  // Storage can be blocked (private modes, strict settings); the toggle still works for this visit.
+  useEffect(() => {
+    try { setPaused(localStorage.getItem("motion") === "paused"); } catch { /* storage unavailable */ }
+  }, []);
+  const toggleMotion = () => {
+    const next = !paused;
+    setPaused(next);
+    try { localStorage.setItem("motion", next ? "paused" : "on"); } catch { /* storage unavailable */ }
+  };
   const projects = getProjects(lang);
   const [feature, ...rest] = projects.filter((p) => p.forClient);
   const agentkit = projects.find((p) => p.slug === "devgio-agentkit");
@@ -78,7 +82,7 @@ export default function Home() {
           <h3 className="sub-title">{h.business.servicesTitle}</h3>
           <div className="catalog">
             {h.business.serviceGroups.map((g) => (
-              <div className="catalog-group" key={g.title}>
+              <div key={g.title}>
                 <h4 className="catalog-title">{g.title}</h4>
                 <ul>
                   {g.items.map((s) => (

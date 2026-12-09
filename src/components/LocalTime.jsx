@@ -15,7 +15,7 @@ export default function LocalTime({ label }) {
   }, [lang]);
   return (
     <p className="local-time">
-      <span className="dot" aria-hidden="true" /> {label} <time suppressHydrationWarning>{now}</time>
+      <span className="dot" aria-hidden="true" /> {label} <time>{now}</time>
     </p>
   );
 }
