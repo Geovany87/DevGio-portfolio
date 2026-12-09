@@ -42,7 +42,9 @@ in English and Spanish, and fix the office computers and Wi-Fi when they act up.
 Open to full-time full-stack or front-end roles. Portfolio: [site URL]
 ```
 
-## "Starting at" price line (site, needs your numbers)
+## "Starting at" price line (ON HOLD: owner has no prices yet, 2026-12-09)
+
+Not on the site. The site already promises a written scope and a fixed price before any work starts, which covers the main concern clients raise. Revisit after a pricing study.
 
 Research: a starting price and what it includes filters out bad-fit leads. Fill the blanks only with prices you will honour; the project-pricing-quoter agent can work them out from your rates (Puerto Rico and US mainland tiers).
 
