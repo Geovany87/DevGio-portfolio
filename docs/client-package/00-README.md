@@ -27,10 +27,10 @@ No privacy policy or terms of service: the site collects no data (the contact fo
 | Services agreement (#2) | Yes | No: to be signed |
 | Final receipt (#5) | Yes ($0.00) | No: to be signed |
 | IP assignment or license (#8) | Yes (self-assignment note) | No: to be signed |
-| Certificate with hash manifest (#9) | Yes | Yes: `hash-manifest.csv`, 94 files, SHA-256 in the certificate (signature pending) |
+| Certificate with hash manifest (#9) | Yes | Yes: `hash-manifest.csv`, 95 files from d2338f3 (deployed), SHA-256 in the certificate (signature pending) |
 | Handoff and acceptance (#10) | Yes | No: to be signed; verification boxes unchecked |
 
-**Result: not delivered.** Every required document exists, but the package is open until the owner (1) regenerates the manifest if the final commit changes (current one covers `382e6c7`), (2) signs the documents, and (3) checks the handoff boxes. Merging and deploying are separate and need the owner's approval.
+**Result: not delivered.** Every required document exists, but the package is open until the owner (1) regenerates the manifest if the final commit changes (current one covers `d2338f3`, deployed to production 2026-12-09), (2) signs the documents, and (3) checks the handoff boxes. Merged to `main` and deployed to production with the owner's approval on 2026-12-09.
 
 ## Generate the manifest at delivery
 Hash a frozen copy (for example a `git archive` zip of the final commit, or the `dist/` build), not the working folder:

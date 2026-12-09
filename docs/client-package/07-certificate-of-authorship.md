@@ -9,16 +9,16 @@
 | # | Work | Type | Location | SHA-256 (first 16 chars) |
 |---|---|---|---|---|
 | 1 | DevGio logo (solid and node versions) | Logo artwork | `public/brand/`, blueprint in `docs/brand/logo-blueprint.md` | [at delivery] |
-| 2 | Portfolio website redesign v5 | Website design and source code | github.com/Geovany87/geovany-portfolio, branch `redesign-v5`, commit [at delivery] | [at delivery] |
+| 2 | Portfolio website redesign v5 | Website design and source code | github.com/Geovany87/geovany-portfolio, branch `main`, commit `d2338f3` (live at geovany-portfolio.vercel.app) | [at delivery] |
 | 3 | Site text, English and Spanish | Written content | `src/content/en.js`, `src/content/es.js` | [at delivery] |
 
 ## SHA-256 manifest
 **SHA-256 manifest: see hash-manifest.csv in this folder.**
 
 - Manifest file: `hash-manifest.csv` (written by `tools\New-HashManifest.ps1`)
-- Manifest SHA-256: `23E3DBA658BF0D52A66278F31EA9ADC1BD11298AB1FE50841F7AA6CA0B7F2EE6`
-- Computed on: `2026-12-09 22:31:42 UTC`, with Windows PowerShell `Get-FileHash -Algorithm SHA256`
-- Files covered: `94`, from `git archive 382e6c7` (branch `redesign-v5`), excluding `docs/client-package/`
+- Manifest SHA-256: `710A093799C4CB73747DF852EBCD6EAFED3FAEDB9FC54A1B92C92D9F94C7A1DF`
+- Computed on: `2026-12-09 23:06:12 UTC`, with Windows PowerShell `Get-FileHash -Algorithm SHA256`
+- Files covered: `95`, from `git archive d2338f3` (the commit deployed to production on main), excluding `docs/client-package/`
 
 Anyone can recompute the hashes. A match shows the files are identical to those recorded on that date.
 
