@@ -22,7 +22,8 @@ const en = {
     readCase: "Read the case study",
     backToWork: "All work",
     nextProject: "Next project",
-    builtWith: "Built with",
+    pauseMotion: "Pause motion",
+    playMotion: "Play motion",
     verify: "Verify this credential",
     about: "About",
   },
@@ -34,23 +35,42 @@ const en = {
     portraitAlt: "Portrait of Geovany Cardoza, drawn in dots that move away from your pointer",
     doorsLabel: "Choose what brings you here",
     doors: {
-      business: { title: "I run a business", text: "Services, how a project goes, and sites I've built for salons and a bakery." },
+      business: { title: "I run a business", text: "Websites, apps, logos, video and IT support, and the sites I have built." },
       hiring: { title: "I'm hiring", text: "Stack, credentials, open-source work and my resume." },
     },
 
+    timeLabel: "Philadelphia",
+    workTitle: "Selected work",
+    workLead: "Sites running today for salons in Puerto Rico and a treat maker in Philadelphia, each with its own admin panel.",
+    allWork: "See all work",
     business: {
       title: "For businesses",
       intro: "You get a site that brings in bookings and orders, and an admin panel so you change prices, photos and promotions yourself. If the office computers or Wi-Fi act up, I fix those too.",
-      services: [
+      servicesTitle: "What I make",
+      serviceGroups: [
         {
-          title: "Websites and web apps",
-          text: "Fast, mobile-first sites that install on a phone like an app, with your own admin panel.",
-          items: ["Booking and order requests by WhatsApp or text", "Admin panel, no developer needed for changes", "English and Spanish", "Found on Google, usable by everyone"],
+          title: "Build",
+          items: [
+            { title: "Websites", text: "Fast, bilingual business sites with your own admin panel for prices, photos and promotions." },
+            { title: "Web apps and SaaS", text: "Client portals, dashboards and subscription products with sign-in, payments and a database." },
+            { title: "Online ordering and stores", text: "Menus, catalogs and checkouts, or orders sent complete to WhatsApp." },
+            { title: "AI assistants and automation", text: "Chat assistants trained on your business, and workflows that connect the apps you already use." },
+          ],
         },
         {
-          title: "IT support",
-          text: "Hands-on help for small offices, shops and shop floors.",
-          items: ["PC setup, repair and upgrades", "Windows problems and slow computers", "Network and Wi-Fi", "Preventive maintenance"],
+          title: "Brand and media",
+          items: [
+            { title: "Logos and brand identity", text: "A logo built on a grid, colors, type and a short guide, with files for print and the web." },
+            { title: "Video editing", text: "Reels, Shorts, product videos and walkthroughs, cut, captioned and exported for each platform." },
+            { title: "Print and social graphics", text: "Flyers, business cards, QR cards and posts sized for print and every feed." },
+          ],
+        },
+        {
+          title: "Grow and support",
+          items: [
+            { title: "Search and Google presence", text: "Google Business Profile, Search Console, structured data and a fast site that ranks." },
+            { title: "IT support and networks", text: "PC setup and repair, Windows problems, Wi-Fi and networks, and preventive maintenance." },
+          ],
         },
       ],
       processTitle: "How a project goes",
@@ -60,7 +80,6 @@ const en = {
         { title: "I build, you review", text: "You see the site on your phone while it is built and tell me what to change." },
         { title: "Launch and hand over", text: "Your domain, your admin password, a QR code for the front desk, and me a message away." },
       ],
-      workTitle: "Sites running today",
       cta: "Tell me about your business",
     },
 
@@ -93,6 +112,7 @@ const en = {
     otherWork: "Open source and this site",
     goal: "The goal",
     built: "What I built",
+    meta: { client: "Client", stack: "Built with", status: "Status" },
     recordings: "Recordings",
   },
 
@@ -114,6 +134,12 @@ const en = {
       message: "Write a message.",
     },
     subject: { business: "Project inquiry from", job: "Job opportunity for Geovany, from", other: "Portfolio message from" },
+  },
+
+  cta: {
+    title: "Have a project or a role in mind?",
+    text: "Websites, apps, brands, video or IT. I answer within one business day, in English or Spanish.",
+    button: "Start a conversation",
   },
 
   resume: {

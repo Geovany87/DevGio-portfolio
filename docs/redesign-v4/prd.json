@@ -1,0 +1,158 @@
+[
+  {
+    "id": "T1",
+    "title": "Foundation: ink tokens, grain, sticky ink header, ink page head band, reduced-motion base",
+    "depends_on": [],
+    "files": ["src/index.css", "src/components/Header.jsx (assumed name; confirm with ls src/components)", "src/components/PageHead.jsx (new, shared ink head band)", "src/routes.jsx"],
+    "acceptance_criteria": [
+      "CSS custom properties exist for ink #0E1B3D, ink-soft, paper, hairline and accent; no hard-coded duplicate hex outside :root",
+      "Header is position: sticky on ink and stays readable over every section",
+      "Every route (/, /es, /portfolio, /portfolio/:slug, contact, employers) renders an ink head band as its first block",
+      "Grain texture is applied only to ink bands via a pseudo-element with pointer-events: none",
+      "A single @media (prefers-reduced-motion: reduce) block disables all v4 animations and transitions",
+      "No change to src/content shape"
+    ],
+    "verify": ["npm run lint", "npm run test -- --run", "npm run build", "Manual: open /, /es and one case study; confirm ink band first on each"],
+    "status": "pending"
+  },
+  {
+    "id": "T2",
+    "title": "Hero: full-viewport ink, word-by-word headline reveal, local time, pointer-tilt dot portrait, dust, scroll dispersal",
+    "depends_on": ["T1"],
+    "files": ["src/components/Hero.jsx (assumed)", "src/components/PortraitField.jsx", "src/index.css", "src/utils/data.js (only if hero copy keys needed)"],
+    "acceptance_criteria": [
+      "Hero is 100svh on ink; headline is real text in the DOM, split per word into spans, each revealed with a staggered CSS animation on load",
+      "Headline is fully visible and complete with no JS and under prefers-reduced-motion (no reveal, no tilt, no dust drift)",
+      "Portrait tilts toward the pointer with damping; touch devices get no tilt",
+      "Depth dust drifts slowly; a visible pause control exists OR drift stops after 5 s (WCAG 2.2.2)",
+      "Portrait disperses as hero scrolls out, driven by scroll progress, and fully reassembles when scrolling back",
+      "Local time renders in the visitor timezone and in Puerto Rico time with an aria-hidden decorative separator; it does not announce every tick (no aria-live)",
+      "Canvas has role=img or aria-hidden with the headline carrying the meaning"
+    ],
+    "verify": ["npm run check", "Manual: pointer tilt on desktop, no tilt on touch emulation", "Manual: DevTools Rendering > emulate prefers-reduced-motion: reduce, hero static and complete", "Manual: tab through hero, focus ring visible on ink"],
+    "status": "pending"
+  },
+  {
+    "id": "T3",
+    "title": "Selected work editorial layout with scroll-driven image unclip reveal",
+    "depends_on": ["T1"],
+    "files": ["src/components/SelectedWork.jsx (assumed)", "src/index.css"],
+    "acceptance_criteria": [
+      "Layout is one full-width feature plus two secondary cards, stacking to one column under 768px",
+      "Unclip reveal uses animation-timeline: view() inside @supports (animation-timeline: view()) and @media (prefers-reduced-motion: no-preference)",
+      "Without support or with reduced motion, images are fully visible (no clip-path left applied)",
+      "Each card is one link with a visible name and a unique accessible name; images have alt text from content",
+      "Images carry width/height and loading=lazy except the first feature if above the fold; no layout shift"
+    ],
+    "verify": ["npm run check", "Manual: Chrome shows reveal; Firefox/Safari without support shows images fully", "Chrome DevTools Performance: CLS < 0.1 on /"],
+    "status": "pending"
+  },
+  {
+    "id": "T4",
+    "title": "Services catalog: Build / Brand and media / Grow and support, hairline-ruled rows, EN and ES content",
+    "depends_on": ["T1"],
+    "files": ["src/content/en.js", "src/content/es.js", "src/utils/data.js", "src/components/Services.jsx (assumed)", "src/routes.jsx", "src/index.css"],
+    "acceptance_criteria": [
+      "Three groups render: Build (websites; web apps and SaaS; online ordering and stores; AI assistants and automation), Brand and media (logos and brand identity; video editing; print and social graphics), Grow and support (search and Google presence; IT support)",
+      "All 9 services exist in en.js and es.js with identical keys and order; ES is real Spanish, not placeholder",
+      "Each row is a hairline-ruled row: number, title, one-line description, deliverables; semantic list markup (ul/li) with group headings (h2/h3 in order)",
+      "Each row links to contact with the service topic prefilled (reuse the v3 contact topic mechanism)",
+      "No prices or claims invented; any pricing text is marked TODO for owner"
+    ],
+    "verify": ["npm run test -- --run (shape-parity test passes)", "npm run build", "Manual: /services (or section) in EN and ES lists 9 rows in 3 groups"],
+    "status": "pending"
+  },
+  {
+    "id": "T5",
+    "title": "Process steps with scroll-drawn line, employer path polish, footer CTA band",
+    "depends_on": ["T1", "T4"],
+    "files": ["src/components/Process.jsx (assumed)", "src/components/Footer.jsx (assumed)", "src/pages/Employers.jsx (assumed)", "src/content/en.js", "src/content/es.js", "src/index.css"],
+    "acceptance_criteria": [
+      "Connecting line draws with animation-timeline: scroll()/view() under @supports and no-preference; otherwise it is fully drawn and static",
+      "Steps are an ordered list (ol) and read correctly without the line",
+      "Employer path retains v3 content and adopts ink head band and hairline styling; no content regressions",
+      "Footer CTA band: giant line plus email as a mailto link, ink with grain, visible focus ring, email text selectable and copyable",
+      "Footer band appears on every page in both languages"
+    ],
+    "verify": ["npm run check", "Manual: scroll process section, line draws; reduced-motion shows full line", "Manual: keyboard-focus the email link on ink"],
+    "status": "pending"
+  },
+  {
+    "id": "T6",
+    "title": "Case study page: credits meta row and full-bleed image",
+    "depends_on": ["T1"],
+    "files": ["src/pages/CaseStudy.jsx (assumed)", "src/utils/data.js", "src/content/en.js", "src/content/es.js", "src/index.css"],
+    "acceptance_criteria": [
+      "Credits row shows role, year, stack, client/type using dl/dt/dd; labels localised",
+      "Hero image is full-bleed (100vw without horizontal scroll at 320px to 1920px) with alt text and fixed aspect ratio",
+      "All existing /portfolio/:slug routes still prerender in EN and /es",
+      "Missing optional credit fields are omitted, not shown as empty"
+    ],
+    "verify": ["npm run check", "Manual: each case study at 320px and 1440px, no horizontal scroll (document.documentElement.scrollWidth <= innerWidth)"],
+    "status": "pending"
+  },
+  {
+    "id": "T7",
+    "title": "Accessibility gate (WCAG 2.2 AA)",
+    "depends_on": ["T2", "T3", "T4", "T5", "T6"],
+    "files": ["src/index.css", "src/components/*", "src/test/a11y.test.jsx (new, optional)"],
+    "acceptance_criteria": [
+      "Text on ink meets contrast: body >= 4.5:1, large text and UI components >= 3:1; measured values recorded in docs/redesign-v4/qa-notes.md",
+      "Hairlines and focus rings on ink >= 3:1 against ink (SC 1.4.11, 2.4.11/2.4.13 focus appearance)",
+      ":focus-visible style is defined for dark and light surfaces; no outline: none without replacement; sticky header does not obscure focused elements (scroll-padding-top set, SC 2.4.11)",
+      "prefers-reduced-motion: reduce yields no word reveal, tilt, dust drift, unclip or line draw; content fully visible",
+      "Any auto-moving content over 5 s (dust) has a pause control or stops automatically (SC 2.2.2)",
+      "Interactive targets >= 24x24 CSS px (SC 2.5.8); one h1 per page; skip link works; html lang is en or es",
+      "axe scan on /, /es, /portfolio/<slug>, contact reports 0 serious or critical violations"
+    ],
+    "verify": ["npm run check", "npx @axe-core/cli http://localhost:4173/ http://localhost:4173/es (after npm run build && npm run preview)", "Manual keyboard-only pass of home and contact", "Manual: emulate reduced motion and screen-read hero headline once"],
+    "status": "pending"
+  },
+  {
+    "id": "T8",
+    "title": "Performance gate: text LCP, lazy paused WebGL, DPR cap",
+    "depends_on": ["T2", "T3"],
+    "files": ["src/components/PortraitField.jsx", "src/components/Hero.jsx (assumed)", "vite.config.js (only if chunking needed)"],
+    "acceptance_criteria": [
+      "LCP element on / and /es is the headline text (confirmed in Lighthouse/DevTools LCP attribution), not the canvas or an image",
+      "Three.js is loaded via dynamic import() after first paint/idle and is absent from the initial JS bundle",
+      "Render loop pauses when hero is offscreen (IntersectionObserver) and when document is hidden; resumes on return",
+      "renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); renderer, geometry, materials and listeners disposed on unmount",
+      "Prerendered HTML contains the headline text without JS; no WebGL support or reduced data falls back to a static portrait image",
+      "Mobile Lighthouse: LCP <= 2.5s, CLS <= 0.1, TBT reasonable (record numbers; targets are assumptions)"
+    ],
+    "verify": ["npm run build then inspect dist/ for Three.js in a separate chunk", "npx lighthouse http://localhost:4173/ --preset=desktop and mobile (after npm run preview)", "Manual: scroll hero away, DevTools Performance shows no rAF activity"],
+    "status": "pending"
+  },
+  {
+    "id": "T9",
+    "title": "Bilingual parity gate",
+    "depends_on": ["T4", "T5", "T6"],
+    "files": ["src/content/en.js", "src/content/es.js", "src/content/*.test.js (existing shape test)"],
+    "acceptance_criteria": [
+      "Existing shape test passes and covers all new keys (services, process, footer CTA, credits, hero, time labels)",
+      "No hard-coded user-visible strings in components; all come from content files",
+      "Every prerendered EN page has an /es twin in dist/ with lang='es', translated title and meta description, and hreflang alternates",
+      "Word-reveal headline works in ES (longer words do not overflow at 320px)",
+      "Owner reviews ES copy (marked as needing human review)"
+    ],
+    "verify": ["npm run test -- --run", "npm run build then compare file lists: dist/ vs dist/es/", "Manual: toggle language on every page type"],
+    "status": "pending"
+  },
+  {
+    "id": "T10",
+    "title": "QA and release gate: full check, branch pushed, Vercel preview verified",
+    "depends_on": ["T7", "T8", "T9"],
+    "files": ["docs/redesign-v4/qa-notes.md"],
+    "acceptance_criteria": [
+      "npm run check exits 0 on a clean tree",
+      "All earlier tasks have status done and each change was committed and pushed to branch redesign-v4 (git log origin/redesign-v4 matches local HEAD)",
+      "Vercel preview deployment for redesign-v4 is Ready; / and /es, one case study, services, employers and contact load with no console errors and no 404 assets",
+      "Preview checked at 375px, 768px and 1440px in Chrome and one of Safari/Firefox (fallbacks for animation-timeline verified)",
+      "Production (main) and branch redesign-v3 are untouched; no merge to main without explicit owner approval",
+      "qa-notes.md lists what was verified, what was not, and the owner decisions pending"
+    ],
+    "verify": ["npm run check", "git status --short (empty)", "git fetch origin && git rev-parse HEAD origin/redesign-v4 (identical)", "Vercel dashboard or MCP list_deployments: latest redesign-v4 deployment state READY", "Manual: open preview URL and walk the checklist"],
+    "status": "pending"
+  }
+]

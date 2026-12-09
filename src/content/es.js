@@ -21,7 +21,8 @@ const es = {
     readCase: "Ver el caso completo",
     backToWork: "Todos los trabajos",
     nextProject: "Siguiente proyecto",
-    builtWith: "Hecho con",
+    pauseMotion: "Pausar movimiento",
+    playMotion: "Reanudar movimiento",
     verify: "Verificar esta credencial",
     about: "Sobre",
   },
@@ -33,23 +34,42 @@ const es = {
     portraitAlt: "Retrato de Geovany Cardoza hecho de puntos que se apartan de tu cursor",
     doorsLabel: "Escoge qué te trae por aquí",
     doors: {
-      business: { title: "Tengo un negocio", text: "Servicios, cómo trabajamos y páginas que he hecho para salones y una repostería." },
+      business: { title: "Tengo un negocio", text: "Páginas, apps, logos, video y soporte técnico, y los sitios que he hecho." },
       hiring: { title: "Estoy contratando", text: "Tecnologías, credenciales, código abierto y mi currículum." },
     },
 
+    timeLabel: "Filadelfia",
+    workTitle: "Trabajos seleccionados",
+    workLead: "Páginas funcionando hoy para salones en Puerto Rico y una repostería en Filadelfia, cada una con su propio panel.",
+    allWork: "Ver todos los trabajos",
     business: {
       title: "Para negocios",
       intro: "Recibes una página que te trae citas y pedidos, y un panel para cambiar precios, fotos y promociones tú mismo. Y si las computadoras o el Wi-Fi de la oficina fallan, también los arreglo.",
-      services: [
+      servicesTitle: "Lo que hago",
+      serviceGroups: [
         {
-          title: "Páginas web y aplicaciones",
-          text: "Sitios rápidos, pensados primero para el celular, que se instalan como app y traen tu propio panel de administración.",
-          items: ["Citas y pedidos por WhatsApp o texto", "Panel de administración, sin llamar a un programador", "Español e inglés", "Visible en Google y fácil de usar para todos"],
+          title: "Construir",
+          items: [
+            { title: "Páginas web", text: "Sitios rápidos y bilingües, con tu propio panel para cambiar precios, fotos y promociones." },
+            { title: "Aplicaciones web y SaaS", text: "Portales de clientes, paneles y productos por suscripción con inicio de sesión, pagos y base de datos." },
+            { title: "Pedidos y tiendas en línea", text: "Menús, catálogos y pagos en línea, o pedidos que llegan completos a WhatsApp." },
+            { title: "Asistentes de IA y automatización", text: "Asistentes de chat que conocen tu negocio, y flujos que conectan las apps que ya usas." },
+          ],
         },
         {
-          title: "Soporte técnico",
-          text: "Ayuda en persona para oficinas, tiendas y talleres.",
-          items: ["Instalación, reparación y mejoras de PC", "Problemas de Windows y computadoras lentas", "Red y Wi-Fi", "Mantenimiento preventivo"],
+          title: "Marca y contenido",
+          items: [
+            { title: "Logos e identidad de marca", text: "Un logo construido sobre una retícula, colores, tipografía y una guía corta, con archivos para imprimir y para la web." },
+            { title: "Edición de video", text: "Reels, Shorts, videos de producto y recorridos, editados, con subtítulos y exportados para cada plataforma." },
+            { title: "Impresos y gráficos para redes", text: "Hojas sueltas, tarjetas de presentación, tarjetas con QR y publicaciones del tamaño correcto." },
+          ],
+        },
+        {
+          title: "Crecer y mantener",
+          items: [
+            { title: "Búsqueda y presencia en Google", text: "Perfil de Negocio en Google, Search Console, datos estructurados y un sitio rápido que aparece." },
+            { title: "Soporte técnico y redes", text: "Instalación y reparación de PC, problemas de Windows, Wi-Fi y redes, y mantenimiento preventivo." },
+          ],
         },
       ],
       processTitle: "Cómo va un proyecto",
@@ -59,7 +79,6 @@ const es = {
         { title: "Yo construyo, tú revisas", text: "Ves la página en tu celular mientras se hace y me dices qué cambiar." },
         { title: "Lanzamiento y entrega", text: "Tu dominio, tu contraseña del panel, un código QR para el mostrador y yo a un mensaje de distancia." },
       ],
-      workTitle: "Páginas funcionando hoy",
       cta: "Cuéntame de tu negocio",
     },
 
@@ -92,6 +111,7 @@ const es = {
     otherWork: "Código abierto y este sitio",
     goal: "El objetivo",
     built: "Lo que hice",
+    meta: { client: "Cliente", stack: "Hecho con", status: "Estado" },
     recordings: "Grabaciones",
   },
 
@@ -113,6 +133,12 @@ const es = {
       message: "Escribe un mensaje.",
     },
     subject: { business: "Consulta de proyecto de", job: "Oportunidad de empleo para Geovany, de", other: "Mensaje del portafolio de" },
+  },
+
+  cta: {
+    title: "¿Tienes un proyecto o una posición en mente?",
+    text: "Páginas, apps, marcas, video o soporte técnico. Contesto en un día laborable, en español o en inglés.",
+    button: "Empecemos a hablar",
   },
 
   resume: {

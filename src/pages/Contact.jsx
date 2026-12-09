@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { profile } from "../utils/data.js";
 import { validateEmail } from "../utils/helpers.js";
 import { useT } from "../i18n.jsx";
+import PageHead from "../components/PageHead.jsx";
 
 const empty = { name: "", email: "", message: "" };
 const topics = ["business", "job", "other"];
@@ -65,12 +66,11 @@ export default function Contact() {
   };
 
   return (
-    <div className="wrap page contact">
-      <header className="page-head">
-        <h1>{t.title}</h1>
-        <p className="lead">{t.lead}</p>
+    <>
+      <PageHead title={t.title} lead={t.lead}>
         <p className="direct">{t.direct} <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
-      </header>
+      </PageHead>
+      <div className="wrap page contact">
 
       <form className="form" onSubmit={onSubmit} noValidate>
         <fieldset className="topics">
@@ -90,6 +90,7 @@ export default function Contact() {
           {sent && `${t.sent} ${profile.email}.`}
         </p>
       </form>
-    </div>
+      </div>
+    </>
   );
 }

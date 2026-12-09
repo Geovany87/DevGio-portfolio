@@ -1,31 +1,38 @@
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "../utils/helpers.js";
 
-const COLS = 150; // dots across; rows follow the photo's shape
+const COLS = 160; // dots across; rows follow the photo's shape
+const DUST = 900; // slow drifting points behind the portrait, for depth
 
 const vertex = /* glsl */ `
   attribute float aLum;
   attribute vec3 aScatter;
   uniform float uTime;
   uniform float uIntro;
+  uniform float uScroll;
   uniform float uPixel;
   uniform vec2 uPointer;
   uniform float uPointerOn;
   varying float vLum;
   varying float vHot;
+  varying float vFade;
 
   void main() {
+    // Arrive from a scattered cloud on load, and break apart into depth as the hero scrolls away.
     float t = 1.0 - pow(1.0 - uIntro, 3.0);
+    float s = uScroll * uScroll;
     vec3 p = mix(aScatter, position, t);
-    p.z += sin(uTime * 0.7 + position.x * 3.0 + position.y * 2.0) * 0.012;
+    p = mix(p, aScatter * vec3(1.6, 1.6, 1.0) + vec3(0.0, 0.0, 1.6), s * 0.85);
+    p.z += sin(uTime * 0.7 + position.x * 3.0 + position.y * 2.0) * 0.014;
 
     vec2 d = p.xy - uPointer;
-    float f = uPointerOn * smoothstep(0.32, 0.0, length(d));
-    p.xy += normalize(d + 1e-5) * f * 0.1;
-    p.z += f * 0.3;
+    float f = uPointerOn * smoothstep(0.34, 0.0, length(d)) * (1.0 - s);
+    p.xy += normalize(d + 1e-5) * f * 0.11;
+    p.z += f * 0.35;
 
     vLum = aLum;
     vHot = f;
+    vFade = 1.0 - s * 0.9;
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
     gl_PointSize = (0.7 + aLum * 2.6) * uPixel * (3.2 / -mv.z);
@@ -35,12 +42,40 @@ const vertex = /* glsl */ `
 const fragment = /* glsl */ `
   varying float vLum;
   varying float vHot;
+  varying float vFade;
   void main() {
     vec2 c = gl_PointCoord - 0.5;
     if (dot(c, c) > 0.25) discard;
     vec3 paper = vec3(0.953, 0.957, 0.945);
-    vec3 signal = vec3(0.47, 0.56, 1.0);
-    gl_FragColor = vec4(mix(paper, signal, vHot), 0.42 + 0.58 * vLum);
+    vec3 signal = vec3(0.55, 0.61, 1.0);
+    gl_FragColor = vec4(mix(paper, signal, vHot), (0.4 + 0.6 * vLum) * vFade);
+  }
+`;
+
+const dustVertex = /* glsl */ `
+  uniform float uTime;
+  uniform float uPixel;
+  uniform float uScroll;
+  attribute float aSeed;
+  varying float vA;
+  void main() {
+    vec3 p = position;
+    p.y += mod(uTime * 0.02 * (0.5 + aSeed) + aSeed * 7.0, 4.0) - 2.0;
+    p.x += sin(uTime * 0.15 + aSeed * 12.0) * 0.05;
+    p.z += uScroll * 1.2;
+    vA = 0.18 + 0.35 * aSeed;
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    gl_Position = projectionMatrix * mv;
+    gl_PointSize = (0.6 + aSeed * 1.4) * uPixel * (3.2 / -mv.z);
+  }
+`;
+
+const dustFragment = /* glsl */ `
+  varying float vA;
+  void main() {
+    vec2 c = gl_PointCoord - 0.5;
+    if (dot(c, c) > 0.25) discard;
+    gl_FragColor = vec4(0.55, 0.61, 1.0, vA);
   }
 `;
 
@@ -73,7 +108,7 @@ function sample(img) {
       if (l < 0.06) continue;
       const jx = (Math.random() - 0.5) * 0.004;
       const jy = (Math.random() - 0.5) * 0.004;
-      pos.push((x / COLS - 0.5) * 2 + jx, -(y / rows - 0.5) * 2 * aspect + jy, (l - 0.5) * 0.3);
+      pos.push((x / COLS - 0.5) * 2 + jx, -(y / rows - 0.5) * 2 * aspect + jy, (l - 0.5) * 0.34);
       lum.push(l);
       const r = 1.2 + Math.random() * 1.6;
       const a = Math.random() * Math.PI * 2;
@@ -83,12 +118,26 @@ function sample(img) {
   return { pos, lum, scatter, aspect };
 }
 
-// The About page's portrait: the photo first, then the same photo rebuilt as a field of dots
-// in Three.js that steps aside around your pointer or finger. With reduced motion it is drawn
-// once, already assembled. If WebGL is not available, the plain photo stays.
-export default function PortraitField({ src, alt }) {
+function dustCloud(n) {
+  const pos = [], seed = [];
+  for (let i = 0; i < n; i++) {
+    pos.push((Math.random() - 0.5) * 5, (Math.random() - 0.5) * 4, -0.6 - Math.random() * 2.4);
+    seed.push(Math.random());
+  }
+  return { pos, seed };
+}
+
+// The hero's portrait: the photo first, then the same photo rebuilt as a 3D field of dots in
+// Three.js. The field turns toward the pointer anywhere over `stage` (the hero), steps aside
+// around it, and breaks apart into depth as the hero scrolls away. With reduced motion it is
+// drawn once, assembled and still. Without WebGL the plain photo stays.
+export default function PortraitField({ src, alt, stage, paused = false }) {
   const host = useRef(null);
   const [ready, setReady] = useState(false);
+  // Paused by the visitor (WCAG 2.2.2): the scene stops on its current frame until played again.
+  const pausedRef = useRef(paused);
+  const wakeRef = useRef(() => {});
+  useEffect(() => { pausedRef.current = paused; wakeRef.current(); }, [paused]);
 
   useEffect(() => {
     let cancelled = false;
@@ -97,6 +146,7 @@ export default function PortraitField({ src, alt }) {
     Promise.all([import("../utils/three-lite.js"), loadImage(src)]).then(([THREE, img]) => {
       if (cancelled || !host.current) return;
       const el = host.current;
+      const area = stage?.current || el;
       let renderer;
       try {
         renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "low-power" });
@@ -113,14 +163,30 @@ export default function PortraitField({ src, alt }) {
       const uniforms = {
         uTime: { value: 0 },
         uIntro: { value: still ? 1 : 0 },
+        uScroll: { value: 0 },
         uPixel: { value: 1 },
         uPointer: { value: new THREE.Vector2(9, 9) },
         uPointerOn: { value: 0 },
       };
       const mat = new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms, transparent: true, depthWrite: false });
       const scene = new THREE.Scene();
+      const group = new THREE.Group();
       const field = new THREE.Points(geo, mat);
-      scene.add(field);
+      group.add(field);
+
+      let dustGeo, dustMat;
+      if (!still) {
+        const d = dustCloud(DUST);
+        dustGeo = new THREE.BufferGeometry();
+        dustGeo.setAttribute("position", new THREE.Float32BufferAttribute(d.pos, 3));
+        dustGeo.setAttribute("aSeed", new THREE.Float32BufferAttribute(d.seed, 1));
+        dustMat = new THREE.ShaderMaterial({
+          vertexShader: dustVertex, fragmentShader: dustFragment, transparent: true, depthWrite: false,
+          uniforms: { uTime: uniforms.uTime, uPixel: uniforms.uPixel, uScroll: uniforms.uScroll },
+        });
+        group.add(new THREE.Points(dustGeo, dustMat));
+      }
+      scene.add(group);
       const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 20);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       el.appendChild(renderer.domElement);
@@ -131,33 +197,42 @@ export default function PortraitField({ src, alt }) {
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         // Fit the whole portrait, with a little room around it.
-        const fitH = (aspect * 2 * 0.98) / 2 / Math.tan((camera.fov * Math.PI) / 360);
-        const fitW = (2 * 0.98) / 2 / Math.tan((camera.fov * Math.PI) / 360) / camera.aspect;
+        const fitH = (aspect * 2 * 1.02) / 2 / Math.tan((camera.fov * Math.PI) / 360);
+        const fitW = (2 * 1.02) / 2 / Math.tan((camera.fov * Math.PI) / 360) / camera.aspect;
         camera.position.z = Math.max(fitH, fitW);
         camera.updateProjectionMatrix();
-        uniforms.uPixel.value = renderer.getPixelRatio() * (h / 520);
+        uniforms.uPixel.value = renderer.getPixelRatio() * (h / 560);
         render();
       }
 
-      // Pointer position on the portrait's plane (z = 0).
+      // Pointer position on the portrait's plane (z = 0), and a tilt from anywhere over the stage.
       const ndc = new THREE.Vector2();
       const ray = new THREE.Raycaster();
       const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
       const hit = new THREE.Vector3();
+      const tilt = new THREE.Vector2();
       let target = 0;
-      let tilt = new THREE.Vector2();
       function onMove(e) {
         const r = el.getBoundingClientRect();
         ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        const s = area.getBoundingClientRect();
+        tilt.set(((e.clientX - s.left) / s.width) * 2 - 1, -((e.clientY - s.top) / s.height) * 2 + 1);
         ray.setFromCamera(ndc, camera);
         if (ray.ray.intersectPlane(plane, hit)) uniforms.uPointer.value.set(hit.x, hit.y);
-        tilt.set(ndc.x, ndc.y);
-        target = 1;
+        target = Math.abs(ndc.x) < 1.1 && Math.abs(ndc.y) < 1.1 ? 1 : 0;
         wake();
       }
       const onLeave = () => { target = 0; tilt.set(0, 0); wake(); };
       // A finger has no hover, so the dots settle back when it lifts.
       const onUp = (e) => { if (e.pointerType !== "mouse") onLeave(); };
+
+      // 0 while the hero fills the screen, 1 once it has scrolled away.
+      let scrollTarget = 0;
+      function onScroll() {
+        const r = area.getBoundingClientRect();
+        scrollTarget = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height * 0.85)));
+        wake();
+      }
 
       const render = () => renderer.render(scene, camera);
       let raf = 0, last = 0, visible = true, introStart = 0;
@@ -166,16 +241,19 @@ export default function PortraitField({ src, alt }) {
         const dt = Math.min(0.05, (now - (last || now)) / 1000);
         last = now;
         if (!introStart) introStart = now;
+        const k = Math.min(1, dt * 3);
         uniforms.uTime.value += dt;
-        uniforms.uIntro.value = Math.min(1, (now - introStart) / 1800);
+        uniforms.uIntro.value = Math.min(1, (now - introStart) / 2200);
         uniforms.uPointerOn.value += (target - uniforms.uPointerOn.value) * Math.min(1, dt * 6);
-        field.rotation.y += (tilt.x * 0.22 - field.rotation.y) * Math.min(1, dt * 3);
-        field.rotation.x += (-tilt.y * 0.14 - field.rotation.x) * Math.min(1, dt * 3);
+        uniforms.uScroll.value += (scrollTarget - uniforms.uScroll.value) * Math.min(1, dt * 8);
+        group.rotation.y += (tilt.x * 0.28 - group.rotation.y) * k;
+        group.rotation.x += (-tilt.y * 0.16 - group.rotation.x) * k;
         render();
-        if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+        if (visible && !document.hidden && !pausedRef.current) raf = requestAnimationFrame(frame);
       }
       function wake() {
         if (still) return;
+        if (pausedRef.current) { uniforms.uIntro.value = 1; render(); return; }
         if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); }
       }
 
@@ -186,35 +264,42 @@ export default function PortraitField({ src, alt }) {
       const onVis = () => wake();
       document.addEventListener("visibilitychange", onVis);
       if (!still) {
-        el.addEventListener("pointermove", onMove);
-        el.addEventListener("pointerdown", onMove);
-        el.addEventListener("pointerleave", onLeave);
-        el.addEventListener("pointercancel", onLeave);
-        el.addEventListener("pointerup", onUp);
+        area.addEventListener("pointermove", onMove);
+        area.addEventListener("pointerdown", onMove);
+        area.addEventListener("pointerleave", onLeave);
+        area.addEventListener("pointercancel", onLeave);
+        area.addEventListener("pointerup", onUp);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
       }
       resize();
       setReady(true);
+      wakeRef.current = wake;
       wake();
 
       teardown = () => {
+        wakeRef.current = () => {};
         if (raf) cancelAnimationFrame(raf);
         ro.disconnect();
         io.disconnect();
         document.removeEventListener("visibilitychange", onVis);
-        el.removeEventListener("pointermove", onMove);
-        el.removeEventListener("pointerdown", onMove);
-        el.removeEventListener("pointerleave", onLeave);
-        el.removeEventListener("pointercancel", onLeave);
-        el.removeEventListener("pointerup", onUp);
+        area.removeEventListener("pointermove", onMove);
+        area.removeEventListener("pointerdown", onMove);
+        area.removeEventListener("pointerleave", onLeave);
+        area.removeEventListener("pointercancel", onLeave);
+        area.removeEventListener("pointerup", onUp);
+        window.removeEventListener("scroll", onScroll);
         geo.dispose();
         mat.dispose();
+        dustGeo?.dispose();
+        dustMat?.dispose();
         renderer.dispose();
         renderer.domElement.remove();
       };
     }).catch(() => {});
 
     return () => { cancelled = true; teardown(); };
-  }, [src]);
+  }, [src, stage]);
 
   return (
     <div className={`portrait${ready ? " is-ready" : ""}`} ref={host} role="img" aria-label={alt}>

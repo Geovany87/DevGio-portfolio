@@ -1,6 +1,7 @@
 import { profile } from "../utils/data.js";
 import { DownloadIcon } from "../components/Icons.jsx";
 import Certification from "../components/Certification.jsx";
+import PageHead from "../components/PageHead.jsx";
 import { getCertifications, useLang, useT } from "../i18n.jsx";
 
 export default function Resume() {
@@ -8,13 +9,15 @@ export default function Resume() {
   const t = useT();
   const r = t.resume;
   return (
-    <div className="wrap page resume">
-      <header className="page-head">
-        <p className="print-only print-name" aria-hidden="true">{profile.name}</p>
-        <h1 className="screen-only">{r.title}</h1>
-        <p className="print-only contact-line">{profile.city}, {profile.email}, github.com/Geovany87, linkedin.com/in/geovany-cardoza-b4b251317</p>
-        <p className="lead">{r.lead}</p>
-        <p className="actions screen-only"><a className="btn" href={profile.resume} download><DownloadIcon /> {t.ui.downloadPdf}</a></p>
+    <>
+      <PageHead title={r.title} lead={r.lead}>
+        <p className="actions"><a className="btn btn-light" href={profile.resume} download><DownloadIcon /> {t.ui.downloadPdf}</a></p>
+      </PageHead>
+      <div className="wrap page resume">
+      <header className="print-only print-head">
+        <p className="print-name">{profile.name}</p>
+        <p className="contact-line">{profile.city}, {profile.email}, github.com/Geovany87, linkedin.com/in/geovany-cardoza-b4b251317</p>
+        <p>{r.lead}</p>
       </header>
 
       <section aria-labelledby="prof-title">
@@ -54,6 +57,7 @@ export default function Resume() {
         <h2 id="cert-title">{r.certifications}</h2>
         {getCertifications(lang).filter((c) => c.kind === "certification").map((c) => <Certification key={c.key} cert={c} />)}
       </section>
-    </div>
+      </div>
+    </>
   );
 }

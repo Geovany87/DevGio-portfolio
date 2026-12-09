@@ -24,7 +24,8 @@ export default function Header() {
   const switchTo = known ? localize(path, other) : localize("/", other);
 
   return (
-    <header className="header wrap">
+    <header className="header">
+      <div className="wrap header-inner">
       <LLink to="/" className="brand">
         <Logo className="brand-mark" />
         <span className="brand-text">
@@ -44,6 +45,7 @@ export default function Header() {
       <Link className="lang-switch" to={switchTo} hrefLang={other} lang={other} aria-label={t.ui.switchLabel}>
         {t.ui.switchTo}
       </Link>
+      </div>
     </header>
   );
 }

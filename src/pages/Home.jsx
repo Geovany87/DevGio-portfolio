@@ -1,86 +1,140 @@
+import { Fragment, useEffect, useRef, useState } from "react";
 import PortraitField from "../components/PortraitField.jsx";
 import Certification from "../components/Certification.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
+import LocalTime from "../components/LocalTime.jsx";
 import { DownloadIcon, GitHubIcon } from "../components/Icons.jsx";
 import { LLink, getCertifications, getProjects, useLang, useT } from "../i18n.jsx";
 import { profile } from "../utils/data.js";
 
+// The headline arrives word by word on load (CSS only, skipped with reduced motion).
+// Screen readers get the sentence whole from aria-label.
+function RevealTitle({ text, id }) {
+  return (
+    <h1 id={id} className="hero-title" aria-label={text}>
+      <span aria-hidden="true">
+        {text.split(" ").map((w, i) => (
+          <Fragment key={i}><span className="w"><span style={{ "--i": i }}>{w}</span></span>{" "}</Fragment>
+        ))}
+      </span>
+    </h1>
+  );
+}
+
 // The About section of the brief, and the first page. The hero splits visitors into two paths:
-// business owners go to services and client work, employers go to background, stack and credentials.
+// business owners go to services, process and work; employers go to background, stack and credentials.
 export default function Home() {
   const lang = useLang();
   const t = useT();
   const h = t.home;
+  const stage = useRef(null);
+  // The visitor's choice to pause the moving portrait, remembered between visits.
+  const [paused, setPaused] = useState(false);
+  useEffect(() => { setPaused(localStorage.getItem("motion") === "paused"); }, []);
+  const toggleMotion = () => setPaused((p) => {
+    localStorage.setItem("motion", p ? "on" : "paused");
+    return !p;
+  });
   const projects = getProjects(lang);
-  const clientWork = projects.filter((p) => p.forClient);
+  const [feature, ...rest] = projects.filter((p) => p.forClient);
   const agentkit = projects.find((p) => p.slug === "devgio-agentkit");
 
   return (
     <>
-      <section className="hero wrap" aria-labelledby="hero-title">
-        <div className="hero-copy">
+      <section className="band hero" ref={stage} aria-labelledby="hero-title">
+        <div className="hero-scene">
+          <PortraitField src={profile.photo756} alt={h.portraitAlt} stage={stage} paused={paused} />
+        </div>
+        <div className="wrap hero-inner">
           <p className="availability"><span className="dot" aria-hidden="true" /> {h.availability}</p>
-          <h1 id="hero-title">{h.title}</h1>
+          <RevealTitle id="hero-title" text={h.title} />
           <p className="lead">{h.lead}</p>
           <nav className="doors" aria-label={h.doorsLabel}>
-            <a className="door door-business" href="#for-business">
+            <a className="door" href="#for-business">
               <span className="door-title">{h.doors.business.title}</span>
               <span className="door-text">{h.doors.business.text}</span>
             </a>
-            <a className="door door-hiring" href="#for-employers">
+            <a className="door" href="#for-employers">
               <span className="door-title">{h.doors.hiring.title}</span>
               <span className="door-text">{h.doors.hiring.text}</span>
             </a>
           </nav>
+          <div className="hero-foot">
+            <LocalTime label={h.timeLabel} />
+            <button type="button" className="motion-toggle" onClick={toggleMotion}>
+              {paused ? t.ui.playMotion : t.ui.pauseMotion}
+            </button>
+          </div>
         </div>
-        <PortraitField src={profile.photo756} alt={h.portraitAlt} />
       </section>
 
-      <section id="for-business" className="path path-business" aria-labelledby="business-title">
+      <section id="for-business" className="section" aria-labelledby="business-title">
         <div className="wrap">
-          <header className="path-head">
+          <header className="section-head">
             <h2 id="business-title">{h.business.title}</h2>
             <p className="lead">{h.business.intro}</p>
           </header>
 
-          <div className="services">
-            {h.business.services.map((s) => (
-              <article className="service" key={s.title}>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <ul className="ticks">{s.items.map((i) => <li key={i}>{i}</li>)}</ul>
-              </article>
+          <h3 className="sub-title">{h.business.servicesTitle}</h3>
+          <div className="catalog">
+            {h.business.serviceGroups.map((g) => (
+              <div className="catalog-group" key={g.title}>
+                <h4 className="catalog-title">{g.title}</h4>
+                <ul>
+                  {g.items.map((s) => (
+                    <li key={s.title}>
+                      <span className="catalog-name">{s.title}</span>
+                      <span className="catalog-text">{s.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
+        </div>
 
-          <h3 className="sub-title">{h.business.processTitle}</h3>
-          <ol className="process">
-            {h.business.process.map((step) => (
-              <li key={step.title}>
-                <h4>{step.title}</h4>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-
-          <h3 className="sub-title">{h.business.workTitle}</h3>
-          <div className="cards">
-            {clientWork.map((p) => <ProjectCard key={p.slug} project={p} />)}
+        <div className="board">
+          <div className="wrap">
+            <h3 className="sub-title">{h.business.processTitle}</h3>
+            <div className="process-wrap">
+              <span className="process-track" aria-hidden="true" />
+              <ol className="process">
+                {h.business.process.map((step) => (
+                  <li key={step.title}>
+                    <h4>{step.title}</h4>
+                    <p>{step.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p className="actions">
+              <LLink className="btn" to="/contact?topic=business">{h.business.cta}</LLink>
+            </p>
           </div>
-
-          <p className="actions">
-            <LLink className="btn" to="/contact?topic=business">{h.business.cta}</LLink>
-          </p>
         </div>
       </section>
 
-      <section id="for-employers" className="path path-hiring wrap" aria-labelledby="hiring-title">
-        <header className="path-head">
+      <section id="work" className="section wrap" aria-labelledby="work-title">
+        <header className="section-head">
+          <h2 id="work-title">{h.workTitle}</h2>
+          <div className="section-head-side">
+            <p className="lead">{h.workLead}</p>
+            <LLink className="text-link" to="/portfolio">{h.allWork}</LLink>
+          </div>
+        </header>
+        <div className="feature-grid">
+          <ProjectCard project={feature} feature level={3} />
+          {rest.map((p) => <ProjectCard key={p.slug} project={p} level={3} />)}
+        </div>
+      </section>
+
+      <section id="for-employers" className="section wrap" aria-labelledby="hiring-title">
+        <header className="section-head">
           <h2 id="hiring-title">{h.hiring.title}</h2>
         </header>
 
         <div className="bio">
-          <img className="bio-photo" src={profile.photo400} srcSet={`${profile.photo400} 400w, ${profile.photo756} 756w`} sizes="(min-width: 900px) 220px, 160px" alt="" width="756" height="781" loading="lazy" />
+          <img className="bio-photo" src={profile.photo400} srcSet={`${profile.photo400} 400w, ${profile.photo756} 756w`} sizes="(min-width: 900px) 260px, 160px" alt="" width="756" height="781" loading="lazy" />
           <div className="bio-text">
             {h.hiring.bio.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
             <dl className="facts">

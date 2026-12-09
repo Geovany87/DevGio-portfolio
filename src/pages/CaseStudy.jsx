@@ -18,35 +18,40 @@ export default function CaseStudy() {
   const liveLabel = p.liveLabel || t.ui.visitLive;
 
   return (
-    <article className="wrap page case" aria-labelledby="case-title">
-      <p className="crumb"><LLink to="/portfolio">{t.ui.backToWork}</LLink></p>
-      <header className="case-head">
-        <p className="card-client">{p.client}</p>
-        <h1 id="case-title">{p.title}</h1>
-        <p className="lead">{p.summary}</p>
-        <p className="status">{p.status}</p>
-        <p className="actions">
-          {external
-            ? <a className="btn" href={p.live} {...newTab}>{liveLabel}<span className="sr-only"> ({t.ui.newTab})</span></a>
-            : <LLink className="btn" to={p.live}>{liveLabel}</LLink>}
-          <a className="btn btn-quiet" href={p.repo} {...newTab}>{t.ui.seeCode}<span className="sr-only"> ({t.ui.newTab})</span></a>
-        </p>
+    <article className="case" aria-labelledby="case-title">
+      <header className="band page-band case-band">
+        <div className="wrap page-band-inner">
+          <p className="crumb"><LLink to="/portfolio">{t.ui.backToWork}</LLink></p>
+          <h1 id="case-title">{p.title}</h1>
+          <p className="lead">{p.summary}</p>
+          <dl className="credits">
+            <div><dt>{t.work.meta.client}</dt><dd>{p.client}</dd></div>
+            <div><dt>{t.work.meta.stack}</dt><dd>{p.stack.join(", ")}</dd></div>
+            <div><dt>{t.work.meta.status}</dt><dd>{p.status}</dd></div>
+          </dl>
+          <p className="actions">
+            {external
+              ? <a className="btn btn-light" href={p.live} {...newTab}>{liveLabel}<span className="sr-only"> ({t.ui.newTab})</span></a>
+              : <LLink className="btn btn-light" to={p.live}>{liveLabel}</LLink>}
+            <a className="btn btn-ghost" href={p.repo} {...newTab}>{t.ui.seeCode}<span className="sr-only"> ({t.ui.newTab})</span></a>
+          </p>
+        </div>
       </header>
 
       <figure className="case-shot">
         <img
           src={`${p.image}-1280.webp`}
           srcSet={`${p.image}-720.webp 720w, ${p.image}-1280.webp 1280w`}
-          sizes="(min-width: 1200px) 1140px, calc(100vw - 40px)"
+          sizes="(min-width: 1440px) 1360px, calc(100vw - 40px)"
           alt={p.imageAlt} width="1280" height="800" fetchPriority="high"
         />
       </figure>
 
+      <div className="wrap page case-body">
       <div className="case-grid">
         <section aria-labelledby="goal-title">
           <h2 id="goal-title">{t.work.goal}</h2>
-          <p>{p.goal}</p>
-          <p className="card-stack"><span>{t.ui.builtWith}</span> {p.stack.join(", ")}</p>
+          <p className="case-goal">{p.goal}</p>
         </section>
         <section aria-labelledby="built-title">
           <h2 id="built-title">{t.work.built}</h2>
@@ -74,6 +79,7 @@ export default function CaseStudy() {
           <span className="next-title">{next.title}</span>
         </LLink>
       </nav>
+      </div>
     </article>
   );
 }
