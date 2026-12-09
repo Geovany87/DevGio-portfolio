@@ -15,9 +15,10 @@ My portfolio as a full stack developer. It is a React single-page application bu
 - **Why I built it:** to rebuild the course's React portfolio with what I have learned since, using real projects.
 - **Problem it solves:** in one place, a visitor can see who I am, what I have built, how to contact me and my resume.
 - **What I learned:**
-  - Turning a photo into a Three.js point cloud with a custom shader, and stopping it when it is off screen.
+  - Turning a photo into a Three.js point cloud with a custom shader that scatters as you scroll, with a pause button and a still image for people who ask for less motion.
+  - Scroll-driven CSS animations (`animation-timeline: view()`) that only run where the browser supports them, so the page is complete without them.
   - Serving every page in English and Spanish from one set of components, with `hreflang` links and a test that keeps both languages' content the same shape.
-  - Splitting one home page into two clear paths for two audiences: business owners and employers.
+  - Splitting one home page into two clear paths for two audiences: business owners (what I make, how a project goes, client work) and employers (background, stack, credentials).
   - Loading heavy libraries with `import()` so the page text arrives first.
   - Routing with React Router, so sections change without a page reload.
   - Prerendering every route to static HTML at build time, so search engines and slow phones get the full page before any JavaScript runs.
@@ -112,12 +113,14 @@ src/
     Header.jsx            Name, the four sections and the language switch
     ProjectCard.jsx       One project in a list, linking to its case study
     Certification.jsx     One credential card
-    Footer.jsx            GitHub, LinkedIn and email, on every page
-    PortraitField.jsx     The Three.js portrait on the home page
+    Footer.jsx            Call to action, GitHub, LinkedIn and email, on every page
+    PageHead.jsx          The dark title band at the top of inner pages
+    LocalTime.jsx         My local time in Philadelphia, shown in the hero
+    PortraitField.jsx     The Three.js portrait on the home page (scroll, pointer, pause)
     Icons.jsx             Inline SVG icons
     Logo.jsx              The logo mark, in its line and dots versions
   pages/
-    Home.jsx              About Me: hero, the business path and the employer path
+    Home.jsx              About Me: hero, services, process, work and the employer path
     Work.jsx              Portfolio: every project
     CaseStudy.jsx         One project in depth (/portfolio/:slug)
     Contact.jsx
@@ -137,7 +140,14 @@ src/
   main.jsx                Starts React in the browser
   entry-server.jsx        Renders a route to HTML at build time
   index.css               Mobile-first styles (600, 900 and 1200 px steps)
+docs/redesign-v4/         The v4 plan: tasks with acceptance criteria (prd.json) and the rollback steps
 ```
+
+### Design (v4)
+
+- **Ink and paper.** Dark ink bands (header, hero, page titles, footer) carry the portrait and the large type; light paper sections carry the reading. One accent blue.
+- **Services.** The business path lists what I make in three groups: Build (websites, web apps and SaaS, online ordering and stores, AI assistants and automation), Brand and media (logos and brand identity, video editing, print and social graphics) and Grow and support (search and Google presence, IT support and networks).
+- **Motion.** One load sequence (the headline rises word by word), the 3D portrait, and scroll-driven reveals for screenshots and the process line. All of it stops with `prefers-reduced-motion`, and the portrait has its own pause button that is remembered between visits.
 
 ## Tests and Quality
 
