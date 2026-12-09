@@ -229,16 +229,16 @@ const es = {
       title: "Este portafolio",
       client: "Aplicación React de una página, en español e inglés",
       status: "El sitio en el que estás",
-      summary: "Reconstruido a partir del proyecto de portafolio del Penn LPS Coding Boot Camp: páginas pre-renderizadas en dos idiomas, un caso para cada proyecto y un retrato hecho de puntos.",
+      summary: "Reconstruido a partir del proyecto de portafolio del Penn LPS Coding Boot Camp: páginas pre-renderizadas en dos idiomas, un caso para cada proyecto y el logo de DevGio en 3D.",
       goal: "Mostrar a empleadores y clientes trabajo real y publicado en un solo lugar, rápido en un celular lento y legible sin JavaScript.",
       built: [
-        "Nube de puntos en Three.js hecha con mi foto, que se aparta del cursor y se detiene fuera de la pantalla",
+        "El logo de DevGio en Three.js: se arma desde puntos dispersos, sigue tu cursor, se desarma al bajar y se detiene fuera de la pantalla o en pausa",
         "Cada ruta en español e inglés pre-renderizada a HTML estático, con enlaces hreflang para los buscadores",
         "Formulario de contacto que se organiza por tema, con campos requeridos y revisión del correo",
         "Lint, pruebas y compilación en cada push con GitHub Actions",
       ],
       liveLabel: "Volver a la página principal",
-      imageAlt: "Página principal de este portafolio: un retrato hecho de puntos junto al titular",
+      imageAlt: "Página principal de este portafolio: la marca DevGio en 3D junto al titular",
       media: {},
     },
   },
@@ -340,7 +340,7 @@ const es = {
   },
   caseStudyTitle: (title) => `${title}, caso | Geovany Cardoza`,
   notFoundPage: { title: "Página no encontrada | Geovany Cardoza", description: "Esta página no existe." },
-  ogAlt: "Geovany Cardoza, desarrollador full stack: un retrato hecho de puntos junto al titular",
+  ogAlt: "DevGio: páginas web que tu negocio maneja solo. Geovany Cardoza, desarrollador full stack y soporte técnico en Filadelfia",
 };
 
 export default es;

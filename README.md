@@ -24,7 +24,7 @@ My portfolio as a full stack developer. It is a React single-page application bu
   - Prerendering every route to static HTML at build time, so search engines and slow phones get the full page before any JavaScript runs.
   - Testing a React form with Vitest and Testing Library, and running lint, tests and the build on every push with GitHub Actions.
 
-![The About page: a portrait made of dots beside the headline](public/og-image.jpg)
+![DevGio: websites small businesses run themselves](public/og-image.jpg)
 
 ## Table of Contents
 
@@ -58,7 +58,7 @@ SO THAT I can assess whether they're a good candidate for an open position
 | The developer's name and navigation with About Me, Portfolio, Contact and Resume, with the current section highlighted | `Header.jsx`. The current link is bold and sits on the accent dot from the logo. Labeled About, Work, Contact and Resume (and in Spanish at `/es`). |
 | Clicking a title loads that section without a page reload | React Router routes in `routes.jsx` |
 | About Me is the default section on first load | the index route `/` |
-| About Me has a recent photo and a short bio | `pages/Home.jsx` (the hero portrait and the "For employers" bio) |
+| About Me has a recent photo and a short bio | `pages/Home.jsx` (the photo beside my name in the hero, and the "For employers" bio) |
 | Portfolio shows titled images of applications, linking to the deployed app and its GitHub repo | `pages/Work.jsx` and `components/ProjectCard.jsx`; each project has a case study (`pages/CaseStudy.jsx`) with the live site and GitHub links |
 | Contact has name, email and message, with required-field and email-format validation | `pages/Contact.jsx` and `utils/helpers.js` |
 | Resume has a link to download the resume and a list of proficiencies | `pages/Resume.jsx` and `public/Geovany-Cardoza-Resume.pdf` |
@@ -116,7 +116,7 @@ src/
     Footer.jsx            Call to action, GitHub, LinkedIn and email, on every page
     PageHead.jsx          The dark title band at the top of inner pages
     LocalTime.jsx         My local time in Philadelphia, shown in the hero
-    PortraitField.jsx     The Three.js portrait on the home page (scroll, pointer, pause)
+    LogoScene.jsx         The DevGio mark in Three.js: hero version and compact footer version
     Icons.jsx             Inline SVG icons
     Logo.jsx              The logo mark, in its line and dots versions
   pages/
@@ -141,13 +141,18 @@ src/
   entry-server.jsx        Renders a route to HTML at build time
   index.css               Mobile-first styles (600, 900 and 1200 px steps)
 docs/redesign-v4/         The v4 plan: tasks with acceptance criteria (prd.json) and the rollback steps
+docs/redesign-v5/         The v5 plan and what I learned building it
+docs/brand/               Logo blueprint (grid, clear space, sizes, colours) and the licensing check
+docs/client-package/      The project documented as a client job: estimate, SOW, invoice, receipt, IP, certificate, handoff
+THIRD-PARTY-LICENSES.md   Fonts and libraries the site ships, with their licences
 ```
 
-### Design (v4)
+### Design (v5, the DevGio blueprint)
 
-- **Ink and paper.** Dark ink bands (header, hero, page titles, footer) carry the portrait and the large type; light paper sections carry the reading. One accent blue.
+- **The grid is the brand.** The logo is a G drawn through points on a 3 x 3 grid, and a faint construction grid sits behind every page. Dark ink bands (header, hero, page titles, footer) carry the 3D mark and the large type; light paper sections carry the reading. One accent blue. Type is Outfit for headings and Instrument Sans for reading. Tokens, contrast and the logo rules are in [docs/brand/logo-blueprint.md](docs/brand/logo-blueprint.md).
 - **Services.** The business path lists what I make in three groups: Build (websites, web apps and SaaS, online ordering and stores, AI assistants and automation), Brand and media (logos and brand identity, video editing, print and social graphics) and Grow and support (search and Google presence, IT support and networks).
-- **Motion.** One load sequence (the headline rises word by word), the 3D portrait, and scroll-driven reveals for screenshots and the process line. All of it stops with `prefers-reduced-motion`, and the portrait has its own pause button that is remembered between visits.
+- **The 3D mark.** In the hero the DevGio mark assembles itself from scattered points: the stroke is a beam of points with a light pulse running into the blue centre, the nodes are lit spheres, and it stands on a blueprint floor. It follows the pointer and comes apart as you scroll. The footer has a compact version that assembles once when you reach it, then rests.
+- **Motion.** One load sequence (the headline rises word by word), the 3D mark, and scroll-driven reveals for screenshots and the process line. All of it stops with `prefers-reduced-motion` (the plain SVG mark shows instead), and the hero has its own pause button that is remembered between visits.
 
 ## Tests and Quality
 
@@ -177,7 +182,7 @@ docs/redesign-v4/         The v4 plan: tasks with acceptance criteria (prd.json)
 
 <img src="public/brand/logo-dots.svg" alt="The logo's large version: eight dots on a 3 by 3 grid joined by one line into a G, ending on a blue centre dot" width="120"> <img src="public/brand/logo.svg" alt="The logo: a single thick stroke drawing a G that ends on a blue dot" width="120">
 
-One stroke on a 3 x 3 grid draws a **G**. Its first three sides are a **C**, for Cardoza. The stroke ends on the centre point, in the site's one accent color, the same dot that marks the current section in the navigation. The idea comes from the site itself: the dots of the portrait joined into one line, the way separate parts of a business are connected into one working website.
+One stroke on a 3 x 3 grid draws a **G**. Its first three sides are a **C**, for Cardoza. The stroke ends on the centre point, in the site's one accent color, the same dot that marks the current section in the navigation. The idea: separate points joined into one line, the way separate parts of a business are connected into one working website.
 
 | Version | Use it for | File |
 | --- | --- | --- |

@@ -230,16 +230,16 @@ const en = {
       title: "This portfolio",
       client: "React single-page app, English and Spanish",
       status: "The site you are on",
-      summary: "Rebuilt from the Penn LPS Coding Boot Camp portfolio brief: prerendered pages in two languages, a case study for each project, and a portrait drawn in dots.",
+      summary: "Rebuilt from the Penn LPS Coding Boot Camp portfolio brief: prerendered pages in two languages, a case study for each project, and the DevGio logo built in 3D.",
       goal: "Show employers and clients real, deployed work in one place, fast on a slow phone and readable without JavaScript.",
       built: [
-        "Three.js point cloud drawn from my photo that moves away from your pointer and stops when off screen",
+        "The DevGio logo in Three.js: it assembles from scattered points, follows your pointer, comes apart as you scroll, and stops when off screen or paused",
         "Every route in English and Spanish prerendered to static HTML, with hreflang links for search engines",
         "Contact form that routes by topic, with required fields and email format checks",
         "Lint, tests and the build on every push with GitHub Actions",
       ],
       liveLabel: "Back to the home page",
-      imageAlt: "This portfolio's home page: a portrait made of dots beside the headline",
+      imageAlt: "This portfolio's home page: the DevGio mark in 3D beside the headline",
       media: {},
     },
   },
@@ -342,7 +342,7 @@ const en = {
   },
   caseStudyTitle: (title) => `${title}, case study | Geovany Cardoza`,
   notFoundPage: { title: "Page not found | Geovany Cardoza", description: "This page does not exist." },
-  ogAlt: "Geovany Cardoza, full stack developer: a portrait drawn in dots beside the headline",
+  ogAlt: "DevGio: websites small businesses run themselves. Geovany Cardoza, full stack developer and IT support in Philadelphia",
 };
 
 export default en;
