@@ -36,7 +36,7 @@ const es = {
     logoAlt: "La marca DevGio, una G trazada por nueve puntos, armada en 3D",
     doorsLabel: "Escoge qué te trae por aquí",
     doors: {
-      business: { title: "Tengo un negocio", text: "Páginas, apps, logos, video y soporte técnico, y los sitios que he hecho." },
+      business: { title: "Tengo un negocio", text: "Páginas, apps, logos y soporte técnico, planes y precios, y los sitios que he hecho." },
       hiring: { title: "Estoy contratando", text: "Tecnologías, credenciales, código abierto y mi currículum." },
     },
 
@@ -62,7 +62,6 @@ const es = {
           title: "Marca y contenido",
           items: [
             { title: "Logos e identidad de marca", text: "Un logo construido sobre una retícula, colores, tipografía y una guía corta, con archivos para imprimir y para la web." },
-            { title: "Edición de video", text: "Reels, Shorts, videos de producto y recorridos, editados, con subtítulos y exportados para cada plataforma." },
             { title: "Impresos y gráficos para redes", text: "Volantes, tarjetas de presentación, tarjetas con QR y publicaciones del tamaño correcto." },
           ],
         },
@@ -74,18 +73,31 @@ const es = {
           ],
         },
       ],
-      plan: {
-        title: "Plan inicial para negocios pequeños",
-        price: "De $300 a $800",
-        text: "Un solo pago por una página rápida para que tus clientes te encuentren y te escriban. El precio final depende de cuántas secciones e idiomas necesitas, y lo recibes por escrito antes de empezar.",
-        includes: [
-          "Una página que funciona en cualquier celular",
-          "Español, inglés o los dos",
-          "Botones de WhatsApp y llamada, tu horario y un mapa",
-          "Configuración de tu Perfil de Negocio en Google",
-          "Un código QR para el mostrador o tus volantes",
+      plans: {
+        title: "Planes y precios",
+        lead: "Cada plan empieza con el alcance por escrito y un precio fijo. Los precios de Puerto Rico y de Estados Unidos son distintos porque los costos son distintos.",
+        regions: { pr: "Puerto Rico", us: "Estados Unidos" },
+        from: "desde",
+        items: [
+          {
+            key: "starter", name: "Inicial", level: 3, for: "Una primera página para que te encuentren", price: "De $300 a $800",
+            includes: ["Una página que funciona en cualquier celular", "Español, inglés o los dos", "Botones de WhatsApp y llamada, tu horario y un mapa", "Configuración de tu Perfil de Negocio en Google", "Un código QR para el mostrador o tus volantes"],
+          },
+          {
+            key: "essential", name: "Esencial", level: 5, for: "Un sitio bilingüe completo", pr: "$1,350", us: "$2,250",
+            includes: ["Hasta 5 páginas en español e inglés", "Formulario de contacto, botón de WhatsApp y código QR", "Perfil de Negocio en Google y configuración básica para búsquedas", "Hecho primero para el celular"],
+          },
+          {
+            key: "recommended", name: "Recomendado", level: 7, featured: true, for: "Un sitio que actualizas tú mismo", pr: "$2,500", us: "$4,100",
+            includes: ["Todo lo del Esencial, hasta 8 páginas", "Panel para cambiar precios, fotos y promociones", "App instalable y citas o pedidos por WhatsApp", "Estadísticas de visitas y 1 hora de entrenamiento"],
+          },
+          {
+            key: "comprehensive", name: "Completo", level: 9, for: "Citas, personal y pagos", pr: "$3,800", us: "$6,400",
+            includes: ["Todo lo del Recomendado, hasta 15 páginas", "Panel para varios usuarios, categorías y horarios", "Citas y pedidos más completos, con pagos en línea si los quieres", "Datos para búsquedas locales y 2 horas de entrenamiento"],
+          },
         ],
-        note: "¿Necesitas panel de administración, pedidos en línea o una app? Eso se cotiza aparte. El dominio se cobra al costo.",
+        care: "Plan de mantenimiento opcional después del lanzamiento: desde $45 al mes en Puerto Rico y $75 en Estados Unidos, para actualizaciones, copias de seguridad y cambios pequeños.",
+        note: "Los precios son por mi trabajo. El dominio, el hosting y las comisiones de pago se cobran al costo, a tu nombre.",
       },
       processTitle: "Cómo va un proyecto",
       process: [
@@ -154,7 +166,7 @@ const es = {
 
   cta: {
     title: "Se hace una vez. Lo manejas tú.",
-    text: "¿Tienes un proyecto o un puesto en mente? Páginas, apps, marcas, video o soporte técnico. Contesto en un día laborable o menos, en español o en inglés.",
+    text: "¿Tienes un proyecto o un puesto en mente? Páginas, apps, marcas o soporte técnico. Contesto en un día laborable o menos, en español o en inglés.",
     button: "Empecemos a hablar",
   },
 

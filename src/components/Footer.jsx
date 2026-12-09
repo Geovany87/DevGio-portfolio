@@ -11,7 +11,7 @@ export default function Footer() {
   const t = useT();
   const onContact = splitLang(useLocation().pathname).path === "/contact";
   return (
-    <footer className="band footer">
+    <footer className={`band footer${onContact ? " footer-short" : ""}`}>
       <div className="wrap">
         {!onContact && (
           <section className="cta" aria-labelledby="cta-title">

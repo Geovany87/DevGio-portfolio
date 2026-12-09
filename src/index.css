@@ -207,15 +207,68 @@ main { min-height: 60vh; }
 }
 .board .sub-title { margin-top: 0; border-bottom-color: rgba(14, 27, 61, 0.14); }
 .board .actions { margin-top: 40px; }
-.plan { display: grid; gap: 20px; padding: 28px; border: 1px solid var(--mist); border-left: 4px solid var(--signal); border-radius: 6px; background: rgba(255, 255, 255, 0.55); }
-.plan-price { font: 640 clamp(2.2rem, 7vw, 3.2rem)/1 var(--display); color: var(--ink); margin: 0; }
-.plan-body { display: grid; gap: 14px; }
-.plan-body > p { max-width: 60ch; margin: 0; }
-.plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.plan-list li { position: relative; padding-left: 26px; }
-.plan-list li::before { content: ""; position: absolute; left: 2px; top: 0.45em; width: 12px; height: 7px; border-left: 2px solid var(--signal); border-bottom: 2px solid var(--signal); transform: rotate(-45deg); }
-.plan-note { color: var(--slate); font-size: 0.94rem; }
-@media (min-width: 900px) { .plan { grid-template-columns: minmax(220px, 1fr) 2fr; align-items: start; padding: 36px; } }
+/* Plans: four cards on the ink band. Each card tilts toward a mouse pointer with a light
+   that follows it; its node meter (from the DevGio mark) lights once when the section is seen. */
+.plans { padding: 88px 0 96px; }
+.plans-intro { display: grid; gap: 14px; margin-bottom: 40px; }
+.plans-title { font: 640 clamp(2.4rem, 9vw, 3.4rem)/1.02 var(--display); color: var(--on-ink); margin: 0; }
+.plans-intro .lead { max-width: 58ch; margin: 0; }
+.plans-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.plan-card {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 0%; --lift: 0px;
+  position: relative; display: grid; gap: 22px; align-content: start; padding: 26px 24px 28px;
+  border: 1px solid rgba(140, 156, 255, 0.24); border-radius: 10px;
+  background: linear-gradient(165deg, #17285C 0%, var(--ink) 55%, var(--ink-deep) 100%);
+  transform: perspective(1000px) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s, box-shadow 0.3s;
+}
+.plan-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(140, 156, 255, 0.2), transparent 60%);
+  transition: opacity 0.3s;
+}
+.plan-card.is-tilting { transition: transform 0.08s linear, border-color 0.3s, box-shadow 0.3s; }
+.can-tilt .plan-card:hover { border-color: rgba(140, 156, 255, 0.55); box-shadow: 0 34px 70px -34px rgba(5, 10, 30, 0.9); }
+.can-tilt .plan-card:hover::before { opacity: 1; }
+.plan-card > * { transform: translateZ(0); }
+.plan-card .plan-price, .plan-card .meter { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.can-tilt .plan-card:hover .plan-price { transform: translateZ(36px); }
+.can-tilt .plan-card:hover .meter { transform: translateZ(24px); }
+.plan-card.featured { border-color: var(--signal-ink); box-shadow: 0 0 0 1px var(--signal-ink), 0 36px 90px -36px rgba(91, 115, 255, 0.7); }
+.plan-head { display: grid; gap: 6px; }
+.meter { display: grid; grid-template-columns: repeat(3, 8px); gap: 6px; margin-bottom: 14px; width: max-content; }
+.node { width: 8px; height: 8px; border-radius: 50%; background: rgba(140, 156, 255, 0.2); }
+.node.on { background: #EAF0FF; box-shadow: 0 0 10px rgba(91, 115, 255, 0.9); }
+.node.center.on { background: var(--glow); box-shadow: 0 0 14px var(--glow); }
+.arm .node.on { background: rgba(140, 156, 255, 0.2); box-shadow: none; }
+.arm.is-lit .node.on {
+  background: #EAF0FF; box-shadow: 0 0 10px rgba(91, 115, 255, 0.9);
+  transition: background 0.35s ease calc(var(--i) * 110ms + 150ms), box-shadow 0.35s ease calc(var(--i) * 110ms + 150ms);
+}
+.arm.is-lit .node.center.on { background: var(--glow); box-shadow: 0 0 14px var(--glow); }
+.plan-name { font: 640 1.6rem/1.1 var(--display); color: var(--on-ink); margin: 0; }
+.plan-for { color: var(--on-ink-2); margin: 0; }
+.plan-price { margin: 0; display: grid; gap: 10px; padding: 16px 0; border-top: 1px solid rgba(140, 156, 255, 0.18); border-bottom: 1px solid rgba(140, 156, 255, 0.18); }
+.plan-price div { display: grid; gap: 2px; }
+.plan-price dt { color: var(--on-ink-2); font-size: 0.88rem; }
+.plan-price dd { margin: 0; }
+.plan-amount { font: 640 1.7rem/1.1 var(--display); color: var(--on-ink); }
+.plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--on-ink); }
+.plan-list li { position: relative; padding-left: 24px; font-size: 0.97rem; }
+.plan-list li::before { content: ""; position: absolute; left: 2px; top: 0.42em; width: 11px; height: 6px; border-left: 2px solid var(--signal-ink); border-bottom: 2px solid var(--signal-ink); transform: rotate(-45deg); }
+.plans-foot { color: var(--on-ink-2); max-width: 70ch; margin: 28px 0 0; }
+.plans-note { margin-top: 8px; font-size: 0.94rem; }
+@media (min-width: 640px) { .plans-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) {
+  .plans { padding: 120px 0 128px; }
+  .plans-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: 56px; margin-bottom: 56px; }
+  .plans-grid { grid-template-columns: repeat(4, 1fr); align-items: stretch; }
+  .plan-card.featured { --lift: -16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-card, .plan-card.is-tilting { transition: none; transform: translateY(var(--lift)); }
+}
 .process-wrap { position: relative; }
 .process-track { position: absolute; left: 19px; top: 20px; bottom: 20px; width: 2px; background: var(--ink); transform-origin: top; }
 .process { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 32px; position: relative; }
@@ -234,6 +287,10 @@ main { min-height: 60vh; }
 .card-shot { display: block; position: relative; overflow: hidden; border-radius: 18px; background: var(--board); border: 1px solid var(--mist); }
 .card-shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.9s var(--ease); }
 .card:hover .card-shot img { transform: scale(1.035); }
+.card-shot { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease); }
+.card-shot.is-tilting { transition: transform 0.1s linear, box-shadow 0.4s var(--ease); box-shadow: 0 34px 60px -34px rgba(14, 27, 61, 0.5); }
+.card-shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.3), transparent 55%); opacity: 0; transition: opacity 0.4s var(--ease); }
+.card-shot.is-tilting::after { opacity: 1; }
 .card-body { display: grid; gap: 8px; align-content: start; }
 .card-client { color: var(--signal); font-weight: 600; font-size: 0.9rem; }
 .card-title { font-size: 1.6rem; letter-spacing: -0.03em; }
@@ -283,6 +340,14 @@ main { min-height: 60vh; }
 .page-band-inner { display: grid; gap: 18px; }
 .page-band h1 { font-size: clamp(3rem, 14vw, 4rem); }
 .page-band .actions { margin-top: 8px; }
+.band-mark { display: none; }
+.band-mark-grid circle { fill: #EAF0FF; }
+.band-mark-line { fill: none; stroke: var(--signal-ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.band-mark-core { fill: var(--glow); }
+@media (min-width: 900px) {
+  .page-band-inner { position: relative; padding-right: clamp(240px, 28vw, 380px); }
+  .band-mark { display: block; position: absolute; right: 0; top: 50%; width: clamp(200px, 24vw, 320px); height: auto; transform: translateY(-50%); overflow: visible; }
+}
 .direct { color: var(--on-ink-2); }
 .page { padding-top: 56px; padding-bottom: var(--section); }
 
@@ -354,6 +419,8 @@ main { min-height: 60vh; }
 .cta-text { color: var(--on-ink-2); max-width: 52ch; font-size: 1.1rem; }
 .cta .actions { margin-top: 12px; gap: 16px 28px; }
 .band a.cta-mail { font: 600 1.15rem/1.3 var(--display); color: var(--on-ink); text-decoration: underline; text-decoration-color: var(--signal-ink); text-decoration-thickness: 2px; text-underline-offset: 6px; overflow-wrap: anywhere; }
+.footer.footer-short { padding-top: 8px; }
+.footer-short .footer-row { border-top: 0; }
 .footer-row { display: grid; gap: 18px; align-items: center; padding-block: 28px 36px; border-top: 1px solid var(--rule-ink); color: var(--on-ink-2); font-size: 0.88rem; }
 .footer-mark { width: 30px; height: 30px; --logo-accent: var(--signal-ink); color: var(--on-ink); }
 .social { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
@@ -447,13 +514,18 @@ main { min-height: 60vh; }
   .hero-title .w > span { animation: word-up 1s var(--ease) both; animation-delay: calc(var(--i) * 40ms + 100ms); }
   .hero .lead, .hero .doors, .hero-foot, .availability { animation: fade-in 0.9s var(--ease) 0.7s both; }
 
+  /* Inner pages: the G draws itself over its grid, then the centre point lands and breathes. */
+  .band-mark-grid circle { transform-box: fill-box; transform-origin: center; animation: mark-pop 0.5s var(--ease) both; animation-delay: calc(0.35s + var(--i) * 0.19s); }
+  .band-mark-line { stroke-dasharray: 1; animation: mark-draw 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both; }
+  .band-mark-core { transform-box: fill-box; transform-origin: center; animation: mark-pop 0.6s var(--ease) 1.8s both, mark-glow 3.2s ease-in-out 2.6s infinite; }
+
   /* Scroll-driven, where supported: images unclip as they enter, the process line draws itself.
      Without support (or with reduced motion) everything simply shows in its final state. */
   @supports (animation-timeline: view()) {
     .reveal { animation: unclip 1ms linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     .reveal img { animation: settle 1ms linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
     .process-track { animation: draw-y 1ms linear both; animation-timeline: view(); animation-range: entry 30% cover 55%; }
-    .page-band h1, .cta-title { animation: rise 1ms linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .page-band h1 { animation: rise 1ms linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
   }
   @media (min-width: 900px) {
     @supports (animation-timeline: view()) {
@@ -468,10 +540,14 @@ main { min-height: 60vh; }
 @keyframes settle { from { transform: scale(1.14); } to { transform: none; } }
 @keyframes draw-y { from { transform: scaleY(0); } to { transform: none; } }
 @keyframes draw-x { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes mark-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mark-pop { 0% { transform: scale(0); } 70% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes mark-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 @keyframes rise { from { opacity: 0.6; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo-scene-still, .card-shot img, .btn, .door::after { transition: none; }
+  .logo-scene-still, .card-shot, .card-shot img, .btn, .door::after { transition: none; }
+  .card-shot { transform: none; }
   .motion-toggle { display: none; } /* the 3D mark is already still, so there is nothing to pause */
 }
 

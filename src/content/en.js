@@ -37,7 +37,7 @@ const en = {
     logoAlt: "The DevGio mark, a G drawn through nine points, assembled in 3D",
     doorsLabel: "Choose what brings you here",
     doors: {
-      business: { title: "I run a business", text: "Websites, apps, logos, video and IT support, and the sites I have built." },
+      business: { title: "I run a business", text: "Websites, apps, logos and IT support, plans and prices, and the sites I have built." },
       hiring: { title: "I'm hiring", text: "Stack, credentials, open-source work and my resume." },
     },
 
@@ -63,7 +63,6 @@ const en = {
           title: "Brand and media",
           items: [
             { title: "Logos and brand identity", text: "A logo built on a grid, colors, type and a short guide, with files for print and the web." },
-            { title: "Video editing", text: "Reels, Shorts, product videos and walkthroughs, cut, captioned and exported for each platform." },
             { title: "Print and social graphics", text: "Flyers, business cards, QR cards and posts sized for print and every feed." },
           ],
         },
@@ -75,18 +74,31 @@ const en = {
           ],
         },
       ],
-      plan: {
-        title: "Starter plan for small businesses",
-        price: "$300 to $800",
-        text: "One payment for a fast site that helps customers find you and get in touch. The final price depends on how many sections and languages you need, and you get it in writing before any work starts.",
-        includes: [
-          "A one-page site that works on any phone",
-          "English, Spanish or both",
-          "WhatsApp and call buttons, your hours and a map",
-          "Google Business Profile setup",
-          "A QR code for your counter or flyers",
+      plans: {
+        title: "Plans and prices",
+        lead: "Every plan starts with a written scope and a fixed price. Puerto Rico and US mainland prices differ because costs differ.",
+        regions: { pr: "Puerto Rico", us: "US mainland" },
+        from: "from",
+        items: [
+          {
+            key: "starter", name: "Starter", level: 3, for: "A first site so customers can find you", price: "$300 to $800",
+            includes: ["A one-page site that works on any phone", "English, Spanish or both", "WhatsApp and call buttons, your hours and a map", "Google Business Profile setup", "A QR code for your counter or flyers"],
+          },
+          {
+            key: "essential", name: "Essential", level: 5, for: "A complete bilingual site", pr: "$1,350", us: "$2,250",
+            includes: ["Up to 5 pages in English and Spanish", "Contact form, WhatsApp button and QR code", "Google Business Profile and basic search setup", "Built for phones first"],
+          },
+          {
+            key: "recommended", name: "Recommended", level: 7, featured: true, for: "A site you update yourself", pr: "$2,500", us: "$4,100",
+            includes: ["Everything in Essential, up to 8 pages", "Admin panel for prices, photos and promotions", "Installable app and WhatsApp bookings or orders", "Visitor stats and 1 hour of training"],
+          },
+          {
+            key: "comprehensive", name: "Comprehensive", level: 9, for: "Bookings, staff and payments", pr: "$3,800", us: "$6,400",
+            includes: ["Everything in Recommended, up to 15 pages", "Admin for several users, categories and schedules", "Fuller booking and ordering, with online payments if you want them", "Local search markup and 2 hours of training"],
+          },
         ],
-        note: "Need an admin panel, online orders or an app? Those are quoted separately. The domain is billed at cost.",
+        care: "Optional care plan after launch: from $45 a month in Puerto Rico and $75 on the US mainland, for updates, backups and small changes.",
+        note: "Prices cover my work. The domain, hosting and payment fees are billed at cost, in your name.",
       },
       processTitle: "How a project goes",
       process: [
@@ -155,7 +167,7 @@ const en = {
 
   cta: {
     title: "Build once. Run it yourself.",
-    text: "Have a project or a role in mind? Websites, apps, brands, video or IT. I answer within one business day, in English or Spanish.",
+    text: "Have a project or a role in mind? Websites, apps, brands or IT. I answer within one business day, in English or Spanish.",
     button: "Start a conversation",
   },
 

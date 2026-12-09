@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import LogoScene from "../components/LogoScene.jsx";
+import PlanCards from "../components/PlanCards.jsx";
 import Certification from "../components/Certification.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
 import LocalTime from "../components/LocalTime.jsx";
@@ -100,18 +101,19 @@ export default function Home() {
             ))}
           </div>
 
-          <h3 className="sub-title" id="plan-title">{h.business.plan.title}</h3>
-          <div className="plan">
-            <p className="plan-price">{h.business.plan.price}</p>
-            <div className="plan-body">
-              <p>{h.business.plan.text}</p>
-              <ul className="plan-list">
-                {h.business.plan.includes.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-              <p className="plan-note">{h.business.plan.note}</p>
-            </div>
-          </div>
         </div>
+
+        <section className="band plans" aria-labelledby="plans-title">
+          <div className="wrap">
+            <header className="plans-intro">
+              <h3 id="plans-title" className="plans-title">{h.business.plans.title}</h3>
+              <p className="lead">{h.business.plans.lead}</p>
+            </header>
+            <PlanCards plans={h.business.plans} />
+            <p className="plans-foot">{h.business.plans.care}</p>
+            <p className="plans-foot plans-note">{h.business.plans.note}</p>
+          </div>
+        </section>
 
         <div className="board">
           <div className="wrap">
