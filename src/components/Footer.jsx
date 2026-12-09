@@ -15,7 +15,7 @@ export default function Footer() {
       <div className="wrap">
         {!onContact && (
           <section className="cta" aria-labelledby="cta-title">
-            <LogoScene variant="mark" label={t.home.logoAlt} />
+            <LogoScene variant="mark" decorative />
             <h2 id="cta-title" className="cta-title">{t.cta.title}</h2>
             <p className="cta-text">{t.cta.text}</p>
             <p className="actions">

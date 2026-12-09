@@ -158,7 +158,8 @@ function seeded(seed) {
   return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 }
 
-export default function LogoScene({ label, stage, paused = false, variant = "hero" }) {
+// `decorative` hides a second copy (the footer) from screen readers, so the mark is announced once per page.
+export default function LogoScene({ label, stage, paused = false, variant = "hero", decorative = false }) {
   const host = useRef(null);
   const [ready, setReady] = useState(false);
   const pausedRef = useRef(paused);
@@ -173,7 +174,9 @@ export default function LogoScene({ label, stage, paused = false, variant = "her
     let cancelled = false;
     let teardown = () => {};
 
-    import("../utils/three-lite.js").then((THREE) => {
+    // Nothing loads until the scene is near the screen: the footer mark costs nothing on pages where
+    // nobody scrolls that far, and Three.js arrives after the page text either way.
+    const boot = () => import("../utils/three-lite.js").then((THREE) => {
       if (cancelled) return;
       let renderer;
       try {
@@ -181,7 +184,7 @@ export default function LogoScene({ label, stage, paused = false, variant = "her
       } catch {
         return; // no WebGL: the SVG mark stays
       }
-      const still = prefersReducedMotion();
+      let still = prefersReducedMotion();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setClearColor(0x000000, 0);
       const canvas = renderer.domElement;
@@ -324,6 +327,17 @@ export default function LogoScene({ label, stage, paused = false, variant = "her
         const busy = hero || uniforms.uIntro.value < 1 || Math.abs(tiltX - rotX) + Math.abs(tiltY - rotY) > 0.002;
         if (busy && visible && !document.hidden && !pausedRef.current) raf = requestAnimationFrame(frame);
       }
+      // If the visitor turns on reduced motion during the visit, finish the mark and stop.
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const onMotionPref = (e) => {
+        if (!e.matches) return;
+        still = true;
+        cancelAnimationFrame(raf);
+        raf = 0;
+        uniforms.uIntro.value = 1;
+        uniforms.uScroll.value = 0;
+        render();
+      };
       function wake() {
         if (still) return;
         // Paused: show the finished mark once, then stay idle until motion resumes.
@@ -335,22 +349,33 @@ export default function LogoScene({ label, stage, paused = false, variant = "her
         if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); }
       }
 
-      const ro = new ResizeObserver(resize);
-      ro.observe(el);
+      let ro, io;
+      try {
+        ro = new ResizeObserver(resize);
+        ro.observe(el);
       // The intro starts the first time the scene is on screen (the footer mark assembles when you reach it).
-      const io = new IntersectionObserver(([entry]) => {
+        io = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         if (visible) { started = true; wake(); }
       }, { threshold: 0.15 });
       io.observe(el);
+      } catch {
+        // Very old browser without observers: release the context and keep the SVG mark.
+        ro?.disconnect();
+        renderer.forceContextLoss();
+        renderer.dispose();
+        canvas.remove();
+        return;
+      }
       const onVisibility = () => wake();
       resize();
       setReady(true);
       if (!still) {
         area.addEventListener("pointermove", onMove);
         area.addEventListener("pointerleave", onLeave);
-        window.addEventListener("scroll", onScroll, { passive: true });
+        if (hero) window.addEventListener("scroll", onScroll, { passive: true });
         document.addEventListener("visibilitychange", onVisibility);
+        motionQuery.addEventListener?.("change", onMotionPref);
         wakeRef.current = wake;
         onScroll();
       } else {
@@ -363,10 +388,12 @@ export default function LogoScene({ label, stage, paused = false, variant = "her
         wakeRef.current = () => {};
         ro.disconnect();
         io.disconnect();
+        gate.disconnect();
         area.removeEventListener("pointermove", onMove);
         area.removeEventListener("pointerleave", onLeave);
         window.removeEventListener("scroll", onScroll);
         document.removeEventListener("visibilitychange", onVisibility);
+        motionQuery.removeEventListener?.("change", onMotionPref);
         disposables.forEach((d) => d.dispose());
         renderer.forceContextLoss();
         renderer.dispose();
@@ -374,11 +401,18 @@ export default function LogoScene({ label, stage, paused = false, variant = "her
       };
     }).catch(() => {});
 
-    return () => { cancelled = true; teardown(); setReady(false); };
+    const gate = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      gate.disconnect();
+      boot();
+    }, { rootMargin: "300px 0px" });
+    gate.observe(el);
+
+    return () => { cancelled = true; gate.disconnect(); teardown(); setReady(false); };
   }, [stage, variant]);
 
   return (
-    <div className={`logo-scene logo-scene-${variant}${ready ? " is-ready" : ""}`} ref={host} role="img" aria-label={label}>
+    <div className={`logo-scene logo-scene-${variant}${ready ? " is-ready" : ""}`} ref={host} {...(decorative ? { "aria-hidden": "true" } : { role: "img", "aria-label": label })}>
       <Logo variant="dots" size={160} className="logo-scene-still" />
     </div>
   );

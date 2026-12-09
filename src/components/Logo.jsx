@@ -1,6 +1,6 @@
 // The mark: one stroke on a 3 x 3 grid that draws a G (its first three sides are a C, for Cardoza)
-// and ends on the centre point, marked in the accent color. It is the dots of the portrait joined into
-// a line: separate pieces connected into one working thing.
+// and ends on the centre point, marked in the accent color. Separate points joined into one line:
+// separate pieces connected into one working thing. LogoScene.jsx builds the same grid in 3D.
 // "line" is the everyday mark; "dots" shows the grid points and is for large sizes only.
 const MARK_PATH = "M38 10H10v28h28V24H24";
 const GRID = [10, 24, 38];
