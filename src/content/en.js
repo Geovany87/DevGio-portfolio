@@ -75,6 +75,19 @@ const en = {
           ],
         },
       ],
+      plan: {
+        title: "Starter plan for small businesses",
+        price: "$300 to $800",
+        text: "One payment for a fast site that helps customers find you and get in touch. The final price depends on how many sections and languages you need, and you get it in writing before any work starts.",
+        includes: [
+          "A one-page site that works on any phone",
+          "English, Spanish or both",
+          "WhatsApp and call buttons, your hours and a map",
+          "Google Business Profile setup",
+          "A QR code for your counter or flyers",
+        ],
+        note: "Need an admin panel, online orders or an app? Those are quoted separately. The domain is billed at cost.",
+      },
       processTitle: "How a project goes",
       process: [
         { title: "We talk", text: "A short call or message about your business, your customers and what is not working today." },

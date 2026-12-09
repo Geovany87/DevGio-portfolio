@@ -74,6 +74,19 @@ const es = {
           ],
         },
       ],
+      plan: {
+        title: "Plan inicial para negocios pequeños",
+        price: "De $300 a $800",
+        text: "Un solo pago por una página rápida para que tus clientes te encuentren y te escriban. El precio final depende de cuántas secciones e idiomas necesitas, y lo recibes por escrito antes de empezar.",
+        includes: [
+          "Una página que funciona en cualquier celular",
+          "Español, inglés o los dos",
+          "Botones de WhatsApp y llamada, tu horario y un mapa",
+          "Configuración de tu Perfil de Negocio en Google",
+          "Un código QR para el mostrador o tus volantes",
+        ],
+        note: "¿Necesitas panel de administración, pedidos en línea o una app? Eso se cotiza aparte. El dominio se cobra al costo.",
+      },
       processTitle: "Cómo va un proyecto",
       process: [
         { title: "Hablamos", text: "Una llamada o mensaje corto sobre tu negocio, tus clientes y lo que hoy no funciona." },

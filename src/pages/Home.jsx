@@ -99,6 +99,18 @@ export default function Home() {
               </div>
             ))}
           </div>
+
+          <h3 className="sub-title" id="plan-title">{h.business.plan.title}</h3>
+          <div className="plan">
+            <p className="plan-price">{h.business.plan.price}</p>
+            <div className="plan-body">
+              <p>{h.business.plan.text}</p>
+              <ul className="plan-list">
+                {h.business.plan.includes.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <p className="plan-note">{h.business.plan.note}</p>
+            </div>
+          </div>
         </div>
 
         <div className="board">
