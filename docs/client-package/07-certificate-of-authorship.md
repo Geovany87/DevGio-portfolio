@@ -13,12 +13,12 @@
 | 3 | Site text, English and Spanish | Written content | `src/content/en.js`, `src/content/es.js` | [at delivery] |
 
 ## SHA-256 manifest
-**SHA-256 manifest: see hash-manifest.txt, generated at delivery.**
+**SHA-256 manifest: see hash-manifest.csv in this folder.**
 
-- Manifest file: `hash-manifest.txt` (the standard tool `tools\New-HashManifest.ps1` writes `hash-manifest.csv`; either name is fine as long as this line matches the real file)
-- Manifest SHA-256: `[to be filled at delivery]`
-- Computed on: `[date and time, UTC]`, with Windows PowerShell `Get-FileHash -Algorithm SHA256`
-- Files covered: `[number of files]`, from `[folder or commit hashed]`
+- Manifest file: `hash-manifest.csv` (written by `tools\New-HashManifest.ps1`)
+- Manifest SHA-256: `23E3DBA658BF0D52A66278F31EA9ADC1BD11298AB1FE50841F7AA6CA0B7F2EE6`
+- Computed on: `2026-12-09 22:31:42 UTC`, with Windows PowerShell `Get-FileHash -Algorithm SHA256`
+- Files covered: `94`, from `git archive 382e6c7` (branch `redesign-v5`), excluding `docs/client-package/`
 
 Anyone can recompute the hashes. A match shows the files are identical to those recorded on that date.
 

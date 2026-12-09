@@ -15,7 +15,7 @@ Prepared 2026-12-09 by the Documentation Engineer under the `client-documents-st
 | `04-invoice.md` | Invoice, balance due $0.00 | INV-2026-0001-INT | 02_invoice | Written; not sent |
 | `05-receipt.md` | Receipt, $0.00 received | RCT-2026-0001-INT | 03_receipt | Written; unsigned |
 | `06-ip-assignment.md` | Self-assignment note and third-party licenses | — | 06_ip-assignment | Written; unsigned |
-| `07-certificate-of-authorship.md` | Certificate of authorship and ownership | CERT-2026-0001-INT | 08_certificate-of-authorship | Written; **manifest hash pending** |
+| `07-certificate-of-authorship.md` | Certificate of authorship and ownership | CERT-2026-0001-INT | 08_certificate-of-authorship | Written; manifest hash filled (unsigned) |
 | `08-handoff-and-acceptance.md` / `.es.md` | Handoff and acceptance (EN / ES) | — | 09_handoff-and-acceptance | Written; acceptance unsigned |
 
 No privacy policy or terms of service: the site collects no data (the contact form is a mailto link and there is no analytics). Add them if analytics, a server form or cookies are added later.
@@ -27,10 +27,10 @@ No privacy policy or terms of service: the site collects no data (the contact fo
 | Services agreement (#2) | Yes | No: to be signed |
 | Final receipt (#5) | Yes ($0.00) | No: to be signed |
 | IP assignment or license (#8) | Yes (self-assignment note) | No: to be signed |
-| Certificate with hash manifest (#9) | Yes | **No: manifest not generated; hash placeholder** |
+| Certificate with hash manifest (#9) | Yes | Yes: `hash-manifest.csv`, 94 files, SHA-256 in the certificate (signature pending) |
 | Handoff and acceptance (#10) | Yes | No: to be signed; verification boxes unchecked |
 
-**Result: not delivered.** Every required document exists, but the package is open until the owner (1) generates the hash manifest and copies its SHA-256 into `07-certificate-of-authorship.md`, (2) signs the documents, and (3) checks the handoff boxes. Merging and deploying are separate and need the owner's approval.
+**Result: not delivered.** Every required document exists, but the package is open until the owner (1) regenerates the manifest if the final commit changes (current one covers `382e6c7`), (2) signs the documents, and (3) checks the handoff boxes. Merging and deploying are separate and need the owner's approval.
 
 ## Generate the manifest at delivery
 Hash a frozen copy (for example a `git archive` zip of the final commit, or the `dist/` build), not the working folder:
@@ -39,7 +39,7 @@ Hash a frozen copy (for example a `git archive` zip of the final commit, or the 
 & "C:\Users\yovap\OneDrive\Desktop\04_Documents\Client Document Templates (EN-ES)\tools\New-HashManifest.ps1" -Path "<folder with the final files>" -OutFile "<this folder>\hash-manifest.csv"
 ```
 
-It prints the manifest SHA-256 to paste into the certificate. The certificate names `hash-manifest.txt`; if you keep the script's `.csv`, change that one line so it matches the real file.
+It prints the manifest SHA-256 to paste into the certificate.
 
 ## Document register rows to add
 I did not edit `00_document-register.csv` (outside the allowed folder). Rows to add:
@@ -49,7 +49,7 @@ EST-2026-0001-INT,estimate,Geovany Cardoza (internal),Portfolio website redesign
 SOW-2026-0001-INT,sow,Geovany Cardoza (internal),Portfolio website redesign v5 (DevGio),2026-12-09,0.00,internal sample,docs/client-package/03-sow.md
 INV-2026-0001-INT,invoice,Geovany Cardoza (internal),Portfolio website redesign v5 (DevGio),2026-12-09,0.00,internal sample - nothing due,docs/client-package/04-invoice.md
 RCT-2026-0001-INT,receipt,Geovany Cardoza (internal),Portfolio website redesign v5 (DevGio),2026-12-09,0.00,internal sample - nothing received,docs/client-package/05-receipt.md
-CERT-2026-0001-INT,certificate,Geovany Cardoza (internal),Portfolio website redesign v5 (DevGio),2026-12-09,0.00,manifest pending,docs/client-package/07-certificate-of-authorship.md
+CERT-2026-0001-INT,certificate,Geovany Cardoza (internal),Portfolio website redesign v5 (DevGio),2026-12-09,0.00,manifest generated (unsigned),docs/client-package/07-certificate-of-authorship.md
 ```
 
 ## Open items
