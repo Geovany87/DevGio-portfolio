@@ -13,7 +13,9 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./src/test/setup.js"],
     css: false,
-    // Git worktrees live in .worktrees/; never run their copies of the tests.
-    exclude: [...configDefaults.exclude, ".worktrees/**"],
+    // Look for tests only in src/, and never in the copies under .worktrees/. Matching on
+    // ".worktrees/**" alone also caught the setup file when tests ran inside a worktree.
+    dir: "src",
+    exclude: [...configDefaults.exclude, "**/.worktrees/**"],
   },
 });

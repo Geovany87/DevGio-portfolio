@@ -1,5 +1,8 @@
-// One credential card: name, issuer and year, a one-sentence explanation, what it covers, and links.
+import { useT } from "../i18n.jsx";
+
+// One credential: name, issuer and year, one sentence on what it proves, what it covers, and links.
 export default function Certification({ cert, headingLevel = 3 }) {
+  const t = useT();
   const H = `h${headingLevel}`;
   return (
     <article className="cert">
@@ -9,16 +12,16 @@ export default function Certification({ cert, headingLevel = 3 }) {
       </div>
       <div className="cert-body">
         <H>{cert.name}</H>
-        <p className="meta">{cert.issuer}, {cert.verb.toLowerCase()} {cert.year}</p>
+        <p className="meta">{cert.issuer}, {cert.verb} {cert.year}</p>
         <p>{cert.summary}</p>
-        <ul className="chips" aria-label={`What ${cert.name} covers`}>
+        <ul className="chips" aria-label={cert.name}>
           {cert.covers.map((c) => <li key={c}>{c}</li>)}
         </ul>
         <p className="cert-link screen-only">
           {cert.verify && (
-            <a href={cert.verify} target="_blank" rel="noopener noreferrer">Verify this credential<span className="sr-only"> (opens in a new tab)</span></a>
+            <a href={cert.verify} target="_blank" rel="noopener noreferrer">{t.ui.verify}<span className="sr-only"> ({t.ui.newTab})</span></a>
           )}
-          <a href={cert.url} target="_blank" rel="noopener noreferrer">About {cert.issuer.split(",")[0]}<span className="sr-only"> (opens in a new tab)</span></a>
+          <a href={cert.url} target="_blank" rel="noopener noreferrer">{t.ui.about} {cert.issuer.split(",")[0]}<span className="sr-only"> ({t.ui.newTab})</span></a>
         </p>
       </div>
     </article>

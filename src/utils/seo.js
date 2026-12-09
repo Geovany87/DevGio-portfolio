@@ -1,38 +1,24 @@
-import { profile, projects, certifications } from "./data.js";
+import { profile, certifications } from "./data.js";
+import { dictionaries, getProjects, localize } from "../i18n.jsx";
 
 // The public address of the site. Set VITE_SITE_URL in the hosting settings once the final domain is
 // known; canonical links, the sitemap and social previews are all built from it.
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://geovany-portfolio.vercel.app").replace(/\/$/, "");
 
-// Title and description for each route. The same text is used in the browser tab, in search results
-// and in link previews.
-export const pages = {
-  "/": {
-    title: "Geovany Cardoza, full stack developer in Philadelphia",
-    description:
-      "Full stack developer in Philadelphia with an IT support background (CompTIA A+, 2020). Fast, mobile-first websites and admin panels for small businesses.",
-  },
-  "/portfolio": {
-    title: "Portfolio | Geovany Cardoza",
-    description: `Live client work by Geovany Cardoza: ${projects.filter((p) => p.live.startsWith("http") && !p.openSource).map((p) => p.title).join(", ")}. Each project links to the live site and its code on GitHub.`,
-  },
-  "/contact": {
-    title: "Contact | Geovany Cardoza",
-    description: "Tell Geovany Cardoza about your business and the website you need. He answers within one business day.",
-  },
-  "/resume": {
-    title: "Resume | Geovany Cardoza",
-    description:
-      "Resume of Geovany Cardoza: React, Next.js, Node.js, Express and MongoDB, CompTIA A+ (2020), Penn LPS Coding Boot Camp graduate. Download the PDF.",
-  },
-};
-
-export const notFound = { title: "Page not found | Geovany Cardoza", description: "This page does not exist." };
-
-export const pageFor = (path) => pages[path] || notFound;
+// Title and description for a language-neutral path ("/portfolio/maris") in one language.
+// The same text is used in the browser tab, in search results and in link previews.
+export function pageFor(path, lang = "en") {
+  const t = dictionaries[lang];
+  if (t.pages[path]) return t.pages[path];
+  const slug = path.match(/^\/portfolio\/([^/]+)$/)?.[1];
+  const project = slug && getProjects(lang).find((p) => p.slug === slug);
+  if (project) return { title: t.caseStudyTitle(project.title), description: project.summary };
+  return t.notFoundPage;
+}
 
 // Structured data for search engines: who Geovany is, linked to his profiles, and the site itself.
-export function structuredData(path) {
+export function structuredData(path, lang = "en") {
+  const url = `${SITE_URL}${localize(path, lang)}`;
   const person = {
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
@@ -45,10 +31,10 @@ export function structuredData(path) {
     alumniOf: { "@type": "CollegeOrUniversity", name: "University of Pennsylvania" },
     hasCredential: certifications.filter((c) => c.kind === "certification").map((c) => ({
       "@type": "EducationalOccupationalCredential",
-      name: c.name,
+      name: dictionaries.en.certifications[c.key].name,
       credentialCategory: "certification",
       dateCreated: c.year,
-      recognizedBy: { "@type": "Organization", name: c.issuer, url: "https://www.comptia.org" },
+      recognizedBy: { "@type": "Organization", name: "CompTIA", url: "https://www.comptia.org" },
     })),
     knowsLanguage: ["English", "Spanish"],
     knowsAbout: ["IT support", "Windows troubleshooting", "React", "Next.js", "Node.js", "Express.js", "MongoDB", "JavaScript", "Three.js", "Progressive web apps", "Responsive web design"],
@@ -60,16 +46,18 @@ export function structuredData(path) {
     url: `${SITE_URL}/`,
     name: profile.name,
     alternateName: ["Geovany Cardoza Portfolio", "Geovany Cardoza, full stack developer"],
-    inLanguage: "en",
+    inLanguage: ["en", "es"],
     publisher: { "@id": `${SITE_URL}/#person` },
   };
+  const home = path === "/";
   const page = {
-    "@type": path === "/" ? "ProfilePage" : "WebPage",
-    "@id": `${SITE_URL}${path === "/" ? "/" : path}#page`,
-    url: `${SITE_URL}${path === "/" ? "/" : path}`,
-    name: pageFor(path).title,
+    "@type": home ? "ProfilePage" : "WebPage",
+    "@id": `${url}#page`,
+    url,
+    name: pageFor(path, lang).title,
+    inLanguage: lang,
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    ...(path === "/" ? { mainEntity: { "@id": `${SITE_URL}/#person` } } : { about: { "@id": `${SITE_URL}/#person` } }),
+    ...(home ? { mainEntity: { "@id": `${SITE_URL}/#person` } } : { about: { "@id": `${SITE_URL}/#person` } }),
   };
   return { "@context": "https://schema.org", "@graph": [person, site, page] };
 }

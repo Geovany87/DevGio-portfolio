@@ -1,17 +1,19 @@
-import { Link } from "react-router-dom";
-import Header from "../components/Header.jsx";
-import Footer from "../components/Footer.jsx";
+import App from "../App.jsx";
+import { LLink, useT } from "../i18n.jsx";
 
-export default function NotFound() {
+function Missing() {
+  const t = useT().notFound;
   return (
-    <>
-      <Header />
-      <main id="main" className="wrap page">
-        <h1>This page does not exist</h1>
-        <p className="lead">The link may be old or mistyped.</p>
-        <p><Link className="btn" to="/">Go to About Me</Link></p>
-      </main>
-      <Footer />
-    </>
+    <div className="wrap page">
+      <h1>{t.title}</h1>
+      <p className="lead">{t.lead}</p>
+      <p className="actions"><LLink className="btn" to="/">{t.home}</LLink></p>
+    </div>
   );
+}
+
+// Used inside the layout for unknown paths and unknown case studies. As a route's errorElement
+// (when `lang` is passed) it brings its own layout, because there is no parent page to render into.
+export default function NotFound({ lang }) {
+  return lang ? <App lang={lang}><Missing /></App> : <Missing />;
 }

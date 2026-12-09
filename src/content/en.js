@@ -1,0 +1,320 @@
+// Every English word on the site. src/content/es.js has the same keys in Spanish;
+// a test checks that the two files never drift apart.
+
+const en = {
+  lang: "en",
+  role: "Full stack developer and IT support",
+
+  ui: {
+    skip: "Skip to content",
+    nav: { about: "About", work: "Work", contact: "Contact", resume: "Resume" },
+    navLabel: "Main",
+    switchTo: "Español",
+    switchLabel: "Leer esta página en español",
+    newTab: "opens in a new tab",
+    profiles: "Profiles",
+    emailMe: "Email",
+    footer: "Built with React, Three.js and Motion. Designed and written in Philadelphia.",
+    download: "Download my resume",
+    downloadPdf: "Download my resume (PDF)",
+    seeCode: "See the code on GitHub",
+    visitLive: "Visit the live site",
+    readCase: "Read the case study",
+    backToWork: "All work",
+    nextProject: "Next project",
+    builtWith: "Built with",
+    verify: "Verify this credential",
+    about: "About",
+  },
+
+  home: {
+    availability: "Taking on new clients and open to full-time roles",
+    title: "I build websites small businesses run themselves, and I keep their computers working.",
+    lead: "Full stack developer and CompTIA A+ technician in Philadelphia, working in English and Spanish for businesses here and in Puerto Rico.",
+    portraitAlt: "Portrait of Geovany Cardoza, drawn in dots that move away from your pointer",
+    doorsLabel: "Choose what brings you here",
+    doors: {
+      business: { title: "I run a business", text: "Services, how a project goes, and sites I've built for salons and a bakery." },
+      hiring: { title: "I'm hiring", text: "Stack, credentials, open-source work and my resume." },
+    },
+
+    business: {
+      title: "For businesses",
+      intro: "You get a site that brings in bookings and orders, and an admin panel so you change prices, photos and promotions yourself. If the office computers or Wi-Fi act up, I fix those too.",
+      services: [
+        {
+          title: "Websites and web apps",
+          text: "Fast, mobile-first sites that install on a phone like an app, with your own admin panel.",
+          items: ["Booking and order requests by WhatsApp or text", "Admin panel, no developer needed for changes", "English and Spanish", "Found on Google, usable by everyone"],
+        },
+        {
+          title: "IT support",
+          text: "Hands-on help for small offices, shops and shop floors.",
+          items: ["PC setup, repair and upgrades", "Windows problems and slow computers", "Network and Wi-Fi", "Preventive maintenance"],
+        },
+      ],
+      processTitle: "How a project goes",
+      process: [
+        { title: "We talk", text: "A short call or message about your business, your customers and what is not working today." },
+        { title: "You get a plan and a price", text: "A written scope, a fixed price and a date, before any work starts." },
+        { title: "I build, you review", text: "You see the site on your phone while it is built and tell me what to change." },
+        { title: "Launch and hand over", text: "Your domain, your admin password, a QR code for the front desk, and me a message away." },
+      ],
+      workTitle: "Sites running today",
+      cta: "Tell me about your business",
+    },
+
+    hiring: {
+      title: "For employers",
+      bio: [
+        "I came to development through IT support. I repaired PCs, set up workstations and kept the systems of a Philadelphia door and frame manufacturer running. That taught me to build things that keep working after launch day.",
+        "In 2020 I completed the Penn LPS Coding Boot Camp at the University of Pennsylvania. Since then I have shipped three client sites with admin panels and installable apps, and an open-source Claude Code plugin with 66 automated tests.",
+      ],
+      facts: [
+        ["Based in", "Philadelphia, PA"],
+        ["Trained at", "University of Pennsylvania, 2020"],
+        ["Certified", "CompTIA A+, 2020"],
+        ["Works in", "English and Spanish"],
+      ],
+      stackTitle: "What I work with",
+      credentialsTitle: "Credentials",
+      openSourceTitle: "Open source",
+      bootcampTitle: "What the boot camp taught me, and where it shows",
+      bootcampIntro: "The course moves from the browser to the server to full applications. These are the three stages in the order I learned them, and where each shows up in work that is live today.",
+      inMyWork: "In my work:",
+      cta: "Contact me about a role",
+    },
+  },
+
+  work: {
+    title: "Work",
+    lead: "Sites for real clients, live on the web, plus open-source tooling. Each case study has the live site, the code and recordings of it in use.",
+    clientWork: "Client work",
+    otherWork: "Open source and this site",
+    goal: "The goal",
+    built: "What I built",
+    recordings: "Recordings",
+  },
+
+  contact: {
+    title: "Contact",
+    lead: "Tell me what you need. I answer within one business day, in English or Spanish.",
+    direct: "Or write to me directly at",
+    topicLegend: "I'm writing about",
+    topics: { business: "A website or IT help for my business", job: "A job opening", other: "Something else" },
+    name: "Name",
+    email: "Email address",
+    message: "Message",
+    send: "Send message",
+    sent: "Your email app opened with the message ready to send. If it did not open, write to",
+    errors: {
+      name: "Enter your name.",
+      email: "Enter your email address.",
+      emailFormat: "Enter an email address like name@example.com.",
+      message: "Write a message.",
+    },
+    subject: { business: "Project inquiry from", job: "Job opportunity for Geovany, from", other: "Portfolio message from" },
+  },
+
+  resume: {
+    title: "Resume",
+    lead: "Full stack developer with an IT support background (CompTIA A+, 2020), trained at the University of Pennsylvania.",
+    proficiencies: "Proficiencies",
+    experience: "Experience",
+    education: "Education",
+    certifications: "Certifications",
+  },
+
+  notFound: { title: "This page does not exist", lead: "The link may be old or mistyped.", home: "Go to the home page" },
+
+  projects: {
+    maris: {
+      title: "Maris Nails Studio",
+      client: "Nail salon in Toa Baja, Puerto Rico",
+      status: "Live at marisnailstudio.com",
+      summary: "A website, installable app and owner admin panel. Clients see services, prices and recent work, then send a booking request that opens WhatsApp with every answer already written.",
+      goal: "Give the salon one place to show services, prices and recent work, and turn a booking into one complete WhatsApp message, while the owner keeps every price and photo up to date herself.",
+      built: [
+        "Admin panel where the owner edits prices, services, promotions, photos and policies, live in seconds with no redeploy",
+        "Content stored as one JSON file on Vercel Blob, with server-side validation and signed-cookie sign-in, no database",
+        "Installable app with separate install steps for Android, iPhone and in-app browsers",
+        "QR codes on printed flyers that bring people straight to the site",
+      ],
+      imageAlt: "Maris Nails Studio home page: the headline “Uñas hechas con calma y al detalle” next to a photo of a manicure",
+      media: {
+        admin: { label: "Admin panel walkthrough", note: "The owner signs in and edits the home page, business details, services and gallery." },
+        phone: { label: "Phone scroll-through", note: "The live site at 390 px wide, with the booking bar fixed at the bottom." },
+      },
+    },
+    blooming: {
+      title: "Blooming Grace Studio",
+      client: "Hair, nail and beauty studio in Cabo Rojo, Puerto Rico",
+      status: "Live on Vercel, custom domain coming soon",
+      summary: "A mobile-first site where clients filter services by category, see promotions and before-and-after photos, and send a consultation through WhatsApp before booking.",
+      goal: "Let clients find the right service from their phone and ask about it before booking, with seasonal specials that run on their own.",
+      built: [
+        "Services menu with category filters and optional prices, taken from the studio's booking page",
+        "Consultation form that checks each field and opens WhatsApp with the message ready, storing no client data",
+        "Seasonal specials that show and hide themselves by date, in Puerto Rico time",
+        "Password-protected admin panel, incremental static regeneration and an installable app",
+      ],
+      imageAlt: "Blooming Grace Studio home page: gold headline on dark blue, beside a photo of the studio's sign",
+      media: {
+        phone: { label: "Phone scroll-through", note: "The live site at 390 px wide: hero, services and promotions." },
+      },
+    },
+    blessed: {
+      title: "Blessed Bakes",
+      client: "Home treat maker in Philadelphia",
+      status: "Live on Vercel, in English and Spanish",
+      summary: "A bilingual website and installable app. Customers browse chocolate-covered strawberries, cakesicles and cake pops with prices, then send a complete order by WhatsApp or text.",
+      goal: "Replace back-and-forth Instagram messages with a menu that has prices and an order form that writes the whole order for the customer, in English or Spanish.",
+      built: [
+        "Three.js hero of a strawberry dipped in cream that tilts toward the mouse and turns as you scroll, driven by GSAP ScrollTrigger",
+        "A 3D or Paper.js animation for each treat on the menu, loaded only near the screen and paused when it leaves",
+        "English at / and Spanish at /es from one set of components, with an admin panel where the owner edits both languages",
+        "Order form that writes the whole order for WhatsApp or SMS, storing nothing on the server",
+      ],
+      imageAlt: "Blessed Bakes home page: the headline “Sweet treats for every craving” beside a 3D chocolate-dipped strawberry",
+      media: {
+        laptop: { label: "Laptop scroll-through", note: "The 3D hero turning with the scroll, then the menu with an animation for each treat." },
+        phone: { label: "Phone scroll-through", note: "The live site at 390 px wide, with the quick order bar at the bottom." },
+      },
+    },
+    "devgio-agentkit": {
+      title: "DevGio AgentKit",
+      client: "Open-source Claude Code plugin",
+      status: "Version 1.0.0 on GitHub, MIT license",
+      summary: "A Claude Code plugin that works like a small studio of AI specialists: 26 agents for web apps, logos, client quotes for Puerto Rico and the US mainland, security reviews, industrial automation and R&D.",
+      goal: "Make an AI coding assistant work the way a careful studio does: plan first, build in an isolated git worktree, and prove the work passes its checks before saying it is done.",
+      built: [
+        "26 agents, each with a narrow job, its own tool permissions and isolated worktrees for builders, generated from one Python source so they never drift",
+        "A router skill with 13 references, every fact checked against primary sources, dated and tagged with a confidence level",
+        "Cross-platform safety hooks in Node that block edits to secret files, TLS bypasses and root deletes",
+        "Auto-activation at session start, so the right agents join whenever you ask to create, build, design or price something",
+        "A classical-first optimizer that shrinks test suites, a validator and 66 automated tests on Ubuntu and Windows",
+      ],
+      liveLabel: "See how to install it",
+      imageAlt: "DevGio AgentKit cover: 26 agents, 13 researched references, 66 automated tests and the two install commands",
+      media: {},
+    },
+    portfolio: {
+      title: "This portfolio",
+      client: "React single-page app, English and Spanish",
+      status: "The site you are on",
+      summary: "Rebuilt from the Penn LPS Coding Boot Camp portfolio brief: prerendered pages in two languages, a case study for each project, and a portrait drawn in dots.",
+      goal: "Show employers and clients real, deployed work in one place, fast on a slow phone and readable without JavaScript.",
+      built: [
+        "Three.js point cloud drawn from my photo that moves away from your pointer and stops when off screen",
+        "Every route in English and Spanish prerendered to static HTML, with hreflang links for search engines",
+        "Contact form that routes by topic, with required fields and email format checks",
+        "Lint, tests and the build on every push with GitHub Actions",
+      ],
+      liveLabel: "Back to the home page",
+      imageAlt: "This portfolio's home page: a portrait made of dots beside the headline",
+      media: {},
+    },
+  },
+
+  certifications: {
+    penn: {
+      name: "Full-Stack Web Development",
+      issuer: "Penn LPS Coding Boot Camp, University of Pennsylvania",
+      verb: "completed",
+      summary: "An intensive full stack program built on the MERN stack: the interface, the server, the database and the deployment.",
+      covers: ["HTML, CSS and JavaScript", "React", "Node.js and Express", "MongoDB and MySQL", "REST APIs", "Git and teamwork"],
+    },
+    udemy: {
+      name: "The Web Developer Bootcamp",
+      issuer: "Udemy, taught by Colt Steele",
+      verb: "completed",
+      summary: "A 47-hour online course I finished before the Penn boot camp, covering the front end, the back end and databases.",
+      covers: ["HTML and CSS", "JavaScript", "Node.js and Express", "MongoDB", "REST"],
+    },
+    aplus: {
+      name: "CompTIA A+",
+      issuer: "CompTIA",
+      verb: "earned",
+      summary: "The industry-standard IT support certification: setting up, repairing and securing computers, phones, printers, operating systems and small networks.",
+      covers: ["Hardware", "Operating systems", "Networking", "Mobile devices", "Security", "Troubleshooting"],
+    },
+  },
+
+  bootcamp: [
+    {
+      phase: "Front end",
+      learned: ["HTML5 and CSS3", "Flexbox, Grid and Bootstrap", "JavaScript and jQuery", "the DOM and web APIs", "third-party APIs", "Git and GitHub"],
+      applied: "Every client site is built for a 320 px phone first, then tablet, laptop and wide screens.",
+    },
+    {
+      phase: "Back end",
+      learned: ["Node.js and npm", "object-oriented JavaScript and tests", "Express.js and REST routes", "MySQL and Sequelize", "MVC with Handlebars", "MongoDB and Mongoose"],
+      applied: "The client admin panels validate and save content on the server, behind a password and a signed cookie.",
+    },
+    {
+      phase: "Full stack",
+      learned: ["React components and state", "the MERN stack", "authentication with JSON Web Tokens", "progressive web apps", "deployment", "group projects on a shared repo"],
+      applied: "All three client sites install on a phone as apps, and this portfolio is the course's React portfolio, rebuilt.",
+    },
+  ],
+
+  proficiencies: [
+    { area: "Front end", items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "Next.js", "Responsive, mobile-first design", "Tailwind CSS", "Three.js, GSAP and Paper.js"] },
+    { area: "Back end", items: ["Node.js", "Express.js", "REST APIs", "MongoDB and Mongoose", "MySQL", "Authentication and signed cookies"] },
+    { area: "Quality", items: ["Vitest and Testing Library", "ESLint", "GitHub Actions CI", "Accessibility (WCAG 2.2)", "SEO and structured data", "Core Web Vitals"] },
+    { area: "Cloud and tools", items: ["Git and GitHub", "Vercel and Netlify", "Docker", "Bash and PowerShell", "Claude Code and AI agents"] },
+    { area: "IT support", items: ["CompTIA A+ (2020)", "Windows troubleshooting", "PC repair and maintenance", "Network setup and troubleshooting", "Workstation setup"] },
+  ],
+
+  experience: [
+    {
+      title: "Independent web developer",
+      place: "Philadelphia, PA",
+      when: "2022 to now",
+      points: [
+        "Design, build and maintain websites, admin panels and installable apps for small businesses",
+        "Shipped Maris Nails Studio and Blooming Grace Studio for salons in Puerto Rico, and Blessed Bakes for a Philadelphia treat maker",
+      ],
+    },
+    {
+      title: "IT support technician (contract)",
+      place: "HMF Express and Eliason Stylecraft Doors, Philadelphia, PA",
+      when: "Dec 2024 to Jun 2025",
+      points: [
+        "Troubleshot systems, monitored the network and maintained software",
+        "Cut downtime with reliable workstation setups and preventive maintenance",
+      ],
+    },
+  ],
+
+  education: [
+    { title: "Certificate in Full-Stack Web Development", place: "Penn LPS Coding Boot Camp, University of Pennsylvania", year: "2020" },
+    { title: "The Web Developer Bootcamp (online course, 47 hours)", place: "Udemy, taught by Colt Steele", year: "2020" },
+    { title: "PC Repair and Maintenance", place: "ICPR Junior College, Mayagüez, Puerto Rico", year: "2011" },
+  ],
+
+  // Title and description for each route: browser tab, search results and link previews.
+  pages: {
+    "/": {
+      title: "Geovany Cardoza, full stack developer in Philadelphia",
+      description: "Websites, admin panels and IT support for small businesses in Philadelphia and Puerto Rico, in English and Spanish. CompTIA A+, Penn LPS Coding Boot Camp.",
+    },
+    "/portfolio": {
+      title: "Work | Geovany Cardoza",
+      description: "Live client work by Geovany Cardoza: Maris Nails Studio, Blooming Grace Studio and Blessed Bakes, plus DevGio AgentKit. Each links to the site and its code.",
+    },
+    "/contact": {
+      title: "Contact | Geovany Cardoza",
+      description: "Tell Geovany Cardoza about your business, your project or your open role. He answers within one business day, in English or Spanish.",
+    },
+    "/resume": {
+      title: "Resume | Geovany Cardoza",
+      description: "Resume of Geovany Cardoza: React, Next.js, Node.js, Express and MongoDB, CompTIA A+ (2020), Penn LPS Coding Boot Camp graduate. Download the PDF.",
+    },
+  },
+  caseStudyTitle: (title) => `${title}, case study | Geovany Cardoza`,
+  notFoundPage: { title: "Page not found | Geovany Cardoza", description: "This page does not exist." },
+  ogAlt: "Geovany Cardoza, full stack developer: a portrait drawn in dots beside the headline",
+};
+
+export default en;

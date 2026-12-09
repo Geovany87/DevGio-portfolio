@@ -5,6 +5,7 @@ import { routes, staticPaths } from "./routes.jsx";
 
 export { staticPaths };
 export { SITE_URL, pageFor, structuredData } from "./utils/seo.js";
+export { localize, splitLang, dictionaries } from "./i18n.jsx";
 
 // Renders one path to HTML at build time. Used only by scripts/prerender.mjs, never in the browser.
 export async function render(path) {

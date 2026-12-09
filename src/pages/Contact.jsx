@@ -1,70 +1,93 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { profile } from "../utils/data.js";
 import { validateEmail } from "../utils/helpers.js";
+import { useT } from "../i18n.jsx";
 
 const empty = { name: "", email: "", message: "" };
+const topics = ["business", "job", "other"];
 
-function check(field, value) {
+function check(field, value, e) {
   const v = value.trim();
-  if (field === "name" && !v) return "Enter your name.";
-  if (field === "email" && !v) return "Enter your email address.";
-  if (field === "email" && !validateEmail(v)) return "Enter an email address like name@example.com.";
-  if (field === "message" && !v) return "Write a message.";
+  if (field === "name" && !v) return e.name;
+  if (field === "email" && !v) return e.email;
+  if (field === "email" && !validateEmail(v)) return e.emailFormat;
+  if (field === "message" && !v) return e.message;
   return "";
 }
 
-// The boot camp's contact form: name, email and message, each required, with an email format check.
-// Errors show when you leave a field empty or press Send. Sending opens your email app with the
-// message written, so nothing is stored on this site.
+// The boot camp's contact form: name, email and message, each required, with an email format check,
+// plus what the message is about. Links from the home page preselect the topic (?topic=job).
+// Sending opens the visitor's email app with the message written, so nothing is stored on this site.
 export default function Contact() {
+  const t = useT().contact;
+  const [params] = useSearchParams();
+  const [topic, setTopic] = useState("business");
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState(empty);
   const [sent, setSent] = useState(false);
 
+  // Read the topic after the first render, so the prerendered HTML and the browser agree.
+  const asked = params.get("topic");
+  useEffect(() => { if (topics.includes(asked)) setTopic(asked); }, [asked]);
+
   const onChange = (e) => {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
-    if (errors[name]) setErrors((er) => ({ ...er, [name]: check(name, value) }));
+    if (errors[name]) setErrors((er) => ({ ...er, [name]: check(name, value, t.errors) }));
   };
-  const onBlur = (e) => setErrors((er) => ({ ...er, [e.target.name]: check(e.target.name, e.target.value) }));
+  const onBlur = (e) => setErrors((er) => ({ ...er, [e.target.name]: check(e.target.name, e.target.value, t.errors) }));
 
   function onSubmit(e) {
     e.preventDefault();
-    const next = { name: check("name", form.name), email: check("email", form.email), message: check("message", form.message) };
+    const next = Object.fromEntries(Object.keys(empty).map((k) => [k, check(k, form[k], t.errors)]));
     setErrors(next);
     const firstBad = Object.keys(next).find((k) => next[k]);
     if (firstBad) { document.getElementById(`c-${firstBad}`)?.focus(); return; }
-    const subject = `Portfolio message from ${form.name.trim()}`;
+    const subject = `${t.subject[topic]} ${form.name.trim()}`;
     const body = `${form.message.trim()}\n\n${form.name.trim()}\n${form.email.trim()}`;
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   }
 
-  const field = (name, label, props = {}) => (
-    <div className={`field${errors[name] ? " has-error" : ""}`}>
-      <label htmlFor={`c-${name}`}>{label}</label>
-      {name === "message"
-        ? <textarea id={`c-${name}`} name={name} rows="6" value={form[name]} onChange={onChange} onBlur={onBlur} aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `c-${name}-err` : undefined} required {...props} />
-        : <input id={`c-${name}`} name={name} value={form[name]} onChange={onChange} onBlur={onBlur} aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `c-${name}-err` : undefined} required {...props} />}
-      {errors[name] && <p className="error" id={`c-${name}-err`}>{errors[name]}</p>}
-    </div>
-  );
+  const field = (name, props = {}) => {
+    const shared = {
+      id: `c-${name}`, name, value: form[name], onChange, onBlur, required: true,
+      "aria-invalid": !!errors[name], "aria-describedby": errors[name] ? `c-${name}-err` : undefined, ...props,
+    };
+    return (
+      <div className={`field${errors[name] ? " has-error" : ""}`}>
+        <label htmlFor={`c-${name}`}>{t[name]}</label>
+        {name === "message" ? <textarea rows="6" {...shared} /> : <input {...shared} />}
+        {errors[name] && <p className="error" id={`c-${name}-err`}>{errors[name]}</p>}
+      </div>
+    );
+  };
 
   return (
     <div className="wrap page contact">
       <header className="page-head">
-        <h1>Contact</h1>
-        <p className="lead">Tell me about your business and what you need. I answer within one business day.</p>
-        <p className="direct">Or write to me directly at <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
+        <h1>{t.title}</h1>
+        <p className="lead">{t.lead}</p>
+        <p className="direct">{t.direct} <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
       </header>
 
       <form className="form" onSubmit={onSubmit} noValidate>
-        {field("name", "Name", { autoComplete: "name" })}
-        {field("email", "Email address", { type: "email", autoComplete: "email", inputMode: "email" })}
-        {field("message", "Message")}
-        <button className="btn" type="submit">Send message</button>
+        <fieldset className="topics">
+          <legend>{t.topicLegend}</legend>
+          {topics.map((k) => (
+            <label key={k} className="topic">
+              <input type="radio" name="topic" value={k} checked={topic === k} onChange={() => setTopic(k)} />
+              <span>{t.topics[k]}</span>
+            </label>
+          ))}
+        </fieldset>
+        {field("name", { autoComplete: "name" })}
+        {field("email", { type: "email", autoComplete: "email", inputMode: "email" })}
+        {field("message")}
+        <button className="btn" type="submit">{t.send}</button>
         <p className="form-status" role="status">
-          {sent && `Your email app opened with the message ready to send. If it did not open, write to ${profile.email}.`}
+          {sent && `${t.sent} ${profile.email}.`}
         </p>
       </form>
     </div>

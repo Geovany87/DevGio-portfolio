@@ -1,0 +1,318 @@
+// Todo el texto en español. Tiene las mismas claves que src/content/en.js; una prueba lo comprueba.
+
+const es = {
+  lang: "es",
+  role: "Desarrollador full stack y soporte técnico",
+
+  ui: {
+    skip: "Ir al contenido",
+    nav: { about: "Sobre mí", work: "Trabajos", contact: "Contacto", resume: "Currículum" },
+    navLabel: "Principal",
+    switchTo: "English",
+    switchLabel: "Read this page in English",
+    newTab: "se abre en otra pestaña",
+    profiles: "Perfiles",
+    emailMe: "Correo",
+    footer: "Hecho con React, Three.js y Motion. Diseñado y escrito en Filadelfia.",
+    download: "Descargar mi currículum",
+    downloadPdf: "Descargar mi currículum (PDF)",
+    seeCode: "Ver el código en GitHub",
+    visitLive: "Visitar el sitio",
+    readCase: "Ver el caso completo",
+    backToWork: "Todos los trabajos",
+    nextProject: "Siguiente proyecto",
+    builtWith: "Hecho con",
+    verify: "Verificar esta credencial",
+    about: "Sobre",
+  },
+
+  home: {
+    availability: "Aceptando clientes nuevos y abierto a empleo a tiempo completo",
+    title: "Hago páginas web que los pequeños negocios manejan solos, y mantengo sus computadoras funcionando.",
+    lead: "Desarrollador full stack y técnico CompTIA A+ en Filadelfia. Trabajo en español e inglés para negocios aquí y en Puerto Rico.",
+    portraitAlt: "Retrato de Geovany Cardoza hecho de puntos que se apartan de tu cursor",
+    doorsLabel: "Escoge qué te trae por aquí",
+    doors: {
+      business: { title: "Tengo un negocio", text: "Servicios, cómo trabajamos y páginas que he hecho para salones y una repostería." },
+      hiring: { title: "Estoy contratando", text: "Tecnologías, credenciales, código abierto y mi currículum." },
+    },
+
+    business: {
+      title: "Para negocios",
+      intro: "Recibes una página que te trae citas y pedidos, y un panel para cambiar precios, fotos y promociones tú mismo. Y si las computadoras o el Wi-Fi de la oficina fallan, también los arreglo.",
+      services: [
+        {
+          title: "Páginas web y aplicaciones",
+          text: "Sitios rápidos, pensados primero para el celular, que se instalan como app y traen tu propio panel de administración.",
+          items: ["Citas y pedidos por WhatsApp o texto", "Panel de administración, sin llamar a un programador", "Español e inglés", "Visible en Google y fácil de usar para todos"],
+        },
+        {
+          title: "Soporte técnico",
+          text: "Ayuda en persona para oficinas, tiendas y talleres.",
+          items: ["Instalación, reparación y mejoras de PC", "Problemas de Windows y computadoras lentas", "Red y Wi-Fi", "Mantenimiento preventivo"],
+        },
+      ],
+      processTitle: "Cómo va un proyecto",
+      process: [
+        { title: "Hablamos", text: "Una llamada o mensaje corto sobre tu negocio, tus clientes y lo que hoy no funciona." },
+        { title: "Recibes un plan y un precio", text: "El alcance por escrito, un precio fijo y una fecha, antes de empezar." },
+        { title: "Yo construyo, tú revisas", text: "Ves la página en tu celular mientras se hace y me dices qué cambiar." },
+        { title: "Lanzamiento y entrega", text: "Tu dominio, tu contraseña del panel, un código QR para el mostrador y yo a un mensaje de distancia." },
+      ],
+      workTitle: "Páginas funcionando hoy",
+      cta: "Cuéntame de tu negocio",
+    },
+
+    hiring: {
+      title: "Para empleadores",
+      bio: [
+        "Llegué al desarrollo por el soporte técnico. Reparé computadoras, preparé estaciones de trabajo y mantuve funcionando los sistemas de un fabricante de puertas y marcos en Filadelfia. Eso me enseñó a construir cosas que sigan funcionando después del lanzamiento.",
+        "En 2020 completé el Penn LPS Coding Boot Camp de la Universidad de Pensilvania. Desde entonces he entregado tres sitios de clientes con paneles de administración y apps instalables, y un plugin de código abierto para Claude Code con 66 pruebas automáticas.",
+      ],
+      facts: [
+        ["Vivo en", "Filadelfia, PA"],
+        ["Estudié en", "Universidad de Pensilvania, 2020"],
+        ["Certificado", "CompTIA A+, 2020"],
+        ["Idiomas", "Español e inglés"],
+      ],
+      stackTitle: "Con qué trabajo",
+      credentialsTitle: "Credenciales",
+      openSourceTitle: "Código abierto",
+      bootcampTitle: "Lo que aprendí en el boot camp, y dónde se ve",
+      bootcampIntro: "El curso va del navegador al servidor y a aplicaciones completas. Estas son las tres etapas en el orden en que las aprendí, y dónde se ven en trabajos que están en línea hoy.",
+      inMyWork: "En mi trabajo:",
+      cta: "Escríbeme sobre una posición",
+    },
+  },
+
+  work: {
+    title: "Trabajos",
+    lead: "Páginas para clientes reales, en línea hoy, y herramientas de código abierto. Cada caso tiene el sitio, el código y grabaciones de cómo se usa.",
+    clientWork: "Trabajo para clientes",
+    otherWork: "Código abierto y este sitio",
+    goal: "El objetivo",
+    built: "Lo que hice",
+    recordings: "Grabaciones",
+  },
+
+  contact: {
+    title: "Contacto",
+    lead: "Cuéntame qué necesitas. Contesto en un día laborable, en español o en inglés.",
+    direct: "O escríbeme directamente a",
+    topicLegend: "Te escribo por",
+    topics: { business: "Una página web o soporte técnico para mi negocio", job: "Una oferta de empleo", other: "Otra cosa" },
+    name: "Nombre",
+    email: "Correo electrónico",
+    message: "Mensaje",
+    send: "Enviar mensaje",
+    sent: "Se abrió tu aplicación de correo con el mensaje listo para enviar. Si no se abrió, escribe a",
+    errors: {
+      name: "Escribe tu nombre.",
+      email: "Escribe tu correo electrónico.",
+      emailFormat: "Escribe un correo como nombre@ejemplo.com.",
+      message: "Escribe un mensaje.",
+    },
+    subject: { business: "Consulta de proyecto de", job: "Oportunidad de empleo para Geovany, de", other: "Mensaje del portafolio de" },
+  },
+
+  resume: {
+    title: "Currículum",
+    lead: "Desarrollador full stack con experiencia en soporte técnico (CompTIA A+, 2020), formado en la Universidad de Pensilvania.",
+    proficiencies: "Destrezas",
+    experience: "Experiencia",
+    education: "Educación",
+    certifications: "Certificaciones",
+  },
+
+  notFound: { title: "Esta página no existe", lead: "Puede que el enlace sea viejo o esté mal escrito.", home: "Ir a la página principal" },
+
+  projects: {
+    maris: {
+      title: "Maris Nails Studio",
+      client: "Salón de uñas en Toa Baja, Puerto Rico",
+      status: "En línea en marisnailstudio.com",
+      summary: "Página web, app instalable y panel de administración para la dueña. Las clientas ven servicios, precios y trabajos recientes, y envían una solicitud de cita que abre WhatsApp con todo ya escrito.",
+      goal: "Darle al salón un solo lugar para mostrar servicios, precios y trabajos, y convertir cada cita en un mensaje de WhatsApp completo, mientras la dueña actualiza precios y fotos ella misma.",
+      built: [
+        "Panel donde la dueña edita precios, servicios, promociones, fotos y políticas, con cambios en línea en segundos y sin volver a publicar",
+        "Contenido guardado como un archivo JSON en Vercel Blob, con validación en el servidor e inicio de sesión con cookie firmada, sin base de datos",
+        "App instalable con pasos distintos para Android, iPhone y navegadores dentro de otras apps",
+        "Códigos QR en hojas sueltas impresas que llevan directo a la página",
+      ],
+      imageAlt: "Página principal de Maris Nails Studio: el titular “Uñas hechas con calma y al detalle” junto a la foto de un manicure",
+      media: {
+        admin: { label: "Recorrido por el panel", note: "La dueña entra y edita la portada, los datos del negocio, los servicios y la galería." },
+        phone: { label: "Recorrido en el celular", note: "El sitio en línea a 390 px de ancho, con la barra de citas fija abajo." },
+      },
+    },
+    blooming: {
+      title: "Blooming Grace Studio",
+      client: "Estudio de cabello, uñas y belleza en Cabo Rojo, Puerto Rico",
+      status: "En línea en Vercel, dominio propio muy pronto",
+      summary: "Un sitio pensado para el celular donde las clientas filtran servicios por categoría, ven promociones y fotos de antes y después, y envían una consulta por WhatsApp antes de reservar.",
+      goal: "Que las clientas encuentren el servicio correcto desde el celular y pregunten antes de reservar, con especiales de temporada que se manejan solos.",
+      built: [
+        "Menú de servicios con filtros por categoría y precios opcionales, tomados de la página de citas del estudio",
+        "Formulario de consulta que revisa cada campo y abre WhatsApp con el mensaje listo, sin guardar datos de clientas",
+        "Especiales de temporada que aparecen y desaparecen solos por fecha, en hora de Puerto Rico",
+        "Panel protegido con contraseña, regeneración estática incremental y app instalable",
+      ],
+      imageAlt: "Página principal de Blooming Grace Studio: titular dorado sobre azul oscuro, junto a la foto del letrero del estudio",
+      media: {
+        phone: { label: "Recorrido en el celular", note: "El sitio en línea a 390 px de ancho: portada, servicios y promociones." },
+      },
+    },
+    blessed: {
+      title: "Blessed Bakes",
+      client: "Repostería casera en Filadelfia",
+      status: "En línea en Vercel, en español e inglés",
+      summary: "Página bilingüe y app instalable. Los clientes ven fresas cubiertas de chocolate, cakesicles y cake pops con precios, y envían el pedido completo por WhatsApp o texto.",
+      goal: "Cambiar los mensajes de ida y vuelta por Instagram por un menú con precios y un formulario que escribe el pedido completo por el cliente, en español o en inglés.",
+      built: [
+        "Portada en Three.js con una fresa bañada en crema que se inclina hacia el cursor y gira al bajar, con GSAP ScrollTrigger",
+        "Una animación 3D o de Paper.js para cada dulce del menú, que carga solo cerca de la pantalla y se pausa al salir",
+        "Inglés en / y español en /es con los mismos componentes, y un panel donde la dueña edita los dos idiomas",
+        "Formulario que escribe el pedido completo para WhatsApp o SMS, sin guardar nada en el servidor",
+      ],
+      imageAlt: "Página principal de Blessed Bakes: el titular “Sweet treats for every craving” junto a una fresa 3D bañada en chocolate",
+      media: {
+        laptop: { label: "Recorrido en laptop", note: "La fresa 3D girando al bajar, y luego el menú con una animación para cada dulce." },
+        phone: { label: "Recorrido en el celular", note: "El sitio en línea a 390 px de ancho, con la barra de pedido rápido abajo." },
+      },
+    },
+    "devgio-agentkit": {
+      title: "DevGio AgentKit",
+      client: "Plugin de código abierto para Claude Code",
+      status: "Versión 1.0.0 en GitHub, licencia MIT",
+      summary: "Un plugin para Claude Code que funciona como un pequeño estudio de especialistas de IA: 26 agentes para aplicaciones web, logos, cotizaciones para Puerto Rico y Estados Unidos, revisiones de seguridad, automatización industrial e I+D.",
+      goal: "Que un asistente de programación con IA trabaje como un estudio cuidadoso: planificar primero, construir en un git worktree aparte y demostrar que el trabajo pasa sus pruebas antes de darlo por terminado.",
+      built: [
+        "26 agentes, cada uno con una tarea específica, sus propios permisos y worktrees aislados para los que construyen, generados desde una sola fuente en Python",
+        "Una skill de enrutamiento con 13 referencias, cada dato verificado en fuentes primarias, fechado y con nivel de confianza",
+        "Hooks de seguridad en Node para Windows, macOS y Linux que bloquean cambios a archivos secretos, desvíos de TLS y borrados de raíz",
+        "Activación automática al iniciar la sesión, para que los agentes correctos entren cuando pides crear, construir, diseñar o cotizar",
+        "Un optimizador clásico que reduce suites de pruebas, un validador y 66 pruebas automáticas en Ubuntu y Windows",
+      ],
+      liveLabel: "Ver cómo instalarlo",
+      imageAlt: "Portada de DevGio AgentKit: 26 agentes, 13 referencias investigadas, 66 pruebas automáticas y los dos comandos de instalación",
+      media: {},
+    },
+    portfolio: {
+      title: "Este portafolio",
+      client: "Aplicación React de una página, en español e inglés",
+      status: "El sitio en el que estás",
+      summary: "Reconstruido a partir del proyecto de portafolio del Penn LPS Coding Boot Camp: páginas pre-renderizadas en dos idiomas, un caso para cada proyecto y un retrato hecho de puntos.",
+      goal: "Mostrar a empleadores y clientes trabajo real y publicado en un solo lugar, rápido en un celular lento y legible sin JavaScript.",
+      built: [
+        "Nube de puntos en Three.js hecha con mi foto, que se aparta del cursor y se detiene fuera de la pantalla",
+        "Cada ruta en español e inglés pre-renderizada a HTML estático, con enlaces hreflang para los buscadores",
+        "Formulario de contacto que se organiza por tema, con campos requeridos y revisión del correo",
+        "Lint, pruebas y compilación en cada push con GitHub Actions",
+      ],
+      liveLabel: "Volver a la página principal",
+      imageAlt: "Página principal de este portafolio: un retrato hecho de puntos junto al titular",
+      media: {},
+    },
+  },
+
+  certifications: {
+    penn: {
+      name: "Desarrollo Web Full-Stack",
+      issuer: "Penn LPS Coding Boot Camp, Universidad de Pensilvania",
+      verb: "completado en",
+      summary: "Un programa intensivo full stack basado en MERN: la interfaz, el servidor, la base de datos y la publicación.",
+      covers: ["HTML, CSS y JavaScript", "React", "Node.js y Express", "MongoDB y MySQL", "APIs REST", "Git y trabajo en equipo"],
+    },
+    udemy: {
+      name: "The Web Developer Bootcamp",
+      issuer: "Udemy, con Colt Steele",
+      verb: "completado en",
+      summary: "Un curso en línea de 47 horas que terminé antes del boot camp de Penn: front end, back end y bases de datos.",
+      covers: ["HTML y CSS", "JavaScript", "Node.js y Express", "MongoDB", "REST"],
+    },
+    aplus: {
+      name: "CompTIA A+",
+      issuer: "CompTIA",
+      verb: "obtenida en",
+      summary: "La certificación estándar de soporte técnico: instalar, reparar y proteger computadoras, celulares, impresoras, sistemas operativos y redes pequeñas.",
+      covers: ["Hardware", "Sistemas operativos", "Redes", "Dispositivos móviles", "Seguridad", "Resolución de problemas"],
+    },
+  },
+
+  bootcamp: [
+    {
+      phase: "Front end",
+      learned: ["HTML5 y CSS3", "Flexbox, Grid y Bootstrap", "JavaScript y jQuery", "el DOM y las APIs del navegador", "APIs de terceros", "Git y GitHub"],
+      applied: "Cada sitio de cliente se hace primero para un celular de 320 px, y luego para tableta, laptop y pantallas anchas.",
+    },
+    {
+      phase: "Back end",
+      learned: ["Node.js y npm", "JavaScript orientado a objetos y pruebas", "Express.js y rutas REST", "MySQL y Sequelize", "MVC con Handlebars", "MongoDB y Mongoose"],
+      applied: "Los paneles de los clientes validan y guardan el contenido en el servidor, detrás de una contraseña y una cookie firmada.",
+    },
+    {
+      phase: "Full stack",
+      learned: ["componentes y estado en React", "el stack MERN", "autenticación con JSON Web Tokens", "aplicaciones web progresivas", "publicación", "proyectos en grupo en un repositorio compartido"],
+      applied: "Los tres sitios de clientes se instalan en el celular como apps, y este portafolio es el del curso, reconstruido.",
+    },
+  ],
+
+  proficiencies: [
+    { area: "Front end", items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "Next.js", "Diseño responsivo, primero para celular", "Tailwind CSS", "Three.js, GSAP y Paper.js"] },
+    { area: "Back end", items: ["Node.js", "Express.js", "APIs REST", "MongoDB y Mongoose", "MySQL", "Autenticación y cookies firmadas"] },
+    { area: "Calidad", items: ["Vitest y Testing Library", "ESLint", "CI con GitHub Actions", "Accesibilidad (WCAG 2.2)", "SEO y datos estructurados", "Core Web Vitals"] },
+    { area: "Nube y herramientas", items: ["Git y GitHub", "Vercel y Netlify", "Docker", "Bash y PowerShell", "Claude Code y agentes de IA"] },
+    { area: "Soporte técnico", items: ["CompTIA A+ (2020)", "Problemas de Windows", "Reparación y mantenimiento de PC", "Instalación y diagnóstico de redes", "Preparación de estaciones de trabajo"] },
+  ],
+
+  experience: [
+    {
+      title: "Desarrollador web independiente",
+      place: "Filadelfia, PA",
+      when: "2022 al presente",
+      points: [
+        "Diseño, construyo y mantengo páginas web, paneles de administración y apps instalables para pequeños negocios",
+        "Entregué Maris Nails Studio y Blooming Grace Studio para salones en Puerto Rico, y Blessed Bakes para una repostería de Filadelfia",
+      ],
+    },
+    {
+      title: "Técnico de soporte (contrato)",
+      place: "HMF Express y Eliason Stylecraft Doors, Filadelfia, PA",
+      when: "dic. 2024 a jun. 2025",
+      points: [
+        "Resolví problemas de sistemas, vigilé la red y mantuve el software",
+        "Reduje el tiempo perdido con estaciones de trabajo confiables y mantenimiento preventivo",
+      ],
+    },
+  ],
+
+  education: [
+    { title: "Certificado en Desarrollo Web Full-Stack", place: "Penn LPS Coding Boot Camp, Universidad de Pensilvania", year: "2020" },
+    { title: "The Web Developer Bootcamp (curso en línea, 47 horas)", place: "Udemy, con Colt Steele", year: "2020" },
+    { title: "Reparación y Mantenimiento de PC", place: "ICPR Junior College, Mayagüez, Puerto Rico", year: "2011" },
+  ],
+
+  pages: {
+    "/": {
+      title: "Geovany Cardoza, desarrollador web en Filadelfia",
+      description: "Páginas web, paneles de administración y soporte técnico para pequeños negocios en Filadelfia y Puerto Rico, en español e inglés. CompTIA A+.",
+    },
+    "/portfolio": {
+      title: "Trabajos | Geovany Cardoza",
+      description: "Trabajo para clientes de Geovany Cardoza: Maris Nails Studio, Blooming Grace Studio y Blessed Bakes, más DevGio AgentKit. Cada uno con su sitio y código.",
+    },
+    "/contact": {
+      title: "Contacto | Geovany Cardoza",
+      description: "Cuéntale a Geovany Cardoza de tu negocio, tu proyecto o tu oferta de empleo. Contesta en un día laborable, en español o en inglés.",
+    },
+    "/resume": {
+      title: "Currículum | Geovany Cardoza",
+      description: "Currículum de Geovany Cardoza: React, Next.js, Node.js, Express y MongoDB, CompTIA A+ (2020), graduado del Penn LPS Coding Boot Camp. Descarga el PDF.",
+    },
+  },
+  caseStudyTitle: (title) => `${title}, caso | Geovany Cardoza`,
+  notFoundPage: { title: "Página no encontrada | Geovany Cardoza", description: "Esta página no existe." },
+  ogAlt: "Geovany Cardoza, desarrollador full stack: un retrato hecho de puntos junto al titular",
+};
+
+export default es;

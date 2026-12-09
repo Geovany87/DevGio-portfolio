@@ -1,25 +1,29 @@
 import App from "./App.jsx";
-import About from "./pages/About.jsx";
-import Portfolio from "./pages/Portfolio.jsx";
+import Home from "./pages/Home.jsx";
+import Work from "./pages/Work.jsx";
+import CaseStudy from "./pages/CaseStudy.jsx";
 import Contact from "./pages/Contact.jsx";
 import Resume from "./pages/Resume.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import { projects } from "./utils/data.js";
+import { localize } from "./i18n.jsx";
 
 // One list of routes, shared by the browser (main.jsx) and the build-time prerender (entry-server.jsx).
-// About is the index route, so it is the section shown on first load.
-export const routes = [
-  {
-    path: "/",
-    element: <App />,
-    errorElement: <NotFound />,
-    children: [
-      { index: true, element: <About /> },
-      { path: "portfolio", element: <Portfolio /> },
-      { path: "contact", element: <Contact /> },
-      { path: "resume", element: <Resume /> },
-    ],
-  },
+// The same pages are mounted twice: English at / and Spanish at /es. Home (About) is the index route.
+const children = [
+  { index: true, element: <Home /> },
+  { path: "portfolio", element: <Work /> },
+  { path: "portfolio/:slug", element: <CaseStudy /> },
+  { path: "contact", element: <Contact /> },
+  { path: "resume", element: <Resume /> },
+  { path: "*", element: <NotFound /> },
 ];
 
-// The paths written to static HTML at build time.
-export const staticPaths = ["/", "/portfolio", "/contact", "/resume"];
+export const routes = [
+  { path: "/es", element: <App lang="es" />, errorElement: <NotFound lang="es" />, children },
+  { path: "/", element: <App lang="en" />, errorElement: <NotFound lang="en" />, children },
+];
+
+// Language-neutral paths; each is written to static HTML once per language at build time.
+export const basePaths = ["/", "/portfolio", ...projects.map((p) => `/portfolio/${p.slug}`), "/contact", "/resume"];
+export const staticPaths = ["en", "es"].flatMap((lang) => basePaths.map((p) => localize(p, lang)));
