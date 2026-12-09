@@ -7,3 +7,6 @@ dist
 .next
 dist-ssr
 coverage
+
+# local git worktrees
+.worktrees/
