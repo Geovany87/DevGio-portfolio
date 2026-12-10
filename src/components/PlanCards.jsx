@@ -59,7 +59,7 @@ export default function PlanCards({ plans }) {
         >
           <div className="plan-head">
             <Meter level={p.level} />
-            <h4 className="plan-name">{p.name}</h4>
+            <h2 className="plan-name">{p.name}</h2>
             <p className="plan-for">{p.for}</p>
           </div>
           {p.price ? (

@@ -54,6 +54,10 @@ export default function Home() {
           <p className="availability"><span className="dot" aria-hidden="true" /> {h.availability}</p>
           <RevealTitle id="hero-title" text={h.title} />
           <p className="lead">{h.lead}</p>
+          <div className="who">
+            <img className="who-photo" src={profile.photo480} alt="" width="480" height="480" fetchPriority="high" />
+            <p><strong>{profile.name}</strong> <span>{h.byline}</span></p>
+          </div>
           <nav className="doors" aria-label={h.doorsLabel}>
             <a className="door" href="#for-business">
               <span className="door-title">{h.doors.business.title}</span>
@@ -65,10 +69,6 @@ export default function Home() {
             </a>
           </nav>
           <div className="hero-foot">
-            <div className="who">
-              <img className="who-photo" src={profile.photo480} alt="" width="480" height="480" fetchPriority="high" />
-              <p><strong>{profile.name}</strong> <span>{h.byline}</span></p>
-            </div>
             <LocalTime label={h.timeLabel} />
             <button type="button" className="motion-toggle" onClick={toggleMotion}>
               {paused ? t.ui.playMotion : t.ui.pauseMotion}

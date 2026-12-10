@@ -187,7 +187,7 @@ main { min-height: 60vh; }
 
 .hero-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-bottom: 8px; }
 .who { display: flex; align-items: center; gap: 14px; flex: 1 1 300px; min-width: 0; }
-.who-photo { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px rgba(140, 156, 255, 0.55); }
+.who-photo { flex: none; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px rgba(140, 156, 255, 0.9), 0 14px 34px -12px rgba(91, 115, 255, 0.75); }
 .who p { margin: 0; display: grid; gap: 2px; font-size: 0.86rem; line-height: 1.4; color: var(--on-ink-2); max-width: 58ch; }
 .who strong { font: 600 1.02rem/1.25 var(--display); color: var(--on-ink); }
 .local-time { display: inline-flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--on-ink-2); }
@@ -198,7 +198,10 @@ main { min-height: 60vh; }
 }
 .motion-toggle:hover { color: var(--on-ink); border-color: var(--on-ink); }
 /* Touch screens get the 44px target that adapt recommends (the desktop size stays 40px). */
-@media (pointer: coarse) { .lang-switch, .motion-toggle { min-height: 44px; } }
+@media (pointer: coarse) {
+  .lang-switch, .motion-toggle { min-height: 44px; }
+  .cert-link a, .band a.cta-mail { min-height: 44px; }
+}
 
 /* ---------- Sections on paper ---------- */
 .section { padding-block: var(--section); }
@@ -267,7 +270,7 @@ main { min-height: 60vh; }
   transition: background 0.35s ease calc(var(--i) * 110ms + 150ms), box-shadow 0.35s ease calc(var(--i) * 110ms + 150ms);
 }
 .arm.is-lit .node.center.on { background: var(--glow); box-shadow: 0 0 14px var(--glow); }
-.plan-name { font: 640 1.6rem/1.1 var(--display); color: var(--on-ink); margin: 0; }
+.plan-name { font: 640 1.6rem/1.1 var(--display); letter-spacing: -0.01em; color: var(--on-ink); margin: 0; }
 .plan-for { color: var(--on-ink-2); margin: 0; }
 .plan-price { margin: 0; display: grid; gap: 10px; padding: 16px 0; border-top: 1px solid rgba(140, 156, 255, 0.18); border-bottom: 1px solid rgba(140, 156, 255, 0.18); }
 .plan-price div { display: grid; gap: 2px; }
