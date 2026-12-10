@@ -426,7 +426,7 @@ main { min-height: 60vh; }
 .footer.footer-short { padding-top: 8px; }
 .footer-short .footer-row { border-top: 0; }
 .footer-row { display: grid; gap: 18px; align-items: center; padding-block: 28px 36px; border-top: 1px solid var(--rule-ink); color: var(--on-ink-2); font-size: 0.88rem; }
-.footer-mark { width: 30px; height: 30px; --logo-accent: var(--signal-ink); color: var(--on-ink); }
+.footer-mark { width: 44px; height: 44px; --logo-accent: var(--signal-ink); color: var(--on-ink); }
 .social { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
 .social a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--rule-ink); color: var(--on-ink); }
 .social a:hover { background: var(--on-ink); color: var(--ink); }
