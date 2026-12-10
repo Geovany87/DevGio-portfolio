@@ -73,8 +73,8 @@ export const projects = [
 // `kind` is "certification" (an exam) or "training" (a completed program). `verify` is an optional
 // link to the official record; paste it in when you have it.
 export const certifications = [
-  { key: "penn", kind: "training", badge: "</>", year: "2021", url: "https://lps.upenn.edu", verify: "" },
+  { key: "penn", kind: "training", badge: "</>", year: "2020", url: "https://lps.upenn.edu", verify: "" },
   { key: "udemy", kind: "training", badge: "47h", year: "2020", url: "https://www.udemy.com", verify: "https://www.udemy.com/certificate/UC-c31b4994-3478-4f49-8f25-f9ade037f53d/" },
-  { key: "aplus", kind: "certification", badge: "A+", year: "2020", url: "https://www.comptia.org/certifications/a", verify: "" },
+  { key: "aplus", kind: "certification", badge: "A+", year: "2021", url: "https://www.comptia.org/certifications/a", verify: "" },
 ];
 

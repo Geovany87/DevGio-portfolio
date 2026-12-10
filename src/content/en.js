@@ -91,12 +91,12 @@ const en = {
       bio: [
         "I build and maintain web apps that real businesses use every day: three client sites are live, each with an owner admin panel and an installable app, plus an open-source Claude Code plugin with 66 automated tests.",
         "I came to development through IT support. I repaired PCs, set up workstations and kept a Philadelphia door and frame manufacturer's systems running. That taught me to build things that keep working after launch day.",
-        "I trained at the University of Pennsylvania (Penn LPS Coding Boot Camp, 2021) and hold CompTIA A+. I work in English and Spanish.",
+        "I trained at the University of Pennsylvania (Penn LPS Coding Boot Camp, 2020) and hold CompTIA A+. I work in English and Spanish.",
       ],
       facts: [
         ["Based in", "Philadelphia, PA"],
-        ["Trained at", "University of Pennsylvania, 2021"],
-        ["Certified", "CompTIA A+, 2020"],
+        ["Trained at", "University of Pennsylvania, 2020"],
+        ["Certified", "CompTIA A+, 2021"],
         ["Works in", "English and Spanish"],
         ["Looking for", "A full-time full-stack or front-end role"],
       ],
@@ -176,7 +176,7 @@ const en = {
 
   resume: {
     title: "Resume",
-    lead: "Full-stack developer with an IT support background (CompTIA A+, 2020), trained at the University of Pennsylvania.",
+    lead: "Full-stack developer with an IT support background (CompTIA A+, 2021), trained at the University of Pennsylvania.",
     proficiencies: "Proficiencies",
     experience: "Experience",
     education: "Education",
@@ -321,7 +321,7 @@ const en = {
     { area: "Back end", items: ["Node.js", "Express.js", "REST APIs", "MongoDB and Mongoose", "MySQL", "Authentication and signed cookies"] },
     { area: "Quality", items: ["Vitest and Testing Library", "ESLint", "GitHub Actions CI", "Accessibility (WCAG 2.2)", "SEO and structured data", "Core Web Vitals"] },
     { area: "Cloud and tools", items: ["Git and GitHub", "Vercel and Netlify", "Docker", "Bash and PowerShell", "Claude Code and AI agents"] },
-    { area: "IT support", items: ["CompTIA A+ (2020)", "Windows troubleshooting", "PC repair and maintenance", "Network setup and troubleshooting", "Workstation setup"] },
+    { area: "IT support", items: ["CompTIA A+ (2021)", "Windows troubleshooting", "PC repair and maintenance", "Network setup and troubleshooting", "Workstation setup"] },
   ],
 
   experience: [
@@ -346,7 +346,7 @@ const en = {
   ],
 
   education: [
-    { title: "Certificate in Full-Stack Web Development", place: "Penn LPS Coding Boot Camp, University of Pennsylvania", year: "2021" },
+    { title: "Certificate in Full-Stack Web Development", place: "Penn LPS Coding Boot Camp, University of Pennsylvania", year: "2020" },
     { title: "The Web Developer Bootcamp (online course, 47 hours)", place: "Udemy, taught by Colt Steele", year: "2020" },
     { title: "PC Repair and Maintenance", place: "ICPR Junior College, Mayagüez, Puerto Rico", year: "2011" },
   ],
@@ -371,7 +371,7 @@ const en = {
     },
     "/resume": {
       title: "Resume | Geovany Cardoza",
-      description: "Resume of Geovany Cardoza: React, Next.js, Node.js, Express and MongoDB, CompTIA A+ (2020), Penn LPS Coding Boot Camp graduate. Download the PDF.",
+      description: "Resume of Geovany Cardoza: React, Next.js, Node.js, Express and MongoDB, CompTIA A+ (2021), Penn LPS Coding Boot Camp graduate. Download the PDF.",
     },
   },
   caseStudyTitle: (title) => `${title}, case study | Geovany Cardoza`,

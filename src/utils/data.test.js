@@ -76,9 +76,9 @@ describe("certifications", () => {
     }
   });
 
-  it("lists CompTIA A+ from 2020 and the Penn LPS boot camp from 2021", () => {
-    expect(certifications.find((c) => c.key === "aplus")?.year).toBe("2020");
-    expect(certifications.find((c) => c.key === "penn")?.year).toBe("2021");
+  it("lists the Penn LPS boot camp from 2020 and CompTIA A+ from 2021", () => {
+    expect(certifications.find((c) => c.key === "aplus")?.year).toBe("2021");
+    expect(certifications.find((c) => c.key === "penn")?.year).toBe("2020");
   });
 });
 

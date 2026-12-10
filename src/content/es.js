@@ -90,12 +90,12 @@ const es = {
       bio: [
         "Construyo y mantengo aplicaciones web que negocios reales usan a diario: tres sitios de clientes en línea, cada uno con panel para el dueño y app instalable, y un plugin de código abierto para Claude Code con 66 pruebas automáticas.",
         "Llegué al desarrollo por el soporte técnico. Reparé computadoras, preparé estaciones de trabajo y mantuve funcionando los sistemas de un fabricante de puertas y marcos en Filadelfia. Eso me enseñó a construir cosas que sigan funcionando después del lanzamiento.",
-        "Me formé en la Universidad de Pensilvania (Penn LPS Coding Boot Camp, 2021) y tengo la certificación CompTIA A+. Trabajo en español e inglés.",
+        "Me formé en la Universidad de Pensilvania (Penn LPS Coding Boot Camp, 2020) y tengo la certificación CompTIA A+. Trabajo en español e inglés.",
       ],
       facts: [
         ["Vivo en", "Filadelfia, PA"],
-        ["Estudié en", "Universidad de Pensilvania, 2021"],
-        ["Certificado", "CompTIA A+, 2020"],
+        ["Estudié en", "Universidad de Pensilvania, 2020"],
+        ["Certificado", "CompTIA A+, 2021"],
         ["Idiomas", "Español e inglés"],
         ["Busco", "Empleo a tiempo completo como desarrollador full stack o front end"],
       ],
@@ -175,7 +175,7 @@ const es = {
 
   resume: {
     title: "Currículum",
-    lead: "Desarrollador full stack con experiencia en soporte técnico (CompTIA A+, 2020), formado en la Universidad de Pensilvania.",
+    lead: "Desarrollador full stack con experiencia en soporte técnico (CompTIA A+, 2021), formado en la Universidad de Pensilvania.",
     proficiencies: "Destrezas",
     experience: "Experiencia",
     education: "Educación",
@@ -320,7 +320,7 @@ const es = {
     { area: "Back end", items: ["Node.js", "Express.js", "APIs REST", "MongoDB y Mongoose", "MySQL", "Autenticación y cookies firmadas"] },
     { area: "Calidad", items: ["Vitest y Testing Library", "ESLint", "CI con GitHub Actions", "Accesibilidad (WCAG 2.2)", "SEO y datos estructurados", "Core Web Vitals"] },
     { area: "Nube y herramientas", items: ["Git y GitHub", "Vercel y Netlify", "Docker", "Bash y PowerShell", "Claude Code y agentes de IA"] },
-    { area: "Soporte técnico", items: ["CompTIA A+ (2020)", "Problemas de Windows", "Reparación y mantenimiento de PC", "Instalación y diagnóstico de redes", "Preparación de estaciones de trabajo"] },
+    { area: "Soporte técnico", items: ["CompTIA A+ (2021)", "Problemas de Windows", "Reparación y mantenimiento de PC", "Instalación y diagnóstico de redes", "Preparación de estaciones de trabajo"] },
   ],
 
   experience: [
@@ -345,7 +345,7 @@ const es = {
   ],
 
   education: [
-    { title: "Certificado en Desarrollo Web Full-Stack", place: "Penn LPS Coding Boot Camp, Universidad de Pensilvania", year: "2021" },
+    { title: "Certificado en Desarrollo Web Full-Stack", place: "Penn LPS Coding Boot Camp, Universidad de Pensilvania", year: "2020" },
     { title: "The Web Developer Bootcamp (curso en línea, 47 horas)", place: "Udemy, con Colt Steele", year: "2020" },
     { title: "Reparación y Mantenimiento de PC", place: "ICPR Junior College, Mayagüez, Puerto Rico", year: "2011" },
   ],
@@ -369,7 +369,7 @@ const es = {
     },
     "/resume": {
       title: "Currículum | Geovany Cardoza",
-      description: "Currículum de Geovany Cardoza: React, Next.js, Node.js, Express y MongoDB, CompTIA A+ (2020), graduado del Penn LPS Coding Boot Camp. Descarga el PDF.",
+      description: "Currículum de Geovany Cardoza: React, Next.js, Node.js, Express y MongoDB, CompTIA A+ (2021), graduado del Penn LPS Coding Boot Camp. Descarga el PDF.",
     },
   },
   caseStudyTitle: (title) => `${title}, caso | Geovany Cardoza`,
