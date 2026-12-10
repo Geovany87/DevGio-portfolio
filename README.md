@@ -75,8 +75,8 @@ The course asks for six applications. This portfolio shows only real, finished w
 You need [Node.js](https://nodejs.org/) 20 or newer.
 
 ```bash
-git clone https://github.com/Geovany87/geovany-portfolio.git
-cd geovany-portfolio
+git clone https://github.com/Geovany87/DevGio-portfolio.git
+cd DevGio-portfolio
 npm install
 npm run dev
 ```
@@ -205,7 +205,7 @@ Colors: ink `#0E1B3D`, accent `#3048E0` (`#6F86FF` on dark), paper `#F3F4F1`. Th
 | Blooming Grace Studio | [blooming-grace-site.vercel.app](https://blooming-grace-site.vercel.app/) | [blooming-grace-site](https://github.com/Geovany87/blooming-grace-site) |
 | Blessed Bakes | [blessed-bakes-site.vercel.app](https://blessed-bakes-site.vercel.app/) | [blessed-bakes-site](https://github.com/Geovany87/blessed-bakes-site) |
 | DevGio AgentKit (open source) | [install guide](https://github.com/Geovany87/devgio-agentkit#install) | [devgio-agentkit](https://github.com/Geovany87/devgio-agentkit) |
-| This portfolio | this site | [geovany-portfolio](https://github.com/Geovany87/geovany-portfolio) |
+| This portfolio | this site | [geovany-portfolio](https://github.com/Geovany87/DevGio-portfolio) |
 
 ## Deployment
 
