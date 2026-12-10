@@ -104,7 +104,7 @@ main:focus { outline: none; }
 }
 .header-inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; padding-block: 8px 0; }
 .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; color: var(--on-ink); text-decoration: none; --logo-accent: var(--signal-ink); }
-.brand-mark { flex: none; width: 28px; height: 28px; }
+.brand-mark { flex: none; width: 38px; height: 38px; }
 .brand-text { display: grid; line-height: 1.15; }
 .brand-name { font: 700 1.08rem/1.15 var(--display); letter-spacing: -0.01em; }
 .brand-role { color: var(--on-ink-2); font-size: 0.8rem; }
@@ -468,7 +468,10 @@ main { min-height: 60vh; }
   .nav a.active::after { bottom: 4px; }
 
   .hero { min-height: min(calc(100svh - var(--header)), 960px); grid-template-columns: 1fr; align-items: end; }
-  .hero-scene { position: absolute; order: 0; top: 0; bottom: 0; right: max(0px, calc((100vw - var(--max)) / 2 - 20px)); width: min(50vw, 720px); height: auto; margin: 0; }
+  .hero-scene { position: absolute; order: 0; top: 0; bottom: 0; right: max(0px, calc((100vw - var(--max)) / 2 - 20px)); width: min(56vw, 840px); height: auto; margin: 0; }
+.hero-logo-3d { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 0; opacity: 0.9; mix-blend-mode: screen; }
+.hero-scene canvas { position: relative; z-index: 1; }
+.hero-scene::before { content: ""; position: absolute; inset: 8% 4%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(91, 115, 255, 0.32), rgba(91, 115, 255, 0.08) 60%, transparent 100%); }
   .hero-inner { padding-top: 64px; padding-bottom: 32px; gap: 22px; }
   .hero-title { font-size: clamp(4.2rem, 6vw, 6.4rem); max-width: 10.5ch; }
   .hero .lead { max-width: 40ch; font-size: 1.2rem; }

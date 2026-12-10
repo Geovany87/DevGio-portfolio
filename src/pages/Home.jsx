@@ -47,6 +47,7 @@ export default function Home() {
     <>
       <section className="band hero" ref={stage} aria-labelledby="hero-title">
         <div className="hero-scene">
+          <img className="hero-logo-3d" src="/brand/devgio-3d-hero.png" alt="" aria-hidden="true" width="1920" height="1080" />
           <LogoScene label={h.logoAlt} stage={stage} paused={paused} />
         </div>
         <div className="wrap hero-inner">
