@@ -7,7 +7,7 @@ const en = {
 
   ui: {
     skip: "Skip to content",
-    nav: { about: "About", work: "Work", contact: "Contact", resume: "Resume" },
+    nav: { about: "About", work: "Work", plans: "Plans", contact: "Contact", resume: "Resume" },
     navLabel: "Main",
     switchTo: "Español",
     switchLabel: "Leer esta página en español",
@@ -38,7 +38,7 @@ const en = {
     doorsLabel: "Choose what brings you here",
     doors: {
       business: { title: "I run a business", text: "Websites, apps, logos and IT support, plans and prices, and the sites I have built." },
-      hiring: { title: "I'm hiring", text: "Stack, credentials, open-source work and my resume." },
+      hiring: { title: "Hire me", text: "My stack, credentials, open-source work and resume." },
     },
 
     timeLabel: "Philadelphia",
@@ -74,32 +74,8 @@ const en = {
           ],
         },
       ],
-      plans: {
-        title: "Plans and prices",
-        lead: "Every plan starts with a written scope and a fixed price. Puerto Rico and US mainland prices differ because costs differ.",
-        regions: { pr: "Puerto Rico", us: "US mainland" },
-        from: "from",
-        items: [
-          {
-            key: "starter", name: "Starter", level: 3, for: "A first site so customers can find you", price: "$300 to $800",
-            includes: ["A one-page site that works on any phone", "English, Spanish or both", "WhatsApp and call buttons, your hours and a map", "Google Business Profile setup", "A QR code for your counter or flyers"],
-          },
-          {
-            key: "essential", name: "Essential", level: 5, for: "A complete bilingual site", pr: "$1,350", us: "$2,250",
-            includes: ["Up to 5 pages in English and Spanish", "Contact form, WhatsApp button and QR code", "Google Business Profile and basic search setup", "Built for phones first"],
-          },
-          {
-            key: "recommended", name: "Recommended", level: 7, featured: true, for: "A site you update yourself", pr: "$2,500", us: "$4,100",
-            includes: ["Everything in Essential, up to 8 pages", "Admin panel for prices, photos and promotions", "Installable app and WhatsApp bookings or orders", "Visitor stats and 1 hour of training"],
-          },
-          {
-            key: "comprehensive", name: "Comprehensive", level: 9, for: "Bookings, staff and payments", pr: "$3,800", us: "$6,400",
-            includes: ["Everything in Recommended, up to 15 pages", "Admin for several users, categories and schedules", "Fuller booking and ordering, with online payments if you want them", "Local search markup and 2 hours of training"],
-          },
-        ],
-        care: "Optional care plan after launch: from $45 a month in Puerto Rico and $75 on the US mainland, for updates, backups and small changes.",
-        note: "Prices cover my work. The domain, hosting and payment fees are billed at cost, in your name.",
-      },
+      plansTeaser: "Four plans with a written scope and a fixed price, from a one-page starter site to bookings and online payments.",
+      plansLink: "See plans and prices",
       processTitle: "How a project goes",
       process: [
         { title: "We talk", text: "A short call or message about your business, your customers and what is not working today." },
@@ -111,7 +87,7 @@ const en = {
     },
 
     hiring: {
-      title: "For employers",
+      title: "Hire me",
       bio: [
         "I build and maintain web apps that real businesses use every day: three client sites are live, each with an owner admin panel and an installable app, plus an open-source Claude Code plugin with 66 automated tests.",
         "I came to development through IT support. I repaired PCs, set up workstations and kept a Philadelphia door and frame manufacturer's systems running. That taught me to build things that keep working after launch day.",
@@ -132,6 +108,33 @@ const en = {
       inMyWork: "In my work:",
       cta: "Contact me about a role",
     },
+  },
+
+  plans: {
+    title: "Plans and prices",
+    lead: "Every plan starts with a written scope and a fixed price. Puerto Rico and US mainland prices differ because costs differ.",
+    regions: { pr: "Puerto Rico", us: "US mainland" },
+    from: "from",
+    items: [
+      {
+        key: "starter", name: "Starter", level: 3, for: "A first site so customers can find you", price: "$300 to $800",
+        includes: ["A one-page site that works on any phone", "English, Spanish or both", "WhatsApp and call buttons, your hours and a map", "Google Business Profile setup", "A QR code for your counter or flyers"],
+      },
+      {
+        key: "essential", name: "Essential", level: 5, for: "A complete bilingual site", pr: "$1,350", us: "$2,250",
+        includes: ["Up to 5 pages in English and Spanish", "Contact form, WhatsApp button and QR code", "Google Business Profile and basic search setup", "Built for phones first"],
+      },
+      {
+        key: "recommended", name: "Recommended", level: 7, featured: true, for: "A site you update yourself", pr: "$2,500", us: "$4,100",
+        includes: ["Everything in Essential, up to 8 pages", "Admin panel for prices, photos and promotions", "Installable app and WhatsApp bookings or orders", "Visitor stats and 1 hour of training"],
+      },
+      {
+        key: "comprehensive", name: "Comprehensive", level: 9, for: "Bookings, staff and payments", pr: "$3,800", us: "$6,400",
+        includes: ["Everything in Recommended, up to 15 pages", "Admin for several users, categories and schedules", "Fuller booking and ordering, with online payments if you want them", "Local search markup and 2 hours of training"],
+      },
+    ],
+    care: "Optional care plan after launch: from $45 a month in Puerto Rico and $75 on the US mainland, for updates, backups and small changes.",
+    note: "Prices cover my work. The domain, hosting and payment fees are billed at cost, in your name.",
   },
 
   work: {
@@ -357,6 +360,10 @@ const en = {
     "/portfolio": {
       title: "Work | Geovany Cardoza",
       description: "Live client work by Geovany Cardoza: Maris Nails Studio, Blooming Grace Studio and Blessed Bakes, plus DevGio AgentKit. Each links to the site and its code.",
+    },
+    "/plans": {
+      title: "Plans and prices | Geovany Cardoza",
+      description: "Website plans for small businesses, from a $300 starter page to bookings and payments, with Puerto Rico and US mainland prices and an optional care plan.",
     },
     "/contact": {
       title: "Contact | Geovany Cardoza",

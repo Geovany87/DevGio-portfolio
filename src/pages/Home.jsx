@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import LogoScene from "../components/LogoScene.jsx";
-import PlanCards from "../components/PlanCards.jsx";
 import Certification from "../components/Certification.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
 import LocalTime from "../components/LocalTime.jsx";
@@ -103,17 +102,10 @@ export default function Home() {
 
         </div>
 
-        <section className="band plans" aria-labelledby="plans-title">
-          <div className="wrap">
-            <header className="plans-intro">
-              <h3 id="plans-title" className="plans-title">{h.business.plans.title}</h3>
-              <p className="lead">{h.business.plans.lead}</p>
-            </header>
-            <PlanCards plans={h.business.plans} />
-            <p className="plans-foot">{h.business.plans.care}</p>
-            <p className="plans-foot plans-note">{h.business.plans.note}</p>
-          </div>
-        </section>
+        <div className="wrap plans-teaser">
+          <p>{h.business.plansTeaser}</p>
+          <LLink className="btn" to="/plans">{h.business.plansLink}</LLink>
+        </div>
 
         <div className="board">
           <div className="wrap">

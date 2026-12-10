@@ -7,6 +7,7 @@ import { pageFor } from "../utils/seo.js";
 const links = [
   { to: "/", key: "about", end: true },
   { to: "/portfolio", key: "work" },
+  { to: "/plans", key: "plans" },
   { to: "/contact", key: "contact" },
   { to: "/resume", key: "resume" },
 ];

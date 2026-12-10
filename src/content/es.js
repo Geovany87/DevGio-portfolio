@@ -6,7 +6,7 @@ const es = {
 
   ui: {
     skip: "Ir al contenido",
-    nav: { about: "Sobre mí", work: "Trabajos", contact: "Contacto", resume: "Currículum" },
+    nav: { about: "Sobre mí", work: "Trabajos", plans: "Planes", contact: "Contacto", resume: "Currículum" },
     navLabel: "Principal",
     switchTo: "English",
     switchLabel: "Read this page in English",
@@ -37,7 +37,7 @@ const es = {
     doorsLabel: "Escoge qué te trae por aquí",
     doors: {
       business: { title: "Tengo un negocio", text: "Páginas, apps, logos y soporte técnico, planes y precios, y los sitios que he hecho." },
-      hiring: { title: "Estoy contratando", text: "Tecnologías, credenciales, código abierto y mi currículum." },
+      hiring: { title: "Contrátame", text: "Mis tecnologías, credenciales, código abierto y currículum." },
     },
 
     timeLabel: "Filadelfia",
@@ -73,32 +73,8 @@ const es = {
           ],
         },
       ],
-      plans: {
-        title: "Planes y precios",
-        lead: "Cada plan empieza con el alcance por escrito y un precio fijo. Los precios de Puerto Rico y de Estados Unidos son distintos porque los costos son distintos.",
-        regions: { pr: "Puerto Rico", us: "Estados Unidos" },
-        from: "desde",
-        items: [
-          {
-            key: "starter", name: "Inicial", level: 3, for: "Una primera página para que te encuentren", price: "De $300 a $800",
-            includes: ["Una página que funciona en cualquier celular", "Español, inglés o los dos", "Botones de WhatsApp y llamada, tu horario y un mapa", "Configuración de tu Perfil de Negocio en Google", "Un código QR para el mostrador o tus volantes"],
-          },
-          {
-            key: "essential", name: "Esencial", level: 5, for: "Un sitio bilingüe completo", pr: "$1,350", us: "$2,250",
-            includes: ["Hasta 5 páginas en español e inglés", "Formulario de contacto, botón de WhatsApp y código QR", "Perfil de Negocio en Google y configuración básica para búsquedas", "Hecho primero para el celular"],
-          },
-          {
-            key: "recommended", name: "Recomendado", level: 7, featured: true, for: "Un sitio que actualizas tú mismo", pr: "$2,500", us: "$4,100",
-            includes: ["Todo lo del Esencial, hasta 8 páginas", "Panel para cambiar precios, fotos y promociones", "App instalable y citas o pedidos por WhatsApp", "Estadísticas de visitas y 1 hora de entrenamiento"],
-          },
-          {
-            key: "comprehensive", name: "Completo", level: 9, for: "Citas, personal y pagos", pr: "$3,800", us: "$6,400",
-            includes: ["Todo lo del Recomendado, hasta 15 páginas", "Panel para varios usuarios, categorías y horarios", "Citas y pedidos más completos, con pagos en línea si los quieres", "Datos para búsquedas locales y 2 horas de entrenamiento"],
-          },
-        ],
-        care: "Plan de mantenimiento opcional después del lanzamiento: desde $45 al mes en Puerto Rico y $75 en Estados Unidos, para actualizaciones, copias de seguridad y cambios pequeños.",
-        note: "Los precios son por mi trabajo. El dominio, el hosting y las comisiones de pago se cobran al costo, a tu nombre.",
-      },
+      plansTeaser: "Cuatro planes con alcance por escrito y precio fijo, desde una página inicial hasta citas y pagos en línea.",
+      plansLink: "Ver planes y precios",
       processTitle: "Cómo va un proyecto",
       process: [
         { title: "Hablamos", text: "Una llamada o mensaje corto sobre tu negocio, tus clientes y lo que hoy no funciona." },
@@ -110,7 +86,7 @@ const es = {
     },
 
     hiring: {
-      title: "Para empleadores",
+      title: "Contrátame",
       bio: [
         "Construyo y mantengo aplicaciones web que negocios reales usan a diario: tres sitios de clientes en línea, cada uno con panel para el dueño y app instalable, y un plugin de código abierto para Claude Code con 66 pruebas automáticas.",
         "Llegué al desarrollo por el soporte técnico. Reparé computadoras, preparé estaciones de trabajo y mantuve funcionando los sistemas de un fabricante de puertas y marcos en Filadelfia. Eso me enseñó a construir cosas que sigan funcionando después del lanzamiento.",
@@ -131,6 +107,33 @@ const es = {
       inMyWork: "En mi trabajo:",
       cta: "Escríbeme sobre un puesto",
     },
+  },
+
+  plans: {
+    title: "Planes y precios",
+    lead: "Cada plan empieza con el alcance por escrito y un precio fijo. Los precios de Puerto Rico y de Estados Unidos son distintos porque los costos son distintos.",
+    regions: { pr: "Puerto Rico", us: "Estados Unidos" },
+    from: "desde",
+    items: [
+      {
+        key: "starter", name: "Inicial", level: 3, for: "Una primera página para que te encuentren", price: "De $300 a $800",
+        includes: ["Una página que funciona en cualquier celular", "Español, inglés o los dos", "Botones de WhatsApp y llamada, tu horario y un mapa", "Configuración de tu Perfil de Negocio en Google", "Un código QR para el mostrador o tus volantes"],
+      },
+      {
+        key: "essential", name: "Esencial", level: 5, for: "Un sitio bilingüe completo", pr: "$1,350", us: "$2,250",
+        includes: ["Hasta 5 páginas en español e inglés", "Formulario de contacto, botón de WhatsApp y código QR", "Perfil de Negocio en Google y configuración básica para búsquedas", "Hecho primero para el celular"],
+      },
+      {
+        key: "recommended", name: "Recomendado", level: 7, featured: true, for: "Un sitio que actualizas tú mismo", pr: "$2,500", us: "$4,100",
+        includes: ["Todo lo del Esencial, hasta 8 páginas", "Panel para cambiar precios, fotos y promociones", "App instalable y citas o pedidos por WhatsApp", "Estadísticas de visitas y 1 hora de entrenamiento"],
+      },
+      {
+        key: "comprehensive", name: "Completo", level: 9, for: "Citas, personal y pagos", pr: "$3,800", us: "$6,400",
+        includes: ["Todo lo del Recomendado, hasta 15 páginas", "Panel para varios usuarios, categorías y horarios", "Citas y pedidos más completos, con pagos en línea si los quieres", "Datos para búsquedas locales y 2 horas de entrenamiento"],
+      },
+    ],
+    care: "Plan de mantenimiento opcional después del lanzamiento: desde $45 al mes en Puerto Rico y $75 en Estados Unidos, para actualizaciones, copias de seguridad y cambios pequeños.",
+    note: "Los precios son por mi trabajo. El dominio, el hosting y las comisiones de pago se cobran al costo, a tu nombre.",
   },
 
   work: {
@@ -355,6 +358,10 @@ const es = {
     "/portfolio": {
       title: "Trabajos | Geovany Cardoza",
       description: "Trabajo para clientes de Geovany Cardoza: Maris Nails Studio, Blooming Grace Studio y Blessed Bakes, más DevGio AgentKit. Cada uno con su sitio y código.",
+    },
+    "/plans": {
+      title: "Planes y precios | Geovany Cardoza",
+      description: "Planes de páginas web para pequeños negocios, desde una página inicial de $300 hasta citas y pagos, con precios para Puerto Rico y Estados Unidos y un plan de mantenimiento opcional.",
     },
     "/contact": {
       title: "Contacto | Geovany Cardoza",
