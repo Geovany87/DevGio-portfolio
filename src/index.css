@@ -24,6 +24,9 @@
   --grid-paper: rgba(14, 27, 61, 0.05);  /* the construction grid on paper */
   --grid-ink: rgba(140, 156, 255, 0.085); /* and on ink */
   --grid: 96px;
+  /* Circuit traces: a 240px tile of PCB routing, nodes and a chip outline. */
+  --circuit-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%233048E0' stroke-opacity='.13' stroke-width='1.2'%3E%3Cpath d='M0 40H60l12 12h48'/%3E%3Cpath d='M120 0v60l20 20h100'/%3E%3Cpath d='M0 160h40l16-16h64v40h120'/%3E%3Cpath d='M200 240v-44l-16-16H120'/%3E%3Crect x='150' y='120' width='34' height='34' rx='3'/%3E%3C/g%3E%3Cg fill='%233048E0' fill-opacity='.3'%3E%3Ccircle cx='60' cy='40' r='2.2'/%3E%3Ccircle cx='120' cy='60' r='2.2'/%3E%3Ccircle cx='56' cy='160' r='2.2'/%3E%3Ccircle cx='184' cy='200' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  --circuit-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%238C9CFF' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M0 40H60l12 12h48'/%3E%3Cpath d='M120 0v60l20 20h100'/%3E%3Cpath d='M0 160h40l16-16h64v40h120'/%3E%3Cpath d='M200 240v-44l-16-16H120'/%3E%3Crect x='150' y='120' width='34' height='34' rx='3'/%3E%3C/g%3E%3Cg fill='%238C9CFF' fill-opacity='.55'%3E%3Ccircle cx='60' cy='40' r='2.4'/%3E%3Ccircle cx='120' cy='60' r='2.4'/%3E%3Ccircle cx='56' cy='160' r='2.4'/%3E%3Ccircle cx='184' cy='200' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
 
   --display: "Outfit Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --text: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -40,7 +43,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header) + 16px); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
-  margin: 0; background-color: var(--paper);
+  margin: 0; background-color: var(--paper); background-image: var(--circuit-paper); background-size: 240px 240px;
   color: var(--ink); font: 400 17px/1.6 var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 img, video, canvas { display: block; max-width: 100%; }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
@@ -83,9 +86,12 @@ main:focus { outline: none; }
 /* ---------- Ink bands: header, hero, page heads, footer ---------- */
 .band { position: relative; isolation: isolate; background: var(--ink); color: var(--on-ink); }
 .band::after {
-  /* soft light only: no grid lines */
+  /* circuit traces on the ink, lit from the scene and fading toward the edges */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(60% 50% at 70% 30%, rgba(91, 115, 255, 0.14), transparent 70%);
+  background: radial-gradient(60% 50% at 70% 30%, rgba(91, 115, 255, 0.16), transparent 70%), var(--circuit-band);
+  background-size: auto, 240px 240px;
+  -webkit-mask-image: radial-gradient(120% 100% at 65% 30%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(120% 100% at 65% 30%, #000 35%, transparent 100%);
 }
 .band .lead { color: var(--on-ink-2); }
 .band a:not(.btn):not(.door) { color: var(--on-ink); text-decoration-color: var(--signal-ink); }
@@ -202,6 +208,7 @@ main { min-height: 60vh; }
 .board {
   margin-top: var(--section); padding-block: 72px;
   background-color: var(--board);
+  background-image: var(--circuit-paper); background-size: 240px 240px;
   border-block: 1px solid var(--mist);
 }
 .board .sub-title { margin-top: 0; border-bottom-color: rgba(14, 27, 61, 0.14); }
