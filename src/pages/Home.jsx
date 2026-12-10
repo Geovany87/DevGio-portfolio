@@ -51,13 +51,15 @@ export default function Home() {
           <LogoScene label={h.logoAlt} stage={stage} paused={paused} />
         </div>
         <div className="wrap hero-inner">
-          <p className="availability"><span className="dot" aria-hidden="true" /> {h.availability}</p>
+          <div className="hero-top">
+            <p className="availability"><span className="dot" aria-hidden="true" /> {h.availability}</p>
+            <div className="who">
+              <img className="who-photo" src={profile.photo480} alt="" width="480" height="480" fetchPriority="high" />
+              <p><strong>{profile.name}</strong> <span>{h.byline}</span></p>
+            </div>
+          </div>
           <RevealTitle id="hero-title" text={h.title} />
           <p className="lead">{h.lead}</p>
-          <div className="who">
-            <img className="who-photo" src={profile.photo480} alt="" width="480" height="480" fetchPriority="high" />
-            <p><strong>{profile.name}</strong> <span>{h.byline}</span></p>
-          </div>
           <nav className="doors" aria-label={h.doorsLabel}>
             <a className="door" href="#for-business">
               <span className="door-title">{h.doors.business.title}</span>

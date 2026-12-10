@@ -145,6 +145,15 @@ main { min-height: 60vh; }
 .hero-scene canvas { position: relative; z-index: 1; }
 .hero-scene::before { content: ""; position: absolute; inset: 8% 4%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(91, 115, 255, 0.32), rgba(91, 115, 255, 0.08) 60%, transparent 100%); }
 .hero-inner { order: 1; position: relative; z-index: 1; display: grid; gap: 22px; padding-top: 40px; }
+.hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; justify-self: stretch; }
+.hero-top .who { flex: 1 1 260px; max-width: 520px; }
+/* Phones: the pill and a compact profile share one row, so the headline and the panel stay near their place. */
+@media (max-width: 719px) {
+  .hero-top { gap: 10px; }
+  .hero-top .who { flex: 0 1 auto; gap: 10px; }
+  .hero-top .who-photo { width: 48px; height: 48px; }
+  .hero-top .who p span { display: none; }
+}
 .availability {
   display: inline-flex; align-items: center; gap: 10px; justify-self: start;
   padding: 7px 14px; border: 1px solid var(--rule-ink); border-radius: 999px; font-size: 0.86rem; color: var(--on-ink);
