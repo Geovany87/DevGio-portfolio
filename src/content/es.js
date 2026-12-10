@@ -90,11 +90,11 @@ const es = {
       bio: [
         "Construyo y mantengo aplicaciones web que negocios reales usan a diario: tres sitios de clientes en línea, cada uno con panel para el dueño y app instalable, y un plugin de código abierto para Claude Code con 66 pruebas automáticas.",
         "Llegué al desarrollo por el soporte técnico. Reparé computadoras, preparé estaciones de trabajo y mantuve funcionando los sistemas de un fabricante de puertas y marcos en Filadelfia. Eso me enseñó a construir cosas que sigan funcionando después del lanzamiento.",
-        "Me formé en la Universidad de Pensilvania (Penn LPS Coding Boot Camp, 2020) y tengo la certificación CompTIA A+. Trabajo en español e inglés.",
+        "Me formé en la Universidad de Pensilvania (Penn LPS Coding Boot Camp, 2021) y tengo la certificación CompTIA A+. Trabajo en español e inglés.",
       ],
       facts: [
         ["Vivo en", "Filadelfia, PA"],
-        ["Estudié en", "Universidad de Pensilvania, 2020"],
+        ["Estudié en", "Universidad de Pensilvania, 2021"],
         ["Certificado", "CompTIA A+, 2020"],
         ["Idiomas", "Español e inglés"],
         ["Busco", "Empleo a tiempo completo como desarrollador full stack o front end"],
@@ -345,7 +345,7 @@ const es = {
   ],
 
   education: [
-    { title: "Certificado en Desarrollo Web Full-Stack", place: "Penn LPS Coding Boot Camp, Universidad de Pensilvania", year: "2020" },
+    { title: "Certificado en Desarrollo Web Full-Stack", place: "Penn LPS Coding Boot Camp, Universidad de Pensilvania", year: "2021" },
     { title: "The Web Developer Bootcamp (curso en línea, 47 horas)", place: "Udemy, con Colt Steele", year: "2020" },
     { title: "Reparación y Mantenimiento de PC", place: "ICPR Junior College, Mayagüez, Puerto Rico", year: "2011" },
   ],

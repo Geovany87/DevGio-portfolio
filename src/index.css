@@ -567,9 +567,11 @@ main { min-height: 60vh; }
   .print-name { font: 700 22pt/1.1 var(--display); color: var(--ink); }
   .contact-line { color: var(--slate); }
   .page { padding: 0; }
-  .resume section { padding-block: 10px; gap: 8px; break-inside: avoid; }
+  .resume section { padding-block: 8px; gap: 6px; break-inside: avoid; }
   .stack-grid { grid-template-columns: repeat(5, 1fr); gap: 10px; }
   .stack-grid h3 { border-top-width: 1px; padding-top: 4px; }
+  .stack-grid ul { gap: 0; margin-top: 4px; }
+  .stack-grid li, .resume .meta, .entry li { font-size: 9.5pt; line-height: 1.35; }
   .entry ul { margin-top: 2px; }
   .entry + .entry { margin-top: 6px; }
   .cert { grid-template-columns: 1fr; padding: 0; border: 0; gap: 4px; }
