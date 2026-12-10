@@ -9,20 +9,24 @@
 
 ## Description
 
-My portfolio as a full-stack developer. It is a React single-page application built on the portfolio brief from the **Penn LPS Coding Boot Camp** at the University of Pennsylvania (Full-Stack Web Development, 2020), and it shows client work that is live on the web.
+The portfolio of Geovany Cardoza, full-stack developer, in English and Spanish. It is a React single-page application that is prerendered to static HTML, so every page is readable before any JavaScript runs. It is built on the portfolio brief from the **Penn LPS Coding Boot Camp** at the University of Pennsylvania (Full-Stack Web Development, 2020), and it is now a working site for two audiences:
 
-- **Motivation:** show employers and clients real, deployed work, each with its live site, its code and a recording of it in use.
-- **Why I built it:** to rebuild the course's React portfolio with what I have learned since, using real projects.
-- **Problem it solves:** in one place, a visitor can see who I am, what I have built, how to contact me and my resume.
+- **Business owners** see what I build (websites, web apps, online ordering, logos and brand identity, AI assistants and automation, and IT support), the plans and fixed prices, and the client sites I have made.
+- **Employers** see my background, stack, credentials, open-source work and resume.
+
+- **Motivation:** show real, deployed work, each with its live site, its code and a recording of it in use.
+- **Why I built it:** to rebuild the course's React portfolio with what I have learned since, and to run it the way I run client work: plan, build, test, document, deliver.
+- **Problem it solves:** in one place, a visitor can see who I am, what I have built, what it costs, how to contact me and my resume.
+- **Current version (v5, the DevGio blueprint):** a grid-based identity. The logo is a G drawn through points on a 3 x 3 grid, and the site uses dark ink bands, a 3D mark built with Three.js in the hero, and one accent colour for the current section.
 - **What I learned:**
-  - Turning a photo into a Three.js point cloud with a custom shader that scatters as you scroll, with a pause button and a still image for people who ask for less motion.
+  - Building the logo and its construction grid first, then the site on top of it, so brand rules (clear space, minimum sizes, colours) are checked in code.
+  - Turning the logo into a Three.js scene that assembles itself from points, with a still SVG for people who ask for less motion (`prefers-reduced-motion`).
   - Scroll-driven CSS animations (`animation-timeline: view()`) that only run where the browser supports them, so the page is complete without them.
-  - Serving every page in English and Spanish from one set of components, with `hreflang` links and a test that keeps both languages' content the same shape.
-  - Splitting one home page into two clear paths for two audiences: business owners (what I make, how a project goes, client work) and employers (background, stack, credentials).
-  - Loading heavy libraries with `import()` so the page text arrives first.
-  - Routing with React Router, so sections change without a page reload.
-  - Prerendering every route to static HTML at build time, so search engines and slow phones get the full page before any JavaScript runs.
+  - Serving every page in English and Spanish from one set of components, with `hreflang` links, and a test that keeps both languages' content the same shape.
+  - Splitting the home page into two clear paths (business owners and employers), with a separate plans and prices page that can be shared on its own.
+  - Loading heavy libraries with `import()` so the page text arrives first, and prerendering every route at build time.
   - Testing a React form with Vitest and Testing Library, and running lint, tests and the build on every push with GitHub Actions.
+  - Running a redesign like a client job: a written plan with acceptance criteria, a rollback step, a review gate, and the documents a client receives (see `docs/`).
 
 ![DevGio: websites small businesses run themselves](public/og-image.jpg)
 
@@ -71,8 +75,8 @@ The course asks for six applications. This portfolio shows only real, finished w
 You need [Node.js](https://nodejs.org/) 20 or newer.
 
 ```bash
-git clone https://github.com/Geovany87/DevGio-portfolio.git
-cd DevGio-portfolio
+git clone https://github.com/Geovany87/geovany-portfolio.git
+cd geovany-portfolio
 npm install
 npm run dev
 ```
@@ -122,6 +126,7 @@ src/
   pages/
     Home.jsx              About Me: hero, services, process, work and the employer path
     Work.jsx              Portfolio: every project
+    Plans.jsx             Plans and prices (/plans), shareable on their own
     CaseStudy.jsx         One project in depth (/portfolio/:slug)
     Contact.jsx
     Resume.jsx
@@ -200,7 +205,7 @@ Colors: ink `#0E1B3D`, accent `#3048E0` (`#6F86FF` on dark), paper `#F3F4F1`. Th
 | Blooming Grace Studio | [blooming-grace-site.vercel.app](https://blooming-grace-site.vercel.app/) | [blooming-grace-site](https://github.com/Geovany87/blooming-grace-site) |
 | Blessed Bakes | [blessed-bakes-site.vercel.app](https://blessed-bakes-site.vercel.app/) | [blessed-bakes-site](https://github.com/Geovany87/blessed-bakes-site) |
 | DevGio AgentKit (open source) | [install guide](https://github.com/Geovany87/devgio-agentkit#install) | [devgio-agentkit](https://github.com/Geovany87/devgio-agentkit) |
-| This portfolio | this site | [DevGio-portfolio](https://github.com/Geovany87/DevGio-portfolio) |
+| This portfolio | this site | [geovany-portfolio](https://github.com/Geovany87/geovany-portfolio) |
 
 ## Deployment
 
