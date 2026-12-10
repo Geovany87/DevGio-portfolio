@@ -101,25 +101,6 @@ const haloFragment = /* glsl */ `
   }
 `;
 
-// The blueprint floor: grid lines that fade with distance.
-const floorVertex = /* glsl */ `
-  varying vec3 vPos;
-  void main() {
-    vPos = position;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-const floorFragment = /* glsl */ `
-  uniform float uIntro;
-  uniform float uScroll;
-  varying vec3 vPos;
-  void main() {
-    float d = length(vPos.xz);
-    float a = (1.0 - smoothstep(1.5, 6.5, d)) * 0.22 * smoothstep(0.0, 0.6, uIntro) * (1.0 - uScroll * 0.7);
-    gl_FragColor = vec4(0.549, 0.612, 1.0, a);
-  }
-`;
-
 const dustVertex = /* glsl */ `
   attribute float aSeed;
   uniform float uTime;
@@ -260,21 +241,8 @@ export default function LogoScene({ label, stage, paused = false, variant = "her
       addPoints(nPos, [["aScatter", nScatter, 3], ["aT", nT, 1], ["aSize", hSize, 1]], haloFragment, { additive: true, order: 0 });
       addPoints(nPos, [["aScatter", nScatter, 3], ["aT", nT, 1], ["aSize", nSize, 1]], nodeFragment, { order: 2 });
 
-      // Hero only: the blueprint floor and the dust.
+      // Hero only: the drifting dust (the blueprint floor is removed).
       if (hero) {
-        const lines = [];
-        for (let i = -8; i <= 8; i++) {
-          const v = i * 0.5;
-          lines.push(-4, 0, v, 4, 0, v, v, 0, -4, v, 0, 4);
-        }
-        const fGeo = new THREE.BufferGeometry();
-        fGeo.setAttribute("position", new THREE.Float32BufferAttribute(lines, 3));
-        const fMat = new THREE.ShaderMaterial({ uniforms, vertexShader: floorVertex, fragmentShader: floorFragment, transparent: true, depthWrite: false });
-        const floor = new THREE.LineSegments(fGeo, fMat);
-        floor.position.y = -1.65;
-        scene.add(floor);
-        disposables.push(fGeo, fMat);
-
         const dPos = [], dSeed = [];
         for (let i = 0; i < 420; i++) { dPos.push((rand() - 0.5) * 9, (rand() - 0.5) * 8, (rand() - 0.5) * 6 - 1); dSeed.push(rand()); }
         addPoints(dPos, [["aSeed", dSeed, 1]], dustFragment, { additive: true, vertexShader: dustVertex, parent: scene });
