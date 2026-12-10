@@ -197,6 +197,8 @@ main { min-height: 60vh; }
   color: var(--on-ink-2); font: 500 0.85rem/1 var(--text); cursor: pointer;
 }
 .motion-toggle:hover { color: var(--on-ink); border-color: var(--on-ink); }
+/* Touch screens get the 44px target that adapt recommends (the desktop size stays 40px). */
+@media (pointer: coarse) { .lang-switch, .motion-toggle { min-height: 44px; } }
 
 /* ---------- Sections on paper ---------- */
 .section { padding-block: var(--section); }
