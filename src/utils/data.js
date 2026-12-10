@@ -64,7 +64,7 @@ export const projects = [
     slug: "portfolio",
     stack: ["React 19", "Vite", "React Router", "Three.js", "Motion"],
     live: "/",
-    repo: "https://github.com/Geovany87/geovany-portfolio",
+    repo: "https://github.com/Geovany87/DevGio-portfolio",
     image: "/images/portfolio-desktop",
     media: [],
   },
