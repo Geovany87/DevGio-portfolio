@@ -54,6 +54,14 @@ describe("Resume page", () => {
     expect(fs.existsSync(path.join(root, "public", file))).toBe(true);
   });
 
+  it("describes accessibility work as checks it passed, never as a conformance claim", () => {
+    for (const lang of ["en", "es"]) {
+      const text = JSON.stringify(dictionaries[lang]);
+      expect(text).not.toMatch(/built to WCAG|construida para WCAG|WCAG[- ]conformant|conforme a WCAG/i);
+      expect(text).toMatch(lang === "en" ? /checked against WCAG 2\.2 AA/ : /revisada según WCAG 2\.2 AA/);
+    }
+  });
+
   it("prints on Letter paper", () => {
     const css = fs.readFileSync(path.join(root, "src/index.css"), "utf8");
     expect(css).toMatch(/@media print[\s\S]*size:\s*letter/);

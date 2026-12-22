@@ -195,7 +195,7 @@ const es = {
     ],
     studioItems: [
         { name: "DevGio AgentKit Pro", status: "Prototipo, todavía sin venderse", text: "53 habilidades de agente para Claude Code y Codex y 24 herramientas locales de línea de comandos en Python, con pruebas unitarias." },
-        { name: "Aether Studio", status: "Vista previa privada, sin publicar", text: "Página única de vista previa de productos, sin React, que funciona sin conexión, construida para WCAG 2.2 AA y probada con Playwright y axe en 10 temas de color. Su animación principal de 5 segundos se genera localmente con Python y FFmpeg." },
+        { name: "Aether Studio", status: "Vista previa privada, sin publicar", text: "Página única de vista previa de productos, sin React, que funciona sin conexión, revisada según WCAG 2.2 AA y probada con Playwright y axe en 10 temas de color. Su animación principal de 5 segundos se genera localmente con Python y FFmpeg." },
         { name: "Sistema de marca DevGio", status: "Borradores internos", text: "Logos vectoriales sobre una retícula de 12x12, originales de InDesign y Photoshop automatizados con scripts y PDF accesibles etiquetados." },
         { name: "Video promocional DevGio", status: "Interno, sin publicar", text: "Versiones de 30 y 15 segundos hechas en Remotion." },
     ],
