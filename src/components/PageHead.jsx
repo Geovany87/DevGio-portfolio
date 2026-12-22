@@ -16,9 +16,9 @@ function BandMark() {
   );
 }
 
-export default function PageHead({ title, lead, children, id }) {
+export default function PageHead({ title, lead, children, id, className = "" }) {
   return (
-    <header className="band page-band">
+    <header className={`band page-band ${className}`.trim()}>
       <div className="wrap page-band-inner">
         <h1 id={id}>{title}</h1>
         {lead && <p className="lead">{lead}</p>}

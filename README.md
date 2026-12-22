@@ -94,7 +94,7 @@ Words live in `src/content/en.js` and `src/content/es.js` (same keys in both; `n
 
 To add a project, add an object to the `projects` array in `data.js` and its words under `projects` in both content files, then put its screenshot in `public/images/` as two WebP files (`name-720.webp` and `name-1280.webp`) and any videos in `public/videos/`. `npm test` checks that every file a project points to exists.
 
-To update the resume PDF, edit the resume data, open `/resume` in Chrome, print it, and choose **Save as PDF**. Save the file as `public/Geovany-Cardoza-Resume.pdf`.
+To update the resume PDFs (English and Spanish), edit the content files, then run `npm run build`, `node scripts/resume-pdf.mjs` and `npm run build` again. The script needs Playwright, which is not a dependency of this site: set `NODE_PATH` to a `node_modules` folder that has it (it uses Microsoft Edge; set `PW_CHANNEL` for another browser). Without Playwright, open `/resume` in Chrome, print it and choose **Save as PDF**.
 
 ## Project Structure
 

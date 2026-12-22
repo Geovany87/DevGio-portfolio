@@ -15,7 +15,8 @@ const es = {
     emailMe: "Correo",
     footer: "Hecho con React, Three.js y Motion. Diseñado y escrito en Filadelfia.",
     download: "Descargar mi currículum",
-    downloadPdf: "Descargar mi currículum (PDF)",
+    viewResume: "Ver currículum",
+    downloadPdf: "Descargar currículum (PDF)",
     seeCode: "Ver el código en GitHub",
     visitLive: "Visitar el sitio",
     readCase: "Ver el caso completo",
@@ -31,13 +32,13 @@ const es = {
     availability: "Aceptando clientes nuevos y abierto a empleo a tiempo completo",
     title: "Páginas web que tu negocio maneja solo.",
     lead: "Sitios rápidos y bilingües con un panel para cambiar precios, fotos y promociones tú mismo. Y si las computadoras o el Wi-Fi de la oficina fallan, también los arreglo.",
-    byline: "Desarrollador full stack y técnico CompTIA A+ en Filadelfia. Trabajo en español e inglés para negocios aquí y en Puerto Rico.",
+    byline: "Desarrollador full stack en Filadelfia. Construyo sitios y apps con React y Next.js, con experiencia en soporte CompTIA A+. Español e inglés.",
     photoAlt: "Geovany Cardoza",
     logoAlt: "La marca DevGio, una G trazada por nueve puntos, armada en 3D",
     doorsLabel: "Escoge qué te trae por aquí",
     doors: {
       business: { title: "Tengo un negocio", text: "Páginas, apps, logos y soporte técnico, planes y precios, y los sitios que he hecho." },
-      hiring: { title: "Contrátame", text: "Mis tecnologías, credenciales, código abierto y currículum." },
+      hiring: { title: "Contrátame", text: "Destrezas, proyectos y currículum: React, Next.js y Node.js." },
     },
 
     timeLabel: "Filadelfia",
@@ -88,7 +89,7 @@ const es = {
     hiring: {
       title: "Contrátame",
       bio: [
-        "Construyo y mantengo aplicaciones web que negocios reales usan a diario: tres sitios de clientes en línea, cada uno con panel para el dueño y app instalable, y un plugin de código abierto para Claude Code con 66 pruebas automáticas.",
+        "Construyo y mantengo aplicaciones web que negocios reales usan a diario: tres sitios de clientes en línea, cada uno con panel para el dueño y app instalable, y un plugin de código abierto para Claude Code con 66 pruebas automáticas. Mi trabajo más reciente es para DevGio, mi propio estudio, con un flujo de ingeniería asistido por IA que yo dirijo.",
         "Llegué al desarrollo por el soporte técnico. Reparé computadoras, preparé estaciones de trabajo y mantuve funcionando los sistemas de un fabricante de puertas y marcos en Filadelfia. Eso me enseñó a construir cosas que sigan funcionando después del lanzamiento.",
         "Me formé en la Universidad de Pensilvania (Penn LPS Coding Boot Camp, 2020) y tengo la certificación CompTIA A+. Trabajo en español e inglés.",
       ],
@@ -175,11 +176,30 @@ const es = {
 
   resume: {
     title: "Currículum",
-    lead: "Desarrollador full stack con experiencia en soporte técnico (CompTIA A+, 2021), formado en la Universidad de Pensilvania.",
-    proficiencies: "Destrezas",
+    summary: "Desarrollador full stack y front end que construye sitios y apps con React, Next.js y Node.js, en español e inglés, con experiencia en soporte técnico y certificación CompTIA A+.",
+    file: "/Geovany-Cardoza-Resume-ES.pdf",
+    location: "Filadelfia, PA",
+    contactLabel: "Contacto",
+    skills: "Destrezas",
+    projects: "Proyectos seleccionados",
+    clientGroup: "Trabajo para clientes y código abierto",
+    studioGroup: "DevGio, mi negocio unipersonal en Filadelfia",
     experience: "Experiencia",
     education: "Educación",
     certifications: "Certificaciones",
+    clientItems: [
+        { name: "Maris Nails Studio", status: "En línea", text: "Sitio en Next.js, app instalable y panel del dueño para un salón de uñas en Toa Baja, Puerto Rico.", href: "https://www.marisnailstudio.com/" },
+        { name: "Blooming Grace Studio", status: "En línea", text: "Sitio pensado primero para celular, con filtros de servicios, promociones por fecha y panel, para un estudio en Cabo Rojo, Puerto Rico.", href: "https://blooming-grace-site.vercel.app/" },
+        { name: "Blessed Bakes", status: "En línea", text: "Sitio y app bilingüe con animación en Three.js y formulario de pedidos por WhatsApp para una repostería en Filadelfia.", href: "https://blessed-bakes-site.vercel.app/" },
+        { name: "DevGio AgentKit", status: "Código abierto, versión 1.0.0, MIT", text: "Plugin para Claude Code con 26 agentes especialistas, controles de seguridad y 66 pruebas automáticas.", href: "https://github.com/Geovany87/devgio-agentkit" },
+    ],
+    studioItems: [
+        { name: "DevGio AgentKit Pro", status: "Prototipo, todavía sin venderse", text: "53 habilidades de agente para Claude Code y Codex y 24 herramientas locales de línea de comandos en Python, con pruebas unitarias." },
+        { name: "Aether Studio", status: "Vista previa privada, sin publicar", text: "Página única de vista previa de productos, sin React, que funciona sin conexión, construida para WCAG 2.2 AA y probada con Playwright y axe en 10 temas de color. Su animación principal de 5 segundos se genera localmente con Python y FFmpeg." },
+        { name: "Sistema de marca DevGio", status: "Borradores internos", text: "Logos vectoriales sobre una retícula de 12x12, originales de InDesign y Photoshop automatizados con scripts y PDF accesibles etiquetados." },
+        { name: "Video promocional DevGio", status: "Interno, sin publicar", text: "Versiones de 30 y 15 segundos hechas en Remotion." },
+    ],
+    aiNote: "Los proyectos de DevGio se construyeron con agentes de IA para programar (Claude Code y Codex) bajo mi dirección, un flujo de ingeniería asistido por IA.",
   },
 
   notFound: { title: "Esta página no existe", lead: "Puede que el enlace sea viejo o esté mal escrito.", home: "Ir a la página principal" },
@@ -316,10 +336,12 @@ const es = {
   ],
 
   proficiencies: [
-    { area: "Front end", items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "Next.js", "Diseño responsivo, primero para celular", "Tailwind CSS", "Three.js, GSAP y Paper.js"] },
-    { area: "Back end", items: ["Node.js", "Express.js", "APIs REST", "MongoDB y Mongoose", "MySQL", "Autenticación y cookies firmadas"] },
-    { area: "Calidad", items: ["Vitest y Testing Library", "ESLint", "CI con GitHub Actions", "Accesibilidad (WCAG 2.2)", "SEO y datos estructurados", "Core Web Vitals"] },
-    { area: "Nube y herramientas", items: ["Git y GitHub", "Vercel y Netlify", "Docker", "Bash y PowerShell", "Claude Code y agentes de IA"] },
+    { area: "Lenguajes", items: ["JavaScript (ES6+)", "HTML5", "CSS3", "Python", "SQL (MySQL)", "Bash y PowerShell"] },
+    { area: "Front end", items: ["React", "Next.js", "Vite y React Router", "Diseño responsivo, primero para celular", "Tailwind CSS", "Three.js, GSAP y Motion"] },
+    { area: "Back end y herramientas", items: ["Node.js y Express.js", "APIs REST", "MongoDB y MySQL", "Autenticación y cookies firmadas", "Git, GitHub Actions y Docker", "Vercel y Netlify"] },
+    { area: "Pruebas y accesibilidad", items: ["Vitest y Testing Library", "Playwright y axe", "ESLint", "Accesibilidad (WCAG 2.2)", "SEO y Core Web Vitals"] },
+    { area: "Diseño y contenido", items: ["Diseño de logos y SVG", "InDesign y Photoshop", "PDF accesibles etiquetados", "Remotion y FFmpeg"] },
+    { area: "Flujo asistido por IA", items: ["Claude Code y Codex", "Habilidades y plugins de agentes", "Desarrollo con pruebas primero y revisión humana"] },
     { area: "Soporte técnico", items: ["CompTIA A+ (2021)", "Problemas de Windows", "Reparación y mantenimiento de PC", "Instalación y diagnóstico de redes", "Preparación de estaciones de trabajo"] },
   ],
 
@@ -369,7 +391,7 @@ const es = {
     },
     "/resume": {
       title: "Currículum | Geovany Cardoza",
-      description: "Currículum de Geovany Cardoza: React, Next.js, Node.js, Express y MongoDB, CompTIA A+ (2021), graduado del Penn LPS Coding Boot Camp. Descarga el PDF.",
+      description: "Currículum de Geovany Cardoza, desarrollador full stack y front end en Filadelfia: React, Next.js, Node.js, proyectos y CompTIA A+. Descarga el PDF.",
     },
   },
   caseStudyTitle: (title) => `${title}, caso | Geovany Cardoza`,

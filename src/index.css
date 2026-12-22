@@ -421,6 +421,19 @@ main { min-height: 60vh; }
 .entry ul { margin: 8px 0 0; padding-left: 1.1em; display: grid; gap: 4px; color: var(--slate); }
 .entry { display: grid; gap: 4px; }
 .entry + .entry { margin-top: 14px; }
+.resume .sub-title { margin: 8px 0 0; }
+/* Two skill columns on phones, so the projects are not six screens down. */
+@media (min-width: 360px) and (max-width: 599px) { .resume .stack-grid { grid-template-columns: 1fr 1fr; gap: 20px 16px; } }
+.projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.projects li { display: grid; gap: 2px; align-content: start; }
+.projects h4 { font-size: 1.08rem; }
+.projects h4 a { display: inline-block; min-height: 24px; }
+.projects p:not(.meta) { max-width: 62ch; }
+.resume-head h1 { font-size: clamp(2.6rem, 8vw, 5.2rem); }
+.resume-head .lead { max-width: 58ch; }
+.contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 24px; row-gap: 4px; color: var(--on-ink-2); }
+.contact-list a { display: inline-flex; align-items: center; min-height: 32px; overflow-wrap: anywhere; }
+@media (min-width: 900px) { .projects { grid-template-columns: 1fr 1fr; gap: 24px 48px; } }
 
 /* ---------- Footer band ---------- */
 .footer { padding-top: 96px; }
@@ -524,7 +537,7 @@ main { min-height: 60vh; }
 }
 
 @media (min-width: 1200px) {
-  .stack-grid { grid-template-columns: repeat(5, 1fr); }
+  .stack-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* ---------- Motion ---------- */
@@ -571,28 +584,37 @@ main { min-height: 60vh; }
   .card-shot { transform: none; }
   .motion-toggle { display: none; } /* the 3D mark is already still, so there is nothing to pause */
 }
-
-.print-only { display: none; }
-
-/* Printing the resume page gives a clean one-column resume. */
+/* ---------- Print: the resume on one or two Letter pages ---------- */
 @media print {
-  @page { margin: 0.55in; }
-  body { background: #fff; font-size: 10.5pt; line-height: 1.4; }
-  .header, .footer, .skip, .page-band, .screen-only { display: none !important; }
-  .print-only { display: block; }
-  .print-head { display: grid; gap: 2px; margin-bottom: 8px; }
-  .print-name { font: 700 22pt/1.1 var(--display); color: var(--ink); }
-  .contact-line { color: var(--slate); }
-  .page { padding: 0; }
-  .resume section { padding-block: 8px; gap: 6px; break-inside: avoid; }
-  .stack-grid { grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  .stack-grid h3 { border-top-width: 1px; padding-top: 4px; }
-  .stack-grid ul { gap: 0; margin-top: 4px; }
-  .stack-grid li, .resume .meta, .entry li { font-size: 9.5pt; line-height: 1.35; }
-  .entry ul { margin-top: 2px; }
-  .entry + .entry { margin-top: 6px; }
-  .cert { grid-template-columns: 1fr; padding: 0; border: 0; gap: 4px; }
-  .cert-badge, .chips, .cert-body p:not(.meta) { display: none; }
-  h2 { font-size: 13pt; }
-  h3 { font-size: 11pt !important; }
+  @page { size: letter; margin: 0.5in 0.55in; }
+  body { background: #fff; font-size: 10pt; line-height: 1.35; }
+  .header, .footer, .skip, .screen-only { display: none !important; }
+  .page-band:not(.resume-head) { display: none; }
+  .resume-head { position: static; isolation: auto; background: #fff; color: var(--ink); padding: 0 0 8pt; }
+  .resume-head .page-band-inner { position: static; }
+  .resume h2, .resume h3, .resume h4, .resume-head h1 { letter-spacing: normal; }
+  .resume-head .wrap { padding: 0; }
+  .resume-head .page-band-inner { display: grid; gap: 4pt; }
+  .resume-head h1 { font-size: 22pt; line-height: 1.1; animation: none; }
+  .resume-head .lead { color: var(--ink); font-size: 10.5pt; line-height: 1.35; max-width: none; }
+  .resume-head .band-mark, .resume-head .actions { display: none; }
+  .resume-head .contact-list { color: var(--slate); font-size: 9pt; column-gap: 12pt; }
+  .resume-head.band a:not(.btn):not(.door) { color: var(--ink); min-height: 0; text-decoration: none; }
+  .wrap.page { padding: 0; }
+  .resume section { padding-block: 7pt; gap: 5pt; }
+  .resume section:first-of-type { padding-top: 7pt; border-top: 1px solid var(--mist); }
+  h2 { font-size: 12.5pt; break-after: avoid; }
+  h3, h4 { font-size: 10.5pt !important; break-after: avoid; }
+  .resume .sub-title { font-size: 9.5pt !important; margin: 2pt 0 0; padding-bottom: 2pt; }
+  .stack-grid { grid-template-columns: repeat(4, 1fr); gap: 8pt; }
+  .stack-grid h3 { border-top-width: 1px; padding-top: 3pt; font-size: 9.5pt !important; }
+  .stack-grid ul { gap: 0; margin-top: 2pt; }
+  .stack-grid li, .resume .meta, .entry li, .projects p { font-size: 9pt; line-height: 1.3; }
+  .projects { grid-template-columns: 1fr 1fr; gap: 6pt 16pt; }
+  .projects h4 a { color: var(--ink); min-height: 0; text-decoration: none; }
+  .projects li, .entry, .stack-grid > div { break-inside: avoid; }
+  .entry h3 { font-size: 10pt !important; }
+  .entry { gap: 0; }
+  .entry ul { margin-top: 1pt; gap: 0; }
+  .entry + .entry { margin-top: 4pt; }
 }

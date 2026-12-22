@@ -16,7 +16,8 @@ const en = {
     emailMe: "Email",
     footer: "Built with React, Three.js and Motion. Designed and written in Philadelphia.",
     download: "Download my resume",
-    downloadPdf: "Download my resume (PDF)",
+    viewResume: "View resume",
+    downloadPdf: "Download resume (PDF)",
     seeCode: "See the code on GitHub",
     visitLive: "Visit the live site",
     readCase: "Read the case study",
@@ -32,13 +33,13 @@ const en = {
     availability: "Taking on new clients and open to full-time roles",
     title: "Websites small businesses run themselves.",
     lead: "Fast, bilingual sites with an owner panel for prices, photos and promotions. And when the office computers or Wi-Fi act up, I fix those too.",
-    byline: "Full-stack developer and CompTIA A+ technician in Philadelphia, working in English and Spanish for businesses here and in Puerto Rico.",
+    byline: "Full-stack developer in Philadelphia building React and Next.js sites and apps, with CompTIA A+ IT support experience. English and Spanish.",
     photoAlt: "Geovany Cardoza",
     logoAlt: "The DevGio mark, a G drawn through nine points, assembled in 3D",
     doorsLabel: "Choose what brings you here",
     doors: {
       business: { title: "I run a business", text: "Websites, apps, logos and IT support, plans and prices, and the sites I have built." },
-      hiring: { title: "Hire me", text: "My stack, credentials, open-source work and resume." },
+      hiring: { title: "Hire me", text: "Skills, projects and resume: React, Next.js and Node.js." },
     },
 
     timeLabel: "Philadelphia",
@@ -89,7 +90,7 @@ const en = {
     hiring: {
       title: "Hire me",
       bio: [
-        "I build and maintain web apps that real businesses use every day: three client sites are live, each with an owner admin panel and an installable app, plus an open-source Claude Code plugin with 66 automated tests.",
+        "I build and maintain web apps that real businesses use every day: three client sites are live, each with an owner admin panel and an installable app, plus an open-source Claude Code plugin with 66 automated tests. My newest work is for DevGio, my own studio, built with an AI-assisted engineering workflow that I direct.",
         "I came to development through IT support. I repaired PCs, set up workstations and kept a Philadelphia door and frame manufacturer's systems running. That taught me to build things that keep working after launch day.",
         "I trained at the University of Pennsylvania (Penn LPS Coding Boot Camp, 2020) and hold CompTIA A+. I work in English and Spanish.",
       ],
@@ -176,11 +177,30 @@ const en = {
 
   resume: {
     title: "Resume",
-    lead: "Full-stack developer with an IT support background (CompTIA A+, 2021), trained at the University of Pennsylvania.",
-    proficiencies: "Proficiencies",
+    summary: "Full-stack and front-end developer who builds React, Next.js and Node.js sites and apps, in English and Spanish, with a CompTIA A+ IT support background.",
+    file: "/Geovany-Cardoza-Resume.pdf",
+    location: "Philadelphia, PA",
+    contactLabel: "Contact",
+    skills: "Skills",
+    projects: "Selected projects",
+    clientGroup: "Client work and open source",
+    studioGroup: "DevGio, my sole proprietorship in Philadelphia",
     experience: "Experience",
     education: "Education",
     certifications: "Certifications",
+    clientItems: [
+        { name: "Maris Nails Studio", status: "Live", text: "Next.js site, installable app and owner admin panel for a nail salon in Toa Baja, Puerto Rico.", href: "https://www.marisnailstudio.com/" },
+        { name: "Blooming Grace Studio", status: "Live", text: "Mobile-first site with service filters, dated promotions and an admin panel for a studio in Cabo Rojo, Puerto Rico.", href: "https://blooming-grace-site.vercel.app/" },
+        { name: "Blessed Bakes", status: "Live", text: "Bilingual site and app with Three.js animation and a WhatsApp order form for a Philadelphia treat maker.", href: "https://blessed-bakes-site.vercel.app/" },
+        { name: "DevGio AgentKit", status: "Open source, version 1.0.0, MIT", text: "Claude Code plugin with 26 specialist agents, safety hooks and 66 automated tests.", href: "https://github.com/Geovany87/devgio-agentkit" },
+    ],
+    studioItems: [
+        { name: "DevGio AgentKit Pro", status: "Prototype, not yet sold", text: "53 agent skills for Claude Code and Codex and 24 local Python command-line tools, with a unit test suite." },
+        { name: "Aether Studio", status: "Private preview, not deployed", text: "Single-page product preview without React that works offline, built to WCAG 2.2 AA and tested with Playwright and axe across 10 color themes. Its 5-second hero animation is rendered locally with Python and FFmpeg." },
+        { name: "DevGio brand system", status: "Internal drafts", text: "Vector logo marks on a 12x12 construction grid, script-automated InDesign and Photoshop masters, and tagged accessible PDFs." },
+        { name: "DevGio promo video", status: "Internal, not published", text: "30-second and 15-second cuts built in Remotion." },
+    ],
+    aiNote: "The DevGio projects were built with AI coding agents (Claude Code and Codex) under my direction, an AI-assisted engineering workflow.",
   },
 
   notFound: { title: "This page does not exist", lead: "The link may be old or mistyped.", home: "Go to the home page" },
@@ -317,10 +337,12 @@ const en = {
   ],
 
   proficiencies: [
-    { area: "Front end", items: ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "Next.js", "Responsive, mobile-first design", "Tailwind CSS", "Three.js, GSAP and Paper.js"] },
-    { area: "Back end", items: ["Node.js", "Express.js", "REST APIs", "MongoDB and Mongoose", "MySQL", "Authentication and signed cookies"] },
-    { area: "Quality", items: ["Vitest and Testing Library", "ESLint", "GitHub Actions CI", "Accessibility (WCAG 2.2)", "SEO and structured data", "Core Web Vitals"] },
-    { area: "Cloud and tools", items: ["Git and GitHub", "Vercel and Netlify", "Docker", "Bash and PowerShell", "Claude Code and AI agents"] },
+    { area: "Languages", items: ["JavaScript (ES6+)", "HTML5", "CSS3", "Python", "SQL (MySQL)", "Bash and PowerShell"] },
+    { area: "Front end", items: ["React", "Next.js", "Vite and React Router", "Responsive, mobile-first design", "Tailwind CSS", "Three.js, GSAP and Motion"] },
+    { area: "Back end and tooling", items: ["Node.js and Express.js", "REST APIs", "MongoDB and MySQL", "Authentication and signed cookies", "Git, GitHub Actions and Docker", "Vercel and Netlify"] },
+    { area: "Testing and accessibility", items: ["Vitest and Testing Library", "Playwright and axe", "ESLint", "Accessibility (WCAG 2.2)", "SEO and Core Web Vitals"] },
+    { area: "Design and media", items: ["Logo and SVG design", "InDesign and Photoshop", "Tagged accessible PDFs", "Remotion and FFmpeg"] },
+    { area: "AI-assisted workflow", items: ["Claude Code and Codex", "Agent skills and plugins", "Test-first builds with human review"] },
     { area: "IT support", items: ["CompTIA A+ (2021)", "Windows troubleshooting", "PC repair and maintenance", "Network setup and troubleshooting", "Workstation setup"] },
   ],
 
@@ -371,7 +393,7 @@ const en = {
     },
     "/resume": {
       title: "Resume | Geovany Cardoza",
-      description: "Resume of Geovany Cardoza: React, Next.js, Node.js, Express and MongoDB, CompTIA A+ (2021), Penn LPS Coding Boot Camp graduate. Download the PDF.",
+      description: "Resume of Geovany Cardoza, full-stack and front-end developer in Philadelphia: React, Next.js, Node.js, projects, CompTIA A+. Download the PDF.",
     },
   },
   caseStudyTitle: (title) => `${title}, case study | Geovany Cardoza`,

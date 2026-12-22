@@ -189,7 +189,8 @@ export default function Home() {
         </ol>
 
         <p className="actions">
-          <a className="btn" href={profile.resume} download><DownloadIcon /> {t.ui.download}</a>
+          <LLink className="btn" to="/resume">{t.ui.viewResume}</LLink>
+          <a className="btn btn-quiet" href={t.resume.file} download><DownloadIcon /> {t.ui.download}</a>
           <a className="btn btn-quiet" href={profile.github} target="_blank" rel="noopener noreferrer"><GitHubIcon /> GitHub<span className="sr-only"> ({t.ui.newTab})</span></a>
           <LLink className="btn btn-quiet" to="/contact?topic=job">{h.hiring.cta}</LLink>
         </p>
