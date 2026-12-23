@@ -24,10 +24,20 @@ const TEXT = {
 const escape = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const link = (href, label) => `<a href="${href}" style="color:${LINK}">${label}</a>`;
 
+// The phone is set in Vercel (CONTACT_PHONE), not here, because this code is public.
+function phoneLine() {
+  const shown = process.env.CONTACT_PHONE?.trim();
+  const digits = shown?.replace(/\D/g, "") ?? "";
+  if (digits.length < 10) return { html: "", text: "" };
+  const tel = digits.length === 10 ? `1${digits}` : digits;
+  return { html: ` | ${link(`tel:+${tel}`, escape(shown))}`, text: ` | ${shown}` };
+}
+
 // `mail` has been checked by contact.js: topic, lang, name, email and message.
 export function buildEmail(mail) {
   const t = TEXT[mail.lang];
   const topic = t.topics[mail.topic];
+  const phone = phoneLine();
   const name = escape(mail.name);
   const email = escape(mail.email);
   const row = (label, value) => `<tr><td style="${SANS};color:${SLATE};padding:0 16px 4px 0;vertical-align:top">${label}</td><td style="${SANS};color:${INK};padding:0 0 4px;word-break:break-word">${value}</td></tr>`;
@@ -45,12 +55,12 @@ export function buildEmail(mail) {
 <tr><td style="padding:22px 28px 26px;border-top:1px solid #CDD2DA;background:#F4F5F1;${SANS};color:${SLATE}">
 <span style="${SERIF};font-size:18px;line-height:24px;color:${INK}">Geovany Cardoza Vélez</span><br>
 ${t.role}<br>
-${t.place}<br>
+${t.place}${phone.html}<br>
 ${link("mailto:devgio2026@gmail.com", "devgio2026@gmail.com")} | ${link(t.home, t.portfolio)} | ${link("https://github.com/Geovany87", "GitHub")} | ${link("https://www.linkedin.com/in/geovany-cardoza-b4b251317", "LinkedIn")} | ${link("https://www.facebook.com/devgio.web", "Facebook")}
 </td></tr>
 </table></td></tr></table>
 </body></html>`;
 
-  const text = `${mail.message}\n\n${mail.name}\n${mail.email}\n\n-- \nGeovany Cardoza Vélez\n${t.role}\n${t.place}\ndevgio2026@gmail.com | ${t.home}`;
+  const text = `${mail.message}\n\n${mail.name}\n${mail.email}\n\n-- \nGeovany Cardoza Vélez\n${t.role}\n${t.place}${phone.text}\ndevgio2026@gmail.com | ${t.home}`;
   return { subject: `${topic}: ${mail.name}`, html, text };
 }

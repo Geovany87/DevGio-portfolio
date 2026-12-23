@@ -44,6 +44,16 @@ describe("POST /api/contact", () => {
     expect(es.subject).toBe("Consulta de proyecto: Ana");
   });
 
+  it("adds the phone to the signature only when it is set", async () => {
+    await send();
+    vi.stubEnv("CONTACT_PHONE", "(555) 010-0199");
+    await send();
+    const [without, withPhone] = out.mock.calls.map((c) => JSON.parse(c[1].body));
+    expect(without.html).not.toContain("tel:");
+    expect(withPhone.html).toMatch(/Philadelphia, PA \| <a href="tel:\+15550100199"[^>]*>\(555\) 010-0199<\/a>/);
+    expect(withPhone.text).toContain("Philadelphia, PA | (555) 010-0199");
+  });
+
   it("shows code in a message as plain text", async () => {
     await send({ ...good, name: "<b>Ana</b>", message: 'Hi\n<img src=x onerror="alert(1)">' });
     const { html } = JSON.parse(out.mock.calls[0][1].body);
