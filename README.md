@@ -28,7 +28,7 @@ The portfolio of Geovany Cardoza Vélez, full-stack developer, in English and Sp
   - Testing a React form with Vitest and Testing Library, and running lint, tests and the build on every push with GitHub Actions.
   - Running a redesign like a client job: a written plan with acceptance criteria, a rollback step, a review gate, and the documents a client receives (see `docs/`).
 
-![DevGio: websites small businesses run themselves](public/og-image.jpg)
+![Geovany Cardoza Vélez, full-stack developer in Philadelphia](public/og-image.jpg)
 
 ## Table of Contents
 

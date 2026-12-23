@@ -396,7 +396,7 @@ const es = {
   },
   caseStudyTitle: (title) => `${title}, caso | Geovany Cardoza Vélez`,
   notFoundPage: { title: "Página no encontrada | Geovany Cardoza Vélez", description: "Esta página no existe." },
-  ogAlt: "DevGio: páginas web que tu negocio maneja solo. Geovany Cardoza Vélez, desarrollador full stack y soporte técnico en Filadelfia",
+  ogAlt: "Geovany Cardoza Vélez, desarrollador full stack en Filadelfia. Páginas web y aplicaciones en React, Next.js y Node.js, en inglés y español",
 };
 
 export default es;
