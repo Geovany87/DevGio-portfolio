@@ -108,7 +108,9 @@ export default function Contact({ direct = __CONTACT_DIRECT__ }) {
       </PageHead>
       <div className="wrap page contact">
 
-      <form className="form" onSubmit={onSubmit} noValidate>
+      {/* Before the script loads, or without it, the browser hands the fields to the visitor's email app. Without
+          this, it would put the name, email and message in the page address. */}
+      <form className="form" action={`mailto:${profile.email}`} method="post" encType="text/plain" onSubmit={onSubmit} noValidate>
         <fieldset className="topics">
           <legend>{t.topicLegend}</legend>
           {topics.map((k) => (

@@ -26,6 +26,13 @@ describe("Contact form", () => {
     expect(screen.getByText("Enter your name.")).toBeInTheDocument();
   });
 
+  it("never puts the message in the page address when the script has not loaded", () => {
+    const { container } = renderAt();
+    const form = container.querySelector("form");
+    expect(form).toHaveAttribute("method", "post");
+    expect(form).toHaveAttribute("action", "mailto:devgio2026@gmail.com");
+  });
+
   it("checks the email format", async () => {
     const user = userEvent.setup();
     renderAt();
