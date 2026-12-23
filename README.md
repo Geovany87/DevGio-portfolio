@@ -28,7 +28,7 @@ The portfolio of Geovany Cardoza Vélez, full-stack developer, in English and Sp
   - Testing a React form with Vitest and Testing Library, and running lint, tests and the build on every push with GitHub Actions.
   - Running a redesign like a client job: a written plan with acceptance criteria, a rollback step, a review gate, and the documents a client receives (see `docs/`).
 
-![Geovany Cardoza Vélez, full-stack developer in Philadelphia](public/og-image.jpg)
+![Geovany Cardoza Vélez, full-stack developer in Philadelphia](public/og-image-v2.jpg)
 
 ## Table of Contents
 
@@ -107,7 +107,7 @@ public/
   images/                 Photo and project screenshots
   videos/                 Project recordings (H.264, no audio)
   Geovany-Cardoza-Resume.pdf
-  og-image.jpg            Picture shown when the site is shared (1200 x 630)
+  og-image-v2.jpg         Picture shown when the site is shared (1200 x 630)
   brand/                  Logo files: SVG for the web, PNG for profiles and slides
 scripts/
   prerender.mjs           Writes each route as HTML, plus sitemap.xml and robots.txt
@@ -155,7 +155,7 @@ THIRD-PARTY-LICENSES.md   Fonts and libraries the site ships, with their licence
 ### Design (v5, the DevGio blueprint)
 
 - **The grid is the brand.** The logo is a G drawn through points on a 3 x 3 grid, and a faint construction grid sits behind every page. Dark ink bands (header, hero, page titles, footer) carry the 3D mark and the large type; light paper sections carry the reading. One accent blue. Type is Outfit for headings and Instrument Sans for reading. Tokens, contrast and the logo rules are in [docs/brand/logo-blueprint.md](docs/brand/logo-blueprint.md).
-- **Services.** The business path lists what I make in three groups: Build (websites, web apps and SaaS, online ordering and stores, AI assistants and automation), Brand and media (logos and brand identity, video editing, print and social graphics) and Grow and support (search and Google presence, IT support and networks).
+- **Services.** The business path lists what I make in two groups: Build (websites, web apps and SaaS, online ordering and stores, AI assistants and automation), and Brand and search (logos and brand identity, print and social graphics, search and Google presence).
 - **The 3D mark.** In the hero the DevGio mark assembles itself from scattered points: the stroke is a beam of points with a light pulse running into the blue centre, the nodes are lit spheres, and it stands on a blueprint floor. It follows the pointer and comes apart as you scroll. The footer has a compact version that assembles once when you reach it, then rests.
 - **Motion.** One load sequence (the headline rises word by word), the 3D mark, and scroll-driven reveals for screenshots and the process line. All of it stops with `prefers-reduced-motion` (the plain SVG mark shows instead), and the hero has its own pause button that is remembered between visits.
 

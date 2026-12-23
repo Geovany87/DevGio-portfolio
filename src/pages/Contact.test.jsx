@@ -37,7 +37,7 @@ describe("Contact form", () => {
   it("lists every problem and focuses the first one on send", async () => {
     const user = userEvent.setup();
     renderAt();
-    await user.click(screen.getByRole("button", { name: "Send message" }));
+    await user.click(screen.getByRole("button", { name: "Open email to send" }));
     expect(screen.getAllByText(/^(Enter|Write)/)).toHaveLength(3);
     expect(screen.getByLabelText("Name")).toHaveFocus();
   });
@@ -50,9 +50,9 @@ describe("Contact form", () => {
     await user.type(screen.getByLabelText("Name"), "Ana");
     await user.type(screen.getByLabelText("Email address"), "ana@example.com");
     await user.type(screen.getByLabelText("Message"), "We have a React role.");
-    await user.click(screen.getByRole("button", { name: "Send message" }));
+    await user.click(screen.getByRole("button", { name: "Open email to send" }));
     expect(box.href).toMatch(/^mailto:devgio2026@gmail\.com\?subject=Job%20opportunity%20for%20Geovany%2C%20from%20Ana&body=We%20have%20a%20React%20role\./);
-    expect(screen.getByRole("status")).toHaveTextContent("Your email app opened");
+    expect(screen.getByRole("status")).toHaveTextContent("Your email app should open");
     restore();
   });
 
@@ -60,12 +60,12 @@ describe("Contact form", () => {
     const user = userEvent.setup();
     const { box, restore } = captureHref();
     renderAt("/es/contact", "es");
-    await user.click(screen.getByRole("button", { name: "Enviar mensaje" }));
+    await user.click(screen.getByRole("button", { name: "Abrir correo para enviar" }));
     expect(screen.getByText("Escribe tu nombre.")).toBeInTheDocument();
     await user.type(screen.getByLabelText("Nombre"), "Ana");
     await user.type(screen.getByLabelText("Correo electrónico"), "ana@example.com");
     await user.type(screen.getByLabelText("Mensaje"), "Necesito una página.");
-    await user.click(screen.getByRole("button", { name: "Enviar mensaje" }));
+    await user.click(screen.getByRole("button", { name: "Abrir correo para enviar" }));
     expect(box.href).toContain(encodeURIComponent("Consulta de proyecto de Ana"));
     restore();
   });

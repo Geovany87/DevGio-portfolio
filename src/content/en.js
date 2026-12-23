@@ -32,8 +32,8 @@ const en = {
   home: {
     availability: "Taking on new clients and open to full-time roles",
     title: "Websites small businesses run themselves.",
-    lead: "Fast, bilingual sites with an owner panel for prices, photos and promotions.",
-    byline: "Full-stack developer in Philadelphia building React and Next.js sites and apps, with CompTIA A+ IT support experience. English and Spanish.",
+    lead: "Fast sites in English, Spanish or both, with an optional owner panel for prices, photos and promotions.",
+    byline: "Full-stack developer in Philadelphia building React and Next.js sites and apps, in English and Spanish. IT support background, CompTIA A+ earned in 2021.",
     photoAlt: "Geovany Cardoza Vélez",
     logoAlt: "The DevGio mark, a G drawn through nine points, assembled in 3D",
     doorsLabel: "Choose what brings you here",
@@ -48,28 +48,23 @@ const en = {
     allWork: "See all work",
     business: {
       title: "For businesses",
-      intro: "For salons, bakeries and other local businesses: a site that brings in bookings and orders, and an admin panel so you change prices, photos and promotions yourself.",
+      intro: "For salons, bakeries and other local businesses: a site that brings in bookings and orders, with an optional admin panel so you change prices, photos and promotions yourself.",
       servicesTitle: "What I make",
       serviceGroups: [
         {
           title: "Build",
           items: [
-            { title: "Websites", text: "Fast, bilingual business sites with your own admin panel for prices, photos and promotions." },
+            { title: "Websites", text: "Fast business sites in English, Spanish or both, with an optional admin panel for prices, photos and promotions." },
             { title: "Web apps and SaaS", text: "Client portals, dashboards and subscription products with sign-in, payments and a database." },
             { title: "Online ordering and stores", text: "Menus, catalogs and checkouts, or orders sent complete to WhatsApp." },
             { title: "AI assistants and automation", text: "Chat assistants that know your business, and workflows that connect the apps you already use." },
           ],
         },
         {
-          title: "Brand and media",
+          title: "Brand and search",
           items: [
             { title: "Logos and brand identity", text: "A logo built on a grid, colors, type and a short guide, with files for print and the web." },
             { title: "Print and social graphics", text: "Flyers, business cards, QR cards and posts sized for print and every feed." },
-          ],
-        },
-        {
-          title: "Grow",
-          items: [
             { title: "Search and Google presence", text: "Google Business Profile, Search Console, structured data and a fast site Google can read." },
           ],
         },
@@ -95,7 +90,7 @@ const en = {
       ],
       facts: [
         ["Based in", "Philadelphia, PA"],
-        ["Trained at", "University of Pennsylvania, 2020"],
+        ["Trained at", "Penn LPS Coding Boot Camp, 2020"],
         ["Earned", "CompTIA A+, 2021"],
         ["Works in", "English and Spanish"],
         ["Looking for", "A full-time full-stack or front-end role"],
@@ -157,8 +152,8 @@ const en = {
     name: "Name",
     email: "Email address",
     message: "Message",
-    send: "Send message",
-    sent: "Your email app opened with the message ready to send. If it did not open, write to",
+    send: "Open email to send",
+    sent: "Your email app should open with the message ready. Press send there to reach me. If it does not open, write to",
     errors: {
       name: "Enter your name.",
       email: "Enter your email address.",
@@ -176,7 +171,7 @@ const en = {
 
   resume: {
     title: "Resume",
-    summary: "Full-stack and front-end developer who builds React, Next.js and Node.js sites and apps, in English and Spanish, with a CompTIA A+ IT support background.",
+    summary: "Full-stack and front-end developer who builds React, Next.js and Node.js sites and apps, in English and Spanish, with an IT support background and CompTIA A+ (2021).",
     file: "/Geovany-Cardoza-Resume.pdf",
     location: "Philadelphia, PA",
     contactLabel: "Contact",
@@ -377,7 +372,7 @@ const en = {
   pages: {
     "/": {
       title: "Geovany Cardoza Vélez | Full-stack developer in Philadelphia",
-      description: "Bilingual websites with an owner admin panel for small businesses in Philadelphia and Puerto Rico. Open to full-time full-stack roles. CompTIA A+.",
+      description: "Websites in English and Spanish that small businesses in Philadelphia and Puerto Rico run themselves. Open to full-time full-stack roles.",
     },
     "/portfolio": {
       title: "Work | Geovany Cardoza Vélez",
@@ -389,11 +384,11 @@ const en = {
     },
     "/contact": {
       title: "Contact | Geovany Cardoza Vélez",
-      description: "Tell Geovany Cardoza Vélez about your business, your project or your open role. He answers within one business day, in English or Spanish.",
+      description: "Tell Geovany Cardoza Vélez about your business, your project or your open role. Expect an answer within one business day, in English or Spanish.",
     },
     "/resume": {
       title: "Resume | Geovany Cardoza Vélez",
-      description: "Resume of Geovany Cardoza Vélez, full-stack and front-end developer in Philadelphia: React, Next.js, Node.js, projects, CompTIA A+. Download the PDF.",
+      description: "Resume of Geovany Cardoza Vélez, full-stack and front-end developer in Philadelphia: React, Next.js, Node.js, projects, CompTIA A+ (2021). Download the PDF.",
     },
   },
   caseStudyTitle: (title) => `${title}, case study | Geovany Cardoza Vélez`,

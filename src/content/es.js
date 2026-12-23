@@ -31,8 +31,8 @@ const es = {
   home: {
     availability: "Aceptando clientes nuevos y abierto a empleo a tiempo completo",
     title: "Páginas web que tu negocio maneja solo.",
-    lead: "Sitios rápidos y bilingües con un panel para cambiar precios, fotos y promociones tú mismo.",
-    byline: "Desarrollador full stack en Filadelfia. Construyo sitios y apps con React y Next.js, con experiencia en soporte CompTIA A+. Español e inglés.",
+    lead: "Sitios rápidos en español, inglés o los dos, con un panel opcional para cambiar precios, fotos y promociones tú mismo.",
+    byline: "Desarrollador full stack en Filadelfia. Construyo sitios y apps con React y Next.js, en español e inglés. Experiencia en soporte técnico y CompTIA A+ obtenida en 2021.",
     photoAlt: "Geovany Cardoza Vélez",
     logoAlt: "La marca DevGio, una G trazada por nueve puntos, armada en 3D",
     doorsLabel: "Escoge qué te trae por aquí",
@@ -47,28 +47,23 @@ const es = {
     allWork: "Ver todos los trabajos",
     business: {
       title: "Para negocios",
-      intro: "Para salones, reposterías y otros negocios locales: una página que te trae citas y pedidos, y un panel para cambiar precios, fotos y promociones tú mismo.",
+      intro: "Para salones, reposterías y otros negocios locales: una página que te trae citas y pedidos, con un panel opcional para cambiar precios, fotos y promociones tú mismo.",
       servicesTitle: "Lo que hago",
       serviceGroups: [
         {
           title: "Construir",
           items: [
-            { title: "Páginas web", text: "Sitios rápidos y bilingües, con tu propio panel para cambiar precios, fotos y promociones." },
+            { title: "Páginas web", text: "Sitios rápidos en español, inglés o los dos, con un panel opcional para cambiar precios, fotos y promociones." },
             { title: "Aplicaciones web y SaaS", text: "Portales de clientes, paneles y productos por suscripción con inicio de sesión, pagos y base de datos." },
             { title: "Pedidos y tiendas en línea", text: "Menús, catálogos y pagos en línea, o pedidos que llegan completos a WhatsApp." },
             { title: "Asistentes de IA y automatización", text: "Asistentes de chat que conocen tu negocio, y flujos que conectan las apps que ya usas." },
           ],
         },
         {
-          title: "Marca y contenido",
+          title: "Marca y búsqueda",
           items: [
             { title: "Logos e identidad de marca", text: "Un logo construido sobre una retícula, colores, tipografía y una guía corta, con archivos para imprimir y para la web." },
             { title: "Impresos y gráficos para redes", text: "Volantes, tarjetas de presentación, tarjetas con QR y publicaciones del tamaño correcto." },
-          ],
-        },
-        {
-          title: "Crecer",
-          items: [
             { title: "Búsqueda y presencia en Google", text: "Perfil de Negocio en Google, Search Console, datos estructurados y un sitio rápido que Google entiende." },
           ],
         },
@@ -94,8 +89,8 @@ const es = {
       ],
       facts: [
         ["Vivo en", "Filadelfia, PA"],
-        ["Estudié en", "Universidad de Pensilvania, 2020"],
-        ["Obtenido", "CompTIA A+, 2021"],
+        ["Estudié en", "Penn LPS Coding Boot Camp, 2020"],
+        ["Certificación", "CompTIA A+, obtenida en 2021"],
         ["Idiomas", "Español e inglés"],
         ["Busco", "Empleo a tiempo completo como desarrollador full stack o front end"],
       ],
@@ -125,11 +120,11 @@ const es = {
       },
       {
         key: "recommended", name: "Recomendado", level: 7, featured: true, for: "Un sitio que actualizas tú mismo", pr: "$2,500", us: "$4,100",
-        includes: ["Todo lo del Esencial, hasta 8 páginas", "Panel para cambiar precios, fotos y promociones", "App instalable y citas o pedidos por WhatsApp", "Estadísticas de visitas y 1 hora de entrenamiento"],
+        includes: ["Todo lo del Esencial, hasta 8 páginas", "Panel para cambiar precios, fotos y promociones", "App instalable y citas o pedidos por WhatsApp", "Estadísticas de visitas y 1 hora de adiestramiento"],
       },
       {
         key: "comprehensive", name: "Completo", level: 9, for: "Citas, personal y pagos", pr: "$3,800", us: "$6,400",
-        includes: ["Todo lo del Recomendado, hasta 15 páginas", "Panel para varios usuarios, categorías y horarios", "Citas y pedidos más completos, con pagos en línea si los quieres", "Datos para búsquedas locales y 2 horas de entrenamiento"],
+        includes: ["Todo lo del Recomendado, hasta 15 páginas", "Panel para varios usuarios, categorías y horarios", "Citas y pedidos más completos, con pagos en línea si los quieres", "Datos para búsquedas locales y 2 horas de adiestramiento"],
       },
     ],
     care: "Plan de mantenimiento opcional después del lanzamiento: desde $45 al mes en Puerto Rico y $75 en Estados Unidos, para actualizaciones, copias de seguridad y cambios pequeños.",
@@ -156,8 +151,8 @@ const es = {
     name: "Nombre",
     email: "Correo electrónico",
     message: "Mensaje",
-    send: "Enviar mensaje",
-    sent: "Se abrió tu aplicación de correo con el mensaje listo para enviar. Si no se abrió, escribe a",
+    send: "Abrir correo para enviar",
+    sent: "Tu aplicación de correo debe abrirse con el mensaje listo. Envíalo desde ahí para que me llegue. Si no se abre, escribe a",
     errors: {
       name: "Escribe tu nombre.",
       email: "Escribe tu correo electrónico.",
@@ -244,7 +239,7 @@ const es = {
       client: "Repostería casera en Filadelfia",
       status: "En línea en Vercel, en español e inglés",
       summary: "Página bilingüe y app instalable. Los clientes ven fresas cubiertas de chocolate, cakesicles y cake pops con precios, y envían el pedido completo por WhatsApp o texto.",
-      goal: "Cambiar los mensajes de ida y vuelta por Instagram por un menú con precios y un formulario que escribe el pedido completo por el cliente, en español o en inglés.",
+      goal: "Cambiar los mensajes de ida y vuelta por Instagram por un menú con precios y un formulario que le prepara al cliente el pedido completo, en español o en inglés.",
       built: [
         "Portada en Three.js con una fresa bañada en crema que se inclina hacia el cursor y gira al bajar, con GSAP ScrollTrigger",
         "Una animación 3D o de Paper.js para cada dulce del menú, que carga solo cerca de la pantalla y se pausa al salir",
@@ -355,7 +350,7 @@ const es = {
       ],
     },
     {
-      title: "Técnico de soporte y soldador fabricador (contrato)",
+      title: "Técnico de soporte informático y soldador (contrato)",
       place: "HMF Express, Filadelfia, PA",
       when: "dic. 2024 a jun. 2025",
       points: [
@@ -375,7 +370,7 @@ const es = {
   pages: {
     "/": {
       title: "Geovany Cardoza Vélez | Desarrollador full stack en Filadelfia",
-      description: "Páginas web bilingües con panel para el dueño, para pequeños negocios en Filadelfia y Puerto Rico. Abierto a empleo full stack. CompTIA A+.",
+      description: "Páginas web en español e inglés que los pequeños negocios de Filadelfia y Puerto Rico manejan solos. Abierto a empleo full stack.",
     },
     "/portfolio": {
       title: "Trabajos | Geovany Cardoza Vélez",
@@ -391,7 +386,7 @@ const es = {
     },
     "/resume": {
       title: "Currículum | Geovany Cardoza Vélez",
-      description: "Currículum de Geovany Cardoza Vélez, desarrollador full stack y front end en Filadelfia: React, Next.js, Node.js, proyectos y CompTIA A+. Descarga el PDF.",
+      description: "Currículum de Geovany Cardoza Vélez, desarrollador full stack y front end en Filadelfia: React, Next.js, Node.js, proyectos y CompTIA A+ (2021). Descarga el PDF.",
     },
   },
   caseStudyTitle: (title) => `${title}, caso | Geovany Cardoza Vélez`,

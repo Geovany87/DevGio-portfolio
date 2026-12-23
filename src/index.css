@@ -25,7 +25,7 @@
   --grid-ink: rgba(140, 156, 255, 0.085); /* and on ink */
   --grid: 96px;
   /* Circuit traces: a 240px tile of PCB routing, nodes and a chip outline. */
-  --circuit-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%233048E0' stroke-opacity='.13' stroke-width='1.2'%3E%3Cpath d='M0 40H60l12 12h48'/%3E%3Cpath d='M120 0v60l20 20h100'/%3E%3Cpath d='M0 160h40l16-16h64v40h120'/%3E%3Cpath d='M200 240v-44l-16-16H120'/%3E%3Crect x='150' y='120' width='34' height='34' rx='3'/%3E%3C/g%3E%3Cg fill='%233048E0' fill-opacity='.3'%3E%3Ccircle cx='60' cy='40' r='2.2'/%3E%3Ccircle cx='120' cy='60' r='2.2'/%3E%3Ccircle cx='56' cy='160' r='2.2'/%3E%3Ccircle cx='184' cy='200' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  --circuit-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%233048E0' stroke-opacity='.06' stroke-width='1.2'%3E%3Cpath d='M0 40H60l12 12h48'/%3E%3Cpath d='M120 0v60l20 20h100'/%3E%3Cpath d='M0 160h40l16-16h64v40h120'/%3E%3Cpath d='M200 240v-44l-16-16H120'/%3E%3Crect x='150' y='120' width='34' height='34' rx='3'/%3E%3C/g%3E%3Cg fill='%233048E0' fill-opacity='.14'%3E%3Ccircle cx='60' cy='40' r='2.2'/%3E%3Ccircle cx='120' cy='60' r='2.2'/%3E%3Ccircle cx='56' cy='160' r='2.2'/%3E%3Ccircle cx='184' cy='200' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
   --circuit-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%238C9CFF' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M0 40H60l12 12h48'/%3E%3Cpath d='M120 0v60l20 20h100'/%3E%3Cpath d='M0 160h40l16-16h64v40h120'/%3E%3Cpath d='M200 240v-44l-16-16H120'/%3E%3Crect x='150' y='120' width='34' height='34' rx='3'/%3E%3C/g%3E%3Cg fill='%238C9CFF' fill-opacity='.55'%3E%3Ccircle cx='60' cy='40' r='2.4'/%3E%3Ccircle cx='120' cy='60' r='2.4'/%3E%3Ccircle cx='56' cy='160' r='2.4'/%3E%3Ccircle cx='184' cy='200' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
 
   --display: "Outfit Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -118,6 +118,8 @@ main:focus { outline: none; }
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; }
 /* The narrowest phones (320 px) with the longer Spanish labels: smaller type before anything wraps. */
 @media (max-width: 359px) { .nav a { font-size: 0.94rem; } }
+/* Spanish labels are longer: keep all five on one row on phones */
+@media (max-width: 429px) { .nav ul { column-gap: 6px; } :lang(es) .nav a { font-size: 0.92rem; } }
 .nav a { position: relative; display: flex; align-items: center; min-height: 48px; padding: 0 2px; color: var(--on-ink-2); text-decoration: none; white-space: nowrap; }
 .nav a:hover { color: var(--on-ink); }
 .nav a.active { color: var(--on-ink); font-weight: 600; }
@@ -220,7 +222,7 @@ main { min-height: 60vh; }
 .sub-title { font: 600 1rem/1.3 var(--text); letter-spacing: 0; color: var(--slate); margin: 56px 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--mist); }
 .sub-title.first { margin-top: 0; }
 
-/* Services catalog: three groups, each a ruled list. */
+/* Services catalog: two groups, each a ruled list. */
 .catalog { display: grid; gap: 40px; }
 .catalog-title { font: 600 0.95rem/1.3 var(--text); letter-spacing: 0; color: var(--ink); padding-top: 14px; border-top: 2px solid var(--ink); }
 .catalog ul { list-style: none; margin: 6px 0 0; padding: 0; }
@@ -522,7 +524,9 @@ main { min-height: 60vh; }
 
   .section-head { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: end; gap: 64px; margin-bottom: 64px; }
   h2 { font-size: clamp(3.4rem, 5.4vw, 5.2rem); }
-  .catalog { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .catalog { gap: 40px 64px; }
+  .hero-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .hero-top .who { flex: none; }
   .board { padding-block: 96px; }
   .process { grid-template-columns: repeat(4, 1fr); gap: 32px; }
   .process li { padding: 64px 0 0; }
@@ -566,7 +570,7 @@ main { min-height: 60vh; }
   /* Inner pages: the G draws itself over its grid, then the centre point lands and breathes. */
   .band-mark-grid circle { transform-box: fill-box; transform-origin: center; animation: mark-pop 0.5s var(--ease) both; animation-delay: calc(0.35s + var(--i) * 0.19s); }
   .band-mark-line { stroke-dasharray: 1; animation: mark-draw 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both; }
-  .band-mark-core { transform-box: fill-box; transform-origin: center; animation: mark-pop 0.6s var(--ease) 1.8s both, mark-glow 3.2s ease-in-out 2.6s infinite; }
+  .band-mark-core { transform-box: fill-box; transform-origin: center; animation: mark-pop 0.6s var(--ease) 1.8s both; }
 
   /* Scroll-driven, where supported: images unclip as they enter, the process line draws itself.
      Without support (or with reduced motion) everything simply shows in its final state. */
@@ -591,7 +595,6 @@ main { min-height: 60vh; }
 @keyframes draw-x { from { transform: scaleX(0); } to { transform: none; } }
 @keyframes mark-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes mark-pop { 0% { transform: scale(0); } 70% { transform: scale(1.35); } 100% { transform: scale(1); } }
-@keyframes mark-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 @keyframes rise { from { opacity: 0.6; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {

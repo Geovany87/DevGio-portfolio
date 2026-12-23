@@ -48,7 +48,7 @@ function head(p, { index = true } = {}) {
       `<meta property="og:url" content="${url}" />`,
       `<meta property="og:title" content="${esc(title)}" />`,
       `<meta property="og:description" content="${esc(description)}" />`,
-      `<meta property="og:image" content="${SITE_URL}/og-image.jpg" />`,
+      `<meta property="og:image" content="${SITE_URL}/og-image-v2.jpg" />`,
       `<meta property="og:image:width" content="1200" />`,
       `<meta property="og:image:height" content="630" />`,
       `<meta property="og:image:alt" content="${esc(dictionaries[lang].ogAlt)}" />`,
