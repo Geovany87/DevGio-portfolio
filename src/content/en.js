@@ -86,7 +86,7 @@ const en = {
       bio: [
         "I build and maintain web apps that real businesses use every day: three client sites are live, each with an owner admin panel and an installable app, plus an open-source Claude Code plugin with 66 automated tests. My newest work is for DevGio, my own studio, and uses an AI-assisted engineering workflow that I direct.",
         "I also bring hands-on IT support experience. I have repaired PCs, set up workstations and kept a Philadelphia door and frame manufacturer's systems running. That taught me the value of things that keep working.",
-        "I trained at the University of Pennsylvania (Penn LPS Coding Boot Camp, 2020) and earned CompTIA A+ in 2021. I work in English and Spanish.",
+        "I started teaching myself to code in 2017 with books, courses, video tutorials and official documentation. I then completed the Penn LPS Coding Boot Camp at the University of Pennsylvania in 2020 and earned CompTIA A+ in 2021. I work in English and Spanish.",
       ],
       facts: [
         ["Based in", "Philadelphia, PA"],
