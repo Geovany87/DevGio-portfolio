@@ -7,6 +7,7 @@ export const profile = {
   email: "devgio2026@gmail.com",
   github: "https://github.com/Geovany87",
   linkedin: "https://www.linkedin.com/in/geovany-cardoza-b4b251317",
+  facebook: "https://www.facebook.com/devgio.web", // the DevGio business Page
   photo: "/images/geovany.jpg", // used for search engines and link previews
   photo480: "/images/geovany-480.webp",
   photo960: "/images/geovany-960.webp",

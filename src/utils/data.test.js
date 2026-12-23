@@ -5,6 +5,8 @@ import { projects, profile, certifications } from "./data.js";
 import { pageFor, structuredData } from "./seo.js";
 import { basePaths, staticPaths } from "../routes.jsx";
 import { getCertifications, getProjects } from "../i18n.jsx";
+import en from "../content/en.js";
+import es from "../content/es.js";
 
 const pub = path.resolve(__dirname, "../../public");
 const exists = (url) => fs.existsSync(path.join(pub, url));
@@ -55,9 +57,9 @@ describe("SEO data", () => {
     expect(staticPaths).toContain("/es/portfolio/maris");
   });
 
-  it("links the person to GitHub and LinkedIn", () => {
+  it("links the person to GitHub, LinkedIn and the DevGio Page", () => {
     const person = structuredData("/")["@graph"].find((n) => n["@type"] === "Person");
-    expect(person.sameAs).toEqual([profile.github, profile.linkedin]);
+    expect(person.sameAs).toEqual([profile.github, profile.linkedin, profile.facebook]);
   });
 });
 
@@ -86,6 +88,19 @@ describe("featured client work", () => {
   it("is exactly the three client sites in both languages", () => {
     for (const lang of ["en", "es"]) {
       expect(getProjects(lang).filter((p) => p.forClient).map((p) => p.slug)).toEqual(["maris", "blooming", "blessed"]);
+    }
+  });
+
+  it("links the DevGio Facebook Page in the profile and the structured data", () => {
+    expect(profile.facebook).toBe("https://www.facebook.com/devgio.web");
+    expect(JSON.stringify(structuredData("/"))).toContain(profile.facebook);
+  });
+
+  it("names HMF Express as the only employer for the 2024 to 2025 job", () => {
+    for (const dictionary of [en, es]) {
+      const text = JSON.stringify(dictionary.experience);
+      expect(text).toContain("HMF Express, ");
+      expect(text).not.toContain("Eliason");
     }
   });
 });

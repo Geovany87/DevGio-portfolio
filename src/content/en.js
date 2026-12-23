@@ -358,7 +358,7 @@ const en = {
     },
     {
       title: "IT support technician (contract)",
-      place: "HMF Express and Eliason Stylecraft Doors, Philadelphia, PA",
+      place: "HMF Express, Philadelphia, PA",
       when: "Dec 2024 to Jun 2025",
       points: [
         "Troubleshot systems, monitored the network and maintained software",

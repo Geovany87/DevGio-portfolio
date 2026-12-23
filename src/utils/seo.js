@@ -38,7 +38,7 @@ export function structuredData(path, lang = "en") {
     })),
     knowsLanguage: ["English", "Spanish"],
     knowsAbout: ["IT support", "Windows troubleshooting", "React", "Next.js", "Node.js", "Express.js", "MongoDB", "JavaScript", "Three.js", "Progressive web apps", "Responsive web design"],
-    sameAs: [profile.github, profile.linkedin],
+    sameAs: [profile.github, profile.linkedin, profile.facebook],
   };
   const site = {
     "@type": "WebSite",

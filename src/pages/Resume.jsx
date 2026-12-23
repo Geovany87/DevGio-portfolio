@@ -33,6 +33,7 @@ export default function Resume() {
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
           <li><a href={profile.github}>{bare(profile.github)}</a></li>
           <li><a href={profile.linkedin}>{bare(profile.linkedin)}</a></li>
+          <li><a href={profile.facebook}>{bare(profile.facebook)}</a></li>
         </ul>
         <p className="actions screen-only"><a className="btn btn-light" href={r.file} download><DownloadIcon /> {t.ui.downloadPdf}</a></p>
       </PageHead>

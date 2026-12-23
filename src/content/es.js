@@ -357,7 +357,7 @@ const es = {
     },
     {
       title: "Técnico de soporte (contrato)",
-      place: "HMF Express y Eliason Stylecraft Doors, Filadelfia, PA",
+      place: "HMF Express, Filadelfia, PA",
       when: "dic. 2024 a jun. 2025",
       points: [
         "Resolví problemas de sistemas, vigilé la red y mantuve el software",
