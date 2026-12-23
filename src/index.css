@@ -134,7 +134,26 @@ main { min-height: 60vh; }
     linear-gradient(180deg, var(--ink) 0%, var(--ink-deep) 100%);
 }
 .hero-scene { order: 2; position: relative; height: min(96vw, 440px); margin-top: -8px; }
+/* The render's floor and its edge fade out, so only the mark and its light remain. Applies at every width:
+   it used to sit inside the 900px+ block, so on phones the image was unpositioned, 1080px tall and clipped. */
+.hero-logo-3d {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 0;
+  opacity: 0.9; mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(closest-side at 50% 42%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 50% 42%, #000 60%, transparent 100%);
+}
+.hero-scene canvas { position: relative; z-index: 1; }
+.hero-scene::before { content: ""; position: absolute; inset: 8% 4%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(91, 115, 255, 0.32), rgba(91, 115, 255, 0.08) 60%, transparent 100%); }
 .hero-inner { order: 1; position: relative; z-index: 1; display: grid; gap: 22px; padding-top: 40px; }
+.hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; justify-self: stretch; }
+.hero-top .who { flex: 1 1 260px; max-width: 520px; }
+/* Phones: the pill and a compact profile share one row, so the headline and the panel stay near their place. */
+@media (max-width: 719px) {
+  .hero-top { gap: 10px; }
+  .hero-top .who { flex: 0 1 auto; gap: 10px; }
+  .hero-top .who-photo { width: 48px; height: 48px; }
+  .hero-top .who p span { display: none; }
+}
 .availability {
   display: inline-flex; align-items: center; gap: 10px; justify-self: start;
   padding: 7px 14px; border: 1px solid var(--rule-ink); border-radius: 999px; font-size: 0.86rem; color: var(--on-ink);
@@ -177,7 +196,7 @@ main { min-height: 60vh; }
 
 .hero-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-bottom: 8px; }
 .who { display: flex; align-items: center; gap: 14px; flex: 1 1 300px; min-width: 0; }
-.who-photo { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px rgba(140, 156, 255, 0.55); }
+.who-photo { flex: none; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px rgba(140, 156, 255, 0.9), 0 14px 34px -12px rgba(91, 115, 255, 0.75); }
 .who p { margin: 0; display: grid; gap: 2px; font-size: 0.86rem; line-height: 1.4; color: var(--on-ink-2); max-width: 58ch; }
 .who strong { font: 600 1.02rem/1.25 var(--display); color: var(--on-ink); }
 .local-time { display: inline-flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--on-ink-2); }
@@ -187,6 +206,11 @@ main { min-height: 60vh; }
   color: var(--on-ink-2); font: 500 0.85rem/1 var(--text); cursor: pointer;
 }
 .motion-toggle:hover { color: var(--on-ink); border-color: var(--on-ink); }
+/* Touch screens get the 44px target that adapt recommends (the desktop size stays 40px). */
+@media (pointer: coarse) {
+  .lang-switch, .motion-toggle { min-height: 44px; }
+  .cert-link a, .band a.cta-mail { min-height: 44px; }
+}
 
 /* ---------- Sections on paper ---------- */
 .section { padding-block: var(--section); }
@@ -255,7 +279,7 @@ main { min-height: 60vh; }
   transition: background 0.35s ease calc(var(--i) * 110ms + 150ms), box-shadow 0.35s ease calc(var(--i) * 110ms + 150ms);
 }
 .arm.is-lit .node.center.on { background: var(--glow); box-shadow: 0 0 14px var(--glow); }
-.plan-name { font: 640 1.6rem/1.1 var(--display); color: var(--on-ink); margin: 0; }
+.plan-name { font: 640 1.6rem/1.1 var(--display); letter-spacing: -0.01em; color: var(--on-ink); margin: 0; }
 .plan-for { color: var(--on-ink-2); margin: 0; }
 .plan-price { margin: 0; display: grid; gap: 10px; padding: 16px 0; border-top: 1px solid rgba(140, 156, 255, 0.18); border-bottom: 1px solid rgba(140, 156, 255, 0.18); }
 .plan-price div { display: grid; gap: 2px; }
@@ -490,15 +514,6 @@ main { min-height: 60vh; }
 
   .hero { min-height: min(calc(100svh - var(--header)), 960px); grid-template-columns: 1fr; align-items: end; }
   .hero-scene { position: absolute; order: 0; top: 0; bottom: 0; right: max(0px, calc((100vw - var(--max)) / 2 - 20px)); width: min(56vw, 840px); height: auto; margin: 0; }
-/* The render's floor and its edge fade out, so only the mark and its light remain. */
-.hero-logo-3d {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 0;
-  opacity: 0.9; mix-blend-mode: screen;
-  -webkit-mask-image: radial-gradient(closest-side at 50% 42%, #000 60%, transparent 100%);
-  mask-image: radial-gradient(closest-side at 50% 42%, #000 60%, transparent 100%);
-}
-.hero-scene canvas { position: relative; z-index: 1; }
-.hero-scene::before { content: ""; position: absolute; inset: 8% 4%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(91, 115, 255, 0.32), rgba(91, 115, 255, 0.08) 60%, transparent 100%); }
   .hero-inner { padding-top: 64px; padding-bottom: 32px; gap: 22px; }
   .hero-title { font-size: clamp(4.2rem, 6vw, 6.4rem); max-width: 10.5ch; }
   .hero .lead { max-width: 40ch; font-size: 1.2rem; }

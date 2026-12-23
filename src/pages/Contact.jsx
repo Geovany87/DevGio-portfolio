@@ -60,7 +60,7 @@ export default function Contact() {
       <div className={`field${errors[name] ? " has-error" : ""}`}>
         <label htmlFor={`c-${name}`}>{t[name]}</label>
         {name === "message" ? <textarea rows="6" {...shared} /> : <input {...shared} />}
-        {errors[name] && <p className="error" id={`c-${name}-err`}>{errors[name]}</p>}
+        {errors[name] && <p className="error" id={`c-${name}-err`} role="alert">{errors[name]}</p>}
       </div>
     );
   };
