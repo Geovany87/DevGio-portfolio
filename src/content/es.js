@@ -355,12 +355,13 @@ const es = {
       ],
     },
     {
-      title: "Técnico de soporte (contrato)",
+      title: "Técnico de soporte y soldador fabricador (contrato)",
       place: "HMF Express, Filadelfia, PA",
       when: "dic. 2024 a jun. 2025",
       points: [
         "Resolví problemas de sistemas, vigilé la red y mantuve el software",
         "Reduje el tiempo perdido con estaciones de trabajo confiables y mantenimiento preventivo",
+        "Fabriqué y reparé piezas de metal con soldadura MIG, siguiendo los planos técnicos de los ingenieros",
       ],
     },
   ],

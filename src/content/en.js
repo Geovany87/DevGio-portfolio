@@ -356,12 +356,13 @@ const en = {
       ],
     },
     {
-      title: "IT support technician (contract)",
+      title: "IT support technician and welding fabricator (contract)",
       place: "HMF Express, Philadelphia, PA",
       when: "Dec 2024 to Jun 2025",
       points: [
         "Troubleshot systems, monitored the network and maintained software",
         "Cut downtime with reliable workstation setups and preventive maintenance",
+        "Fabricated and repaired metal parts with MIG welding, working from engineers' technical drawings",
       ],
     },
   ],
