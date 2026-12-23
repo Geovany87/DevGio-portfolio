@@ -438,6 +438,9 @@ main { min-height: 60vh; }
 .has-error input, .has-error textarea { border-color: var(--error); }
 .error { color: var(--error); font-size: 0.93rem; }
 .form .btn { justify-self: start; }
+.btn[aria-disabled="true"] { opacity: 0.7; cursor: progress; }
+.form-note { color: var(--slate); }
+.form-trap { position: absolute; left: -9999px; }
 .form-status { color: var(--slate); min-height: 1.5em; }
 
 /* Resume */

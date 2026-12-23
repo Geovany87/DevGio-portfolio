@@ -19,15 +19,18 @@ function check(field, value, e) {
 
 // The boot camp's contact form: name, email and message, each required, with an email format check,
 // plus what the message is about. Links from the home page preselect the topic (?topic=job).
-// Sending opens the visitor's email app with the message written, so nothing is stored on this site.
+// With an email key set in Vercel, the form sends the message itself through /api/contact. Without one, or
+// if that fails, it opens the visitor's email app with the message written. Nothing is stored on this site.
 // Visitors without an email app can copy the message and send it from wherever they read their email.
-export default function Contact() {
+export default function Contact({ direct = __CONTACT_DIRECT__ }) {
   const t = useT().contact;
   const [params] = useSearchParams();
   const [topic, setTopic] = useState("business");
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState(empty);
-  const [sent, setSent] = useState(false);
+  // "" | "sending" | "delivered" | "sent" (email app opened) | "failed" (could not send, email app opened)
+  const [status, setStatus] = useState("");
+  const [extra, setExtra] = useState("");
   const [copied, setCopied] = useState("");
 
   // Read the topic after the first render, so the prerendered HTML and the browser agree.
@@ -46,16 +49,29 @@ export default function Contact() {
     body: `${form.message.trim()}\n\n${form.name.trim()}\n${form.email.trim()}`,
   });
 
-  function onSubmit(e) {
+  async function onSubmit(e) {
     e.preventDefault();
+    if (status === "sending") return;
     const next = Object.fromEntries(Object.keys(empty).map((k) => [k, check(k, form[k], t.errors)]));
     setErrors(next);
     const firstBad = Object.keys(next).find((k) => next[k]);
     if (firstBad) { document.getElementById(`c-${firstBad}`)?.focus(); return; }
+    setCopied("");
+    if (direct) {
+      setStatus("sending");
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ topic, ...form, extra }),
+          signal: AbortSignal.timeout(12000),
+        });
+        if (res.ok) { setStatus("delivered"); setForm(empty); return; }
+      } catch { /* No connection or no answer: use the email app below. */ }
+    }
     const { subject, body } = compose();
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-    setCopied("");
+    setStatus(direct ? "failed" : "sent");
   }
 
   async function onCopy() {
@@ -67,6 +83,8 @@ export default function Contact() {
       setCopied(t.copyFailed);
     }
   }
+
+  const fellBack = status === "sent" || status === "failed";
 
   const field = (name, props = {}) => {
     const shared = {
@@ -102,11 +120,22 @@ export default function Contact() {
         {field("name", { autoComplete: "name" })}
         {field("email", { type: "email", autoComplete: "email", inputMode: "email" })}
         {field("message")}
-        <button className="btn" type="submit">{t.send}</button>
+        {direct && (
+          <>
+            <div className="form-trap" aria-hidden="true">
+              <label htmlFor="c-extra">Leave this empty</label>
+              <input id="c-extra" name="extra" tabIndex={-1} autoComplete="off" value={extra} onChange={(e) => setExtra(e.target.value)} />
+            </div>
+            <p className="form-note">{t.privacy}</p>
+          </>
+        )}
+        <button className="btn" type="submit" aria-disabled={status === "sending" || undefined}>{direct ? t.sendDirect : t.send}</button>
         <p className="form-status" role="status">
-          {sent && `${t.sent} ${profile.email}.`} {copied}
+          {status === "sending" && t.sending}
+          {status === "delivered" && t.delivered}
+          {fellBack && `${t[status]} ${profile.email}.`} {copied}
         </p>
-        {sent && <button className="btn btn-quiet" type="button" onClick={onCopy}>{t.copy}</button>}
+        {fellBack && <button className="btn btn-quiet" type="button" onClick={onCopy}>{t.copy}</button>}
       </form>
       </div>
     </>

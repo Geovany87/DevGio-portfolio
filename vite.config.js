@@ -14,6 +14,9 @@ const root = dirname(fileURLToPath(import.meta.url)).replace(/^[a-z]:/, (d) => d
 export default defineConfig({
   root,
   plugins: [react()],
+  // True when the build has the email key, so the contact form can send by itself (see api/contact.js).
+  // Only this yes or no reaches the browser, never the key.
+  define: { __CONTACT_DIRECT__: JSON.stringify(Boolean(process.env.RESEND_API_KEY)) },
   // Multi-page: every route is its own prerendered HTML file, and unknown paths are 404s, not the home page.
   appType: "mpa",
   build: { chunkSizeWarningLimit: 600 },

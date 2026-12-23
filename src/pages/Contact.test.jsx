@@ -5,8 +5,8 @@ import { MemoryRouter } from "react-router-dom";
 import Contact from "./Contact.jsx";
 import { LangProvider } from "../i18n.jsx";
 
-const renderAt = (url = "/contact", lang = "en") =>
-  render(<LangProvider value={lang}><MemoryRouter initialEntries={[url]}><Contact /></MemoryRouter></LangProvider>);
+const renderAt = (url = "/contact", lang = "en", direct = false) =>
+  render(<LangProvider value={lang}><MemoryRouter initialEntries={[url]}><Contact direct={direct} /></MemoryRouter></LangProvider>);
 
 // Replaces window.location so the mailto: link can be read instead of opening an email app.
 function captureHref() {
@@ -58,6 +58,46 @@ describe("Contact form", () => {
     expect(await navigator.clipboard.readText()).toBe("Job opportunity for Geovany, from Ana\n\nWe have a React role.\n\nAna\nana@example.com");
     expect(screen.getByRole("status")).toHaveTextContent("Message copied.");
     restore();
+  });
+
+  describe("when the site can send by itself", () => {
+    async function fillAndSend(user) {
+      await user.type(screen.getByLabelText("Name"), "Ana");
+      await user.type(screen.getByLabelText("Email address"), "ana@example.com");
+      await user.type(screen.getByLabelText("Message"), "Hello.");
+      await user.click(screen.getByRole("button", { name: "Send message" }));
+    }
+
+    it("sends the message and clears the form", async () => {
+      const user = userEvent.setup();
+      const { box, restore } = captureHref();
+      const post = vi.fn(async () => ({ ok: true }));
+      vi.stubGlobal("fetch", post);
+      renderAt("/contact?topic=job", "en", true);
+      await fillAndSend(user);
+      expect(await screen.findByText(/Message sent\./)).toBeInTheDocument();
+      expect(post.mock.calls[0][0]).toBe("/api/contact");
+      expect(JSON.parse(post.mock.calls[0][1].body)).toEqual({ topic: "job", name: "Ana", email: "ana@example.com", message: "Hello.", extra: "" });
+      expect(screen.getByLabelText("Message")).toHaveValue("");
+      expect(box.href).toBe("");
+      vi.unstubAllGlobals();
+      restore();
+    });
+
+    it.each([["the server refuses", async () => ({ ok: false })], ["there is no connection", async () => { throw new TypeError("offline"); }]])(
+      "opens the email app and keeps the message when %s", async (_, reply) => {
+        const user = userEvent.setup();
+        const { box, restore } = captureHref();
+        vi.stubGlobal("fetch", vi.fn(reply));
+        renderAt("/contact", "en", true);
+        await fillAndSend(user);
+        expect(await screen.findByRole("button", { name: "Copy message" })).toBeInTheDocument();
+        expect(screen.getByRole("status")).toHaveTextContent("could not be sent from here");
+        expect(box.href).toMatch(/^mailto:/);
+        expect(screen.getByLabelText("Message")).toHaveValue("Hello.");
+        vi.unstubAllGlobals();
+        restore();
+      });
   });
 
   it("works in Spanish", async () => {
