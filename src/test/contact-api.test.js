@@ -24,10 +24,31 @@ describe("POST /api/contact", () => {
     expect((await send()).status).toBe(200);
     const [url, init] = out.mock.calls[0];
     expect(url).toBe("https://api.resend.com/emails");
-    expect(JSON.parse(init.body)).toEqual({
+    expect(JSON.parse(init.body)).toMatchObject({
       from: "DevGio website <onboarding@resend.dev>", to: ["devgio2026@gmail.com"], reply_to: "ana@example.com",
-      subject: "Project inquiry from Ana", text: "I need a site.\n\nAna\nana@example.com",
+      subject: "Project inquiry: Ana", text: expect.stringMatching(/^I need a site\.\n\nAna\nana@example\.com\n/),
     });
+  });
+
+  it("carries the DevGio logo and signature, in the language of the page", async () => {
+    await send();
+    await send({ ...good, lang: "es" });
+    const [en, es] = out.mock.calls.map((c) => JSON.parse(c[1].body));
+    for (const m of [en, es]) {
+      expect(m.html).toContain('src="https://geovany-portfolio.vercel.app/devgio-email-logo.png"');
+      expect(m.html).toContain("Geovany Cardoza Vélez");
+      expect(m.text).toContain("Geovany Cardoza Vélez");
+    }
+    expect(en.html).toContain("Founder, DevGio");
+    expect(es.html).toContain("Fundador, DevGio");
+    expect(es.subject).toBe("Consulta de proyecto: Ana");
+  });
+
+  it("shows code in a message as plain text", async () => {
+    await send({ ...good, name: "<b>Ana</b>", message: 'Hi\n<img src=x onerror="alert(1)">' });
+    const { html } = JSON.parse(out.mock.calls[0][1].body);
+    expect(html).not.toMatch(/<b>|<img src=x/);
+    expect(html).toContain("Hi<br>&#60;img src=x");
   });
 
   it("says so when no key is set", async () => {
@@ -56,7 +77,7 @@ describe("POST /api/contact", () => {
 
   it("keeps line breaks out of the subject", async () => {
     await send({ ...good, name: "Ana\r\nBcc: x@y.com" });
-    expect(JSON.parse(out.mock.calls[0][1].body).subject).toBe("Project inquiry from Ana Bcc: x@y.com");
+    expect(JSON.parse(out.mock.calls[0][1].body).subject).toBe("Project inquiry: Ana Bcc: x@y.com");
   });
 
   it("stops the sixth message in ten minutes", async () => {

@@ -77,7 +77,7 @@ describe("Contact form", () => {
       await fillAndSend(user);
       expect(await screen.findByText(/Message sent\./)).toBeInTheDocument();
       expect(post.mock.calls[0][0]).toBe("/api/contact");
-      expect(JSON.parse(post.mock.calls[0][1].body)).toEqual({ topic: "job", name: "Ana", email: "ana@example.com", message: "Hello.", extra: "" });
+      expect(JSON.parse(post.mock.calls[0][1].body)).toEqual({ topic: "job", lang: "en", name: "Ana", email: "ana@example.com", message: "Hello.", extra: "" });
       expect(screen.getByLabelText("Message")).toHaveValue("");
       expect(box.href).toBe("");
       vi.unstubAllGlobals();

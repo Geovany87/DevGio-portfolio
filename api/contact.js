@@ -1,4 +1,5 @@
 import { validateEmail } from "../src/utils/helpers.js";
+import { buildEmail } from "./_email.js";
 
 // Sends the contact form to Geovany's inbox through Resend. Nothing is stored or logged here except
 // the kind of failure. The page only calls this when RESEND_API_KEY was set at build time, and falls
@@ -8,7 +9,7 @@ import { validateEmail } from "../src/utils/helpers.js";
 // CONTACT_TO       optional; where messages go. With Resend's test sender it must be the address
 //                  the Resend account was created with.
 // CONTACT_FROM     optional; needs a domain verified in Resend.
-const TOPICS = { business: "Project inquiry", job: "Job opportunity", other: "Portfolio message" };
+const TOPICS = ["business", "job", "other"];
 const LIMITS = { name: 100, email: 254, message: 5000 };
 const MAX_BODY = 20_000;
 
@@ -38,8 +39,8 @@ function sameSite(request) {
 }
 
 function read(data) {
-  if (!data || typeof data !== "object" || !Object.hasOwn(TOPICS, data.topic)) return null;
-  const out = { topic: data.topic };
+  if (!data || typeof data !== "object" || !TOPICS.includes(data.topic)) return null;
+  const out = { topic: data.topic, lang: data.lang === "es" ? "es" : "en" };
   for (const [field, max] of Object.entries(LIMITS)) {
     if (typeof data[field] !== "string") return null;
     const value = data[field].trim();
@@ -79,8 +80,7 @@ export async function POST(request) {
         from: process.env.CONTACT_FROM || "DevGio website <onboarding@resend.dev>",
         to: [process.env.CONTACT_TO || "devgio2026@gmail.com"],
         reply_to: mail.email,
-        subject: `${TOPICS[mail.topic]} from ${mail.name}`,
-        text: `${mail.message}\n\n${mail.name}\n${mail.email}`,
+        ...buildEmail(mail),
       }),
       signal: AbortSignal.timeout(8000),
     });

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { profile } from "../utils/data.js";
 import { validateEmail } from "../utils/helpers.js";
-import { useT } from "../i18n.jsx";
+import { useLang, useT } from "../i18n.jsx";
 import PageHead from "../components/PageHead.jsx";
 
 const empty = { name: "", email: "", message: "" };
@@ -24,6 +24,7 @@ function check(field, value, e) {
 // Visitors without an email app can copy the message and send it from wherever they read their email.
 export default function Contact({ direct = __CONTACT_DIRECT__ }) {
   const t = useT().contact;
+  const lang = useLang();
   const [params] = useSearchParams();
   const [topic, setTopic] = useState("business");
   const [form, setForm] = useState(empty);
@@ -63,7 +64,7 @@ export default function Contact({ direct = __CONTACT_DIRECT__ }) {
         const res = await fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ topic, ...form, extra }),
+          body: JSON.stringify({ topic, lang, ...form, extra }),
           signal: AbortSignal.timeout(12000),
         });
         if (res.ok) { setStatus("delivered"); setForm(empty); return; }
