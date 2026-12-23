@@ -31,6 +31,7 @@ export default function Resume() {
         <ul className="contact-list" aria-label={r.contactLabel}>
           <li>{r.location}</li>
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={`mailto:${profile.personalEmail}`}>{profile.personalEmail}</a></li>
           <li><a href={profile.github}>{bare(profile.github)}</a></li>
           <li><a href={profile.linkedin}>{bare(profile.linkedin)}</a></li>
           <li><a href={profile.facebook}>{bare(profile.facebook)}</a></li>

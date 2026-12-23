@@ -5,6 +5,8 @@ export const profile = {
   name: "Geovany Cardoza Vélez",
   city: "Philadelphia, Pennsylvania",
   email: "devgio2026@gmail.com",
+  // Second address, shown on the resume only.
+  personalEmail: "yovapr87@gmail.com",
   github: "https://github.com/Geovany87",
   linkedin: "https://www.linkedin.com/in/geovany-cardoza-b4b251317",
   facebook: "https://www.facebook.com/devgio.web", // the DevGio business Page

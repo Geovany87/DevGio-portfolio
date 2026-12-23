@@ -17,6 +17,7 @@ describe("Resume page", () => {
     expect(screen.getByText(/^Full-stack and front-end developer/)).toBeInTheDocument();
     const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     expect(hrefs).toContain("mailto:devgio2026@gmail.com");
+    expect(hrefs).toContain("mailto:yovapr87@gmail.com");
     expect(hrefs).toContain("https://github.com/Geovany87");
     expect(hrefs).toContain("https://www.linkedin.com/in/geovany-cardoza-b4b251317");
     expect(hrefs.some((h) => h.startsWith("tel:"))).toBe(false);
