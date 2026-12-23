@@ -8,11 +8,11 @@ export default function Certification({ cert, headingLevel = 3 }) {
     <article className="cert">
       <div className="cert-badge" aria-hidden="true">
         <span className="cert-badge-name">{cert.badge}</span>
-        <span className="cert-badge-year">{cert.year}</span>
+        <span className="cert-badge-year">{cert.year || "Core 1"}</span>
       </div>
       <div className="cert-body">
         <H>{cert.name}</H>
-        <p className="meta">{cert.issuer}, {cert.verb} {cert.year}</p>
+        <p className="meta">{[`${cert.issuer}, ${cert.verb}`, cert.year].filter(Boolean).join(" ")}</p>
         <p>{cert.summary}</p>
         <ul className="chips" aria-label={cert.name}>
           {cert.covers.map((c) => <li key={c}>{c}</li>)}

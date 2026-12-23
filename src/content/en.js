@@ -33,7 +33,7 @@ const en = {
     availability: "Taking on new clients and open to full-time roles",
     title: "Websites small businesses run themselves.",
     lead: "Fast sites in English, Spanish or both, with an optional owner panel for prices, photos and promotions.",
-    byline: "Full-stack developer in Philadelphia building React and Next.js sites and apps, in English and Spanish. IT support background, CompTIA A+ earned in 2021.",
+    byline: "Full-stack developer in Philadelphia building React and Next.js sites and apps, in English and Spanish. IT support background, CompTIA A+ Core 1 exam passed.",
     photoAlt: "Geovany Cardoza Vélez",
     logoAlt: "The DevGio mark, a G drawn through nine points, assembled in 3D",
     doorsLabel: "Choose what brings you here",
@@ -86,12 +86,12 @@ const en = {
       bio: [
         "I build and maintain web apps that real businesses use every day: three client sites are live, each with an owner admin panel and an installable app, plus an open-source Claude Code plugin with 66 automated tests. My newest work is for DevGio, my own studio, and uses an AI-assisted engineering workflow that I direct.",
         "I also bring hands-on IT support experience. I have repaired PCs, set up workstations and kept a Philadelphia door and frame manufacturer's systems running. That taught me the value of things that keep working.",
-        "I started teaching myself to code in 2017 with books, courses, video tutorials and official documentation. I then completed the Penn LPS Coding Boot Camp at the University of Pennsylvania in 2020 and earned CompTIA A+ in 2021. I work in English and Spanish.",
+        "I started teaching myself to code in 2017 with books, courses, video tutorials and official documentation. I then completed the Penn LPS Coding Boot Camp at the University of Pennsylvania in 2020 and passed the CompTIA A+ Core 1 exam. I work in English and Spanish.",
       ],
       facts: [
         ["Based in", "Philadelphia, PA"],
         ["Trained at", "Penn LPS Coding Boot Camp, 2020"],
-        ["Earned", "CompTIA A+, 2021"],
+        ["Passed", "CompTIA A+ Core 1 exam"],
         ["Works in", "English and Spanish"],
         ["Looking for", "A full-time full-stack or front-end role"],
       ],
@@ -179,7 +179,7 @@ const en = {
 
   resume: {
     title: "Resume",
-    summary: "Full-stack and front-end developer who builds React, Next.js and Node.js sites and apps, in English and Spanish, with an IT support background and CompTIA A+ (2021).",
+    summary: "Full-stack and front-end developer who builds React, Next.js and Node.js sites and apps, in English and Spanish, with an IT support background. Passed the CompTIA A+ Core 1 exam.",
     file: "/Geovany-Cardoza-Resume.pdf",
     location: "Philadelphia, PA",
     contactLabel: "Contact",
@@ -189,7 +189,7 @@ const en = {
     studioGroup: "DevGio, my sole proprietorship in Philadelphia",
     experience: "Experience",
     education: "Education",
-    certifications: "Certifications",
+    certifications: "Exams",
     clientItems: [
         { name: "Maris Nails Studio", status: "Live", text: "Next.js site, installable app and owner admin panel for a nail salon in Toa Baja, Puerto Rico.", href: "https://www.marisnailstudio.com/" },
         { name: "Blooming Grace Studio", status: "Live", text: "Mobile-first site with service filters, dated promotions and an admin panel for a studio in Cabo Rojo, Puerto Rico.", href: "https://blooming-grace-site.vercel.app/" },
@@ -312,11 +312,11 @@ const en = {
       covers: ["HTML and CSS", "JavaScript", "Node.js and Express", "MongoDB", "REST"],
     },
     aplus: {
-      name: "CompTIA A+",
+      name: "CompTIA A+ Core 1 exam",
       issuer: "CompTIA",
-      verb: "earned",
-      summary: "The industry-standard IT support certification: setting up, repairing and securing computers, phones, printers, operating systems and small networks.",
-      covers: ["Hardware", "Operating systems", "Networking", "Mobile devices", "Security", "Troubleshooting"],
+      verb: "passed",
+      summary: "The first of the two A+ exams. It covers hardware, networks, mobile devices, virtualization and cloud basics, and troubleshooting.",
+      covers: ["Hardware", "Networking", "Mobile devices", "Virtualization and cloud", "Troubleshooting"],
     },
   },
 
@@ -345,7 +345,7 @@ const en = {
     { area: "Testing and accessibility", items: ["Vitest and Testing Library", "Playwright and axe", "ESLint", "Accessibility (WCAG 2.2)", "SEO and Core Web Vitals"] },
     { area: "Design and media", items: ["Logo and SVG design", "InDesign and Photoshop", "Tagged accessible PDFs", "Remotion and FFmpeg"] },
     { area: "AI-assisted workflow", items: ["Claude Code and Codex", "Agent skills and plugins", "Test-first builds with human review"] },
-    { area: "IT support", items: ["CompTIA A+ (2021)", "Windows troubleshooting", "PC repair and maintenance", "Network setup and troubleshooting", "Workstation setup"] },
+    { area: "IT support", items: ["CompTIA A+ Core 1 (exam passed)", "Windows troubleshooting", "PC repair and maintenance", "Network setup and troubleshooting", "Workstation setup"] },
   ],
 
   experience: [
@@ -396,7 +396,7 @@ const en = {
     },
     "/resume": {
       title: "Resume | Geovany Cardoza Vélez",
-      description: "Resume of Geovany Cardoza Vélez, full-stack and front-end developer in Philadelphia: React, Next.js, Node.js, projects, CompTIA A+ (2021). Download the PDF.",
+      description: "Resume of Geovany Cardoza Vélez, full-stack and front-end developer in Philadelphia: React, Next.js, Node.js, projects and CompTIA A+ Core 1. Download the PDF.",
     },
   },
   caseStudyTitle: (title) => `${title}, case study | Geovany Cardoza Vélez`,

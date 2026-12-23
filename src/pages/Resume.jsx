@@ -84,10 +84,10 @@ export default function Resume() {
 
         <section aria-labelledby="cert-title">
           <h2 id="cert-title">{r.certifications}</h2>
-          {getCertifications(lang).filter((c) => c.kind === "certification").map((c) => (
+          {getCertifications(lang).filter((c) => c.kind === "exam").map((c) => (
             <div className="entry" key={c.key}>
               <h3>{c.name}</h3>
-              <p className="meta">{c.issuer}, {c.verb} {c.year}</p>
+              <p className="meta">{[`${c.issuer}, ${c.verb}`, c.year].filter(Boolean).join(" ")}</p>
             </div>
           ))}
         </section>

@@ -32,7 +32,7 @@ const es = {
     availability: "Acepto clientes nuevos y estoy abierto a empleo a tiempo completo",
     title: "Páginas web que tu negocio maneja solo.",
     lead: "Sitios rápidos en español, inglés o los dos, con un panel opcional para cambiar precios, fotos y promociones tú mismo.",
-    byline: "Desarrollador full stack en Filadelfia. Construyo sitios y apps con React y Next.js, en español e inglés. Experiencia en soporte técnico y CompTIA A+ obtenida en 2021.",
+    byline: "Desarrollador full stack en Filadelfia. Construyo sitios y apps con React y Next.js, en español e inglés. Experiencia en soporte técnico y examen CompTIA A+ Core 1 aprobado.",
     photoAlt: "Geovany Cardoza Vélez",
     logoAlt: "La marca DevGio, una G trazada por nueve puntos, armada en 3D",
     doorsLabel: "Escoge qué te trae por aquí",
@@ -85,12 +85,12 @@ const es = {
       bio: [
         "Construyo y mantengo aplicaciones web que negocios reales usan a diario: tres sitios de clientes en línea, cada uno con panel para el dueño y app instalable, y un plugin de código abierto para Claude Code con 66 pruebas automáticas. Mi trabajo más reciente es para DevGio, mi propio estudio, con un flujo de ingeniería asistido por IA que yo dirijo.",
         "También tengo experiencia práctica en soporte técnico. He reparado computadoras, preparado estaciones de trabajo y mantenido funcionando los sistemas de un fabricante de puertas y marcos en Filadelfia. Eso me enseñó el valor de las cosas que siguen funcionando.",
-        "Empecé a aprender programación por mi cuenta en 2017, con libros, cursos, videotutoriales y documentación oficial. Después completé el Penn LPS Coding Boot Camp de la Universidad de Pensilvania en 2020 y obtuve CompTIA A+ en 2021. Trabajo en español e inglés.",
+        "Empecé a aprender programación por mi cuenta en 2017, con libros, cursos, videotutoriales y documentación oficial. Después completé el Penn LPS Coding Boot Camp de la Universidad de Pensilvania en 2020 y aprobé el examen CompTIA A+ Core 1. Trabajo en español e inglés.",
       ],
       facts: [
         ["Vivo en", "Filadelfia, PA"],
         ["Estudié en", "Penn LPS Coding Boot Camp, 2020"],
-        ["Certificación", "CompTIA A+, obtenida en 2021"],
+        ["Aprobado", "Examen CompTIA A+ Core 1"],
         ["Idiomas", "Español e inglés"],
         ["Busco", "Empleo a tiempo completo como desarrollador full stack o front end"],
       ],
@@ -178,7 +178,7 @@ const es = {
 
   resume: {
     title: "Currículum",
-    summary: "Desarrollador full stack y front end que construye sitios y apps con React, Next.js y Node.js, en español e inglés, con experiencia en soporte técnico y CompTIA A+ (2021).",
+    summary: "Desarrollador full stack y front end que construye sitios y apps con React, Next.js y Node.js, en español e inglés, con experiencia en soporte técnico. Examen CompTIA A+ Core 1 aprobado.",
     file: "/Geovany-Cardoza-Resume-ES.pdf",
     location: "Filadelfia, PA",
     contactLabel: "Contacto",
@@ -188,7 +188,7 @@ const es = {
     studioGroup: "DevGio, mi negocio unipersonal en Filadelfia",
     experience: "Experiencia",
     education: "Educación",
-    certifications: "Certificaciones",
+    certifications: "Exámenes",
     clientItems: [
         { name: "Maris Nails Studio", status: "En línea", text: "Sitio en Next.js, app instalable y panel del dueño para un salón de uñas en Toa Baja, Puerto Rico.", href: "https://www.marisnailstudio.com/" },
         { name: "Blooming Grace Studio", status: "En línea", text: "Sitio pensado primero para celular, con filtros de servicios, promociones por fecha y panel, para un estudio en Cabo Rojo, Puerto Rico.", href: "https://blooming-grace-site.vercel.app/" },
@@ -311,11 +311,11 @@ const es = {
       covers: ["HTML y CSS", "JavaScript", "Node.js y Express", "MongoDB", "REST"],
     },
     aplus: {
-      name: "CompTIA A+",
+      name: "Examen CompTIA A+ Core 1",
       issuer: "CompTIA",
-      verb: "obtenida en",
-      summary: "La certificación estándar de soporte técnico: instalar, reparar y proteger computadoras, celulares, impresoras, sistemas operativos y redes pequeñas.",
-      covers: ["Hardware", "Sistemas operativos", "Redes", "Dispositivos móviles", "Seguridad", "Resolución de problemas"],
+      verb: "aprobado",
+      summary: "El primero de los dos exámenes de A+. Cubre hardware, redes, dispositivos móviles, virtualización y nube, y resolución de problemas.",
+      covers: ["Hardware", "Redes", "Dispositivos móviles", "Virtualización y nube", "Resolución de problemas"],
     },
   },
 
@@ -344,7 +344,7 @@ const es = {
     { area: "Pruebas y accesibilidad", items: ["Vitest y Testing Library", "Playwright y axe", "ESLint", "Accesibilidad (WCAG 2.2)", "SEO y Core Web Vitals"] },
     { area: "Diseño y contenido", items: ["Diseño de logos y SVG", "InDesign y Photoshop", "PDF accesibles etiquetados", "Remotion y FFmpeg"] },
     { area: "Flujo asistido por IA", items: ["Claude Code y Codex", "Habilidades y plugins de agentes", "Desarrollo con pruebas primero y revisión humana"] },
-    { area: "Soporte técnico", items: ["CompTIA A+ (2021)", "Solución de problemas de Windows", "Reparación y mantenimiento de PC", "Instalación y diagnóstico de redes", "Preparación de estaciones de trabajo"] },
+    { area: "Soporte técnico", items: ["CompTIA A+ Core 1 (examen aprobado)", "Solución de problemas de Windows", "Reparación y mantenimiento de PC", "Instalación y diagnóstico de redes", "Preparación de estaciones de trabajo"] },
   ],
 
   experience: [
@@ -394,7 +394,7 @@ const es = {
     },
     "/resume": {
       title: "Currículum | Geovany Cardoza Vélez",
-      description: "Currículum de Geovany Cardoza Vélez, desarrollador full stack y front end en Filadelfia: React, Next.js, Node.js, proyectos y CompTIA A+ (2021). Descarga el PDF.",
+      description: "Currículum de Geovany Cardoza Vélez, desarrollador full stack y front end en Filadelfia: React, Next.js, Node.js, proyectos y CompTIA A+ Core 1. Descarga el PDF.",
     },
   },
   caseStudyTitle: (title) => `${title}, caso | Geovany Cardoza Vélez`,

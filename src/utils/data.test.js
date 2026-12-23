@@ -68,9 +68,9 @@ describe("certifications", () => {
     for (const c of getCertifications(lang)) {
       expect(c.issuer).toBeTruthy();
       expect(c.badge).toBeTruthy();
-      expect(c.year).toMatch(/^(19|20)\d\d$/);
+      if (c.kind !== "exam") expect(c.year).toMatch(/^(19|20)\d\d$/);
       expect(c.url).toMatch(/^https:\/\//);
-      expect(["certification", "training"]).toContain(c.kind);
+      expect(["exam", "training"]).toContain(c.kind);
       if (c.verify) expect(c.verify).toMatch(/^https:\/\//);
       expect(c.summary.length).toBeGreaterThan(40);
       expect(c.summary.length).toBeLessThanOrEqual(220);
@@ -78,9 +78,17 @@ describe("certifications", () => {
     }
   });
 
-  it("lists the Penn LPS boot camp from 2020 and CompTIA A+ from 2021", () => {
-    expect(certifications.find((c) => c.key === "aplus")?.year).toBe("2021");
+  it("lists the Penn LPS boot camp from 2020", () => {
     expect(certifications.find((c) => c.key === "penn")?.year).toBe("2020");
+  });
+
+  it("never claims the full CompTIA A+ certification: only the Core 1 exam was passed", () => {
+    expect(certifications.find((c) => c.key === "aplus")?.kind).toBe("exam");
+    for (const dictionary of [en, es]) {
+      const text = JSON.stringify(dictionary);
+      expect(text.match(/CompTIA A\+/g).length).toBe(text.match(/CompTIA A\+ Core 1/g).length);
+    }
+    expect(JSON.stringify(structuredData("/"))).not.toMatch(/CompTIA|hasCredential/);
   });
 });
 

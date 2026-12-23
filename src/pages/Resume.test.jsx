@@ -26,7 +26,7 @@ describe("Resume page", () => {
   it("shows experience first, then skills and projects", () => {
     renderResume();
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent))
-      .toEqual(["Experience", "Skills", "Selected projects", "Education", "Certifications"]);
+      .toEqual(["Experience", "Skills", "Selected projects", "Education", "Exams"]);
   });
 
   it("groups the skills", () => {

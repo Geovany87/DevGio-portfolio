@@ -1,4 +1,4 @@
-import { profile, certifications } from "./data.js";
+import { profile } from "./data.js";
 import { dictionaries, getProjects, localize } from "../i18n.jsx";
 
 // The public address of the site. Set VITE_SITE_URL in the hosting settings once the final domain is
@@ -29,13 +29,6 @@ export function structuredData(path, lang = "en") {
     email: `mailto:${profile.email}`,
     address: { "@type": "PostalAddress", addressLocality: "Philadelphia", addressRegion: "PA", addressCountry: "US" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "University of Pennsylvania" },
-    hasCredential: certifications.filter((c) => c.kind === "certification").map((c) => ({
-      "@type": "EducationalOccupationalCredential",
-      name: dictionaries.en.certifications[c.key].name,
-      credentialCategory: "certification",
-      dateCreated: c.year,
-      recognizedBy: { "@type": "Organization", name: "CompTIA", url: "https://www.comptia.org" },
-    })),
     knowsLanguage: ["English", "Spanish"],
     knowsAbout: ["IT support", "Windows troubleshooting", "React", "Next.js", "Node.js", "Express.js", "MongoDB", "JavaScript", "Three.js", "Progressive web apps", "Responsive web design"],
     sameAs: [profile.github, profile.linkedin, profile.facebook],
