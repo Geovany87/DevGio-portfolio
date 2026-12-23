@@ -339,7 +339,7 @@ const en = {
   proficiencies: [
     { area: "Languages", items: ["JavaScript (ES6+)", "HTML5", "CSS3", "Python", "SQL (MySQL)", "Bash and PowerShell"] },
     { area: "Front end", items: ["React", "Next.js", "Vite and React Router", "Responsive, mobile-first design", "Tailwind CSS", "Three.js, GSAP and Motion"] },
-    { area: "Back end and tooling", items: ["Node.js and Express.js", "REST APIs", "MongoDB and MySQL", "Authentication and signed cookies", "Git, GitHub Actions and Docker", "Vercel and Netlify"] },
+    { area: "Back end and tooling", items: ["Node.js and Express.js", "REST APIs", "MongoDB and MySQL", "Authentication and signed cookies", "Git and GitHub Actions", "Vercel and Netlify"] },
     { area: "Testing and accessibility", items: ["Vitest and Testing Library", "Playwright and axe", "ESLint", "Accessibility (WCAG 2.2)", "SEO and Core Web Vitals"] },
     { area: "Design and media", items: ["Logo and SVG design", "InDesign and Photoshop", "Tagged accessible PDFs", "Remotion and FFmpeg"] },
     { area: "AI-assisted workflow", items: ["Claude Code and Codex", "Agent skills and plugins", "Test-first builds with human review"] },
