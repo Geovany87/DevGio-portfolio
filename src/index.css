@@ -618,11 +618,11 @@ main { min-height: 60vh; }
   .wrap.page { padding: 0; }
   /* Block, not grid: a grid section moves to the next page whole and leaves a gap. */
   .resume section { display: block; padding-block: 7pt; }
-  .resume section > * + * { margin-top: 5pt; }
+  .resume section > * + * { margin-top: 4pt; }
   .resume section:first-of-type { padding-top: 7pt; border-top: 1px solid var(--mist); }
   h2 { font-size: 12.5pt; break-after: avoid; }
   h3, h4 { font-size: 10.5pt !important; break-after: avoid; }
-  .resume .sub-title { font-size: 9.5pt !important; margin: 7pt 0 0; padding-bottom: 2pt; }
+  .resume .sub-title { font-size: 9.5pt !important; margin: 3pt 0 0; padding-bottom: 2pt; }
   .stack-grid { grid-template-columns: repeat(4, 1fr); gap: 8pt; }
   .stack-grid h3 { border-top-width: 1px; padding-top: 3pt; font-size: 9.5pt !important; }
   .stack-grid ul { gap: 0; margin-top: 2pt; }
