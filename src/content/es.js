@@ -91,12 +91,12 @@ const es = {
       bio: [
         "Construyo y mantengo aplicaciones web que negocios reales usan a diario: tres sitios de clientes en línea, cada uno con panel para el dueño y app instalable, y un plugin de código abierto para Claude Code con 66 pruebas automáticas. Mi trabajo más reciente es para DevGio, mi propio estudio, con un flujo de ingeniería asistido por IA que yo dirijo.",
         "Llegué al desarrollo por el soporte técnico. Reparé computadoras, preparé estaciones de trabajo y mantuve funcionando los sistemas de un fabricante de puertas y marcos en Filadelfia. Eso me enseñó a construir cosas que sigan funcionando después del lanzamiento.",
-        "Me formé en la Universidad de Pensilvania (Penn LPS Coding Boot Camp, 2020) y tengo la certificación CompTIA A+. Trabajo en español e inglés.",
+        "Me formé en la Universidad de Pensilvania (Penn LPS Coding Boot Camp, 2020) y obtuve CompTIA A+ en 2021. Trabajo en español e inglés.",
       ],
       facts: [
         ["Vivo en", "Filadelfia, PA"],
         ["Estudié en", "Universidad de Pensilvania, 2020"],
-        ["Certificado", "CompTIA A+, 2021"],
+        ["Obtenido", "CompTIA A+, 2021"],
         ["Idiomas", "Español e inglés"],
         ["Busco", "Empleo a tiempo completo como desarrollador full stack o front end"],
       ],
@@ -176,7 +176,7 @@ const es = {
 
   resume: {
     title: "Currículum",
-    summary: "Desarrollador full stack y front end que construye sitios y apps con React, Next.js y Node.js, en español e inglés, con experiencia en soporte técnico y certificación CompTIA A+.",
+    summary: "Desarrollador full stack y front end que construye sitios y apps con React, Next.js y Node.js, en español e inglés, con experiencia en soporte técnico y CompTIA A+ (2021).",
     file: "/Geovany-Cardoza-Resume-ES.pdf",
     location: "Filadelfia, PA",
     contactLabel: "Contacto",
