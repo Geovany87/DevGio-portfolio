@@ -53,6 +53,10 @@ describe("Contact form", () => {
     await user.click(screen.getByRole("button", { name: "Open email to send" }));
     expect(box.href).toMatch(/^mailto:devgio2026@gmail\.com\?subject=Job%20opportunity%20for%20Geovany%2C%20from%20Ana&body=We%20have%20a%20React%20role\./);
     expect(screen.getByRole("status")).toHaveTextContent("Your email app should open");
+    // Without an email app, the visitor can still copy the whole message.
+    await user.click(screen.getByRole("button", { name: "Copy message" }));
+    expect(await navigator.clipboard.readText()).toBe("Job opportunity for Geovany, from Ana\n\nWe have a React role.\n\nAna\nana@example.com");
+    expect(screen.getByRole("status")).toHaveTextContent("Message copied.");
     restore();
   });
 

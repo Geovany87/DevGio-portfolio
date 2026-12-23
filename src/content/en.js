@@ -84,8 +84,8 @@ const en = {
     hiring: {
       title: "Hire me",
       bio: [
-        "I build and maintain web apps that real businesses use every day: three client sites are live, each with an owner admin panel and an installable app, plus an open-source Claude Code plugin with 66 automated tests. My newest work is for DevGio, my own studio, built with an AI-assisted engineering workflow that I direct.",
-        "I came to development through IT support. I repaired PCs, set up workstations and kept a Philadelphia door and frame manufacturer's systems running. That taught me to build things that keep working after launch day.",
+        "I build and maintain web apps that real businesses use every day: three client sites are live, each with an owner admin panel and an installable app, plus an open-source Claude Code plugin with 66 automated tests. My newest work is for DevGio, my own studio, and uses an AI-assisted engineering workflow that I direct.",
+        "I also bring hands-on IT support experience. I have repaired PCs, set up workstations and kept a Philadelphia door and frame manufacturer's systems running. That taught me the value of things that keep working.",
         "I trained at the University of Pennsylvania (Penn LPS Coding Boot Camp, 2020) and earned CompTIA A+ in 2021. I work in English and Spanish.",
       ],
       facts: [
@@ -153,7 +153,10 @@ const en = {
     email: "Email address",
     message: "Message",
     send: "Open email to send",
-    sent: "Your email app should open with the message ready. Press send there to reach me. If it does not open, write to",
+    sent: "Your email app should open with the message ready. Press send there to reach me. If it does not open, copy the message and send it to",
+    copy: "Copy message",
+    copied: "Message copied.",
+    copyFailed: "The message could not be copied. Select the text above and copy it.",
     errors: {
       name: "Enter your name.",
       email: "Enter your email address.",
@@ -194,7 +197,7 @@ const en = {
         { name: "DevGio brand system", status: "Internal drafts", text: "Vector logo marks on a 12x12 construction grid, script-automated InDesign and Photoshop masters, and tagged accessible PDFs." },
         { name: "DevGio promo video", status: "Internal, not published", text: "30-second and 15-second cuts built in Remotion." },
     ],
-    aiNote: "The DevGio projects were built with AI coding agents (Claude Code and Codex) under my direction, an AI-assisted engineering workflow.",
+    aiNote: "The DevGio projects were built with AI coding agents (Claude Code and Codex) under my direction, as part of an AI-assisted engineering workflow.",
   },
 
   notFound: { title: "This page does not exist", lead: "The link may be old or mistyped.", home: "Go to the home page" },
@@ -344,7 +347,7 @@ const en = {
     {
       title: "Independent web developer",
       place: "Philadelphia, PA",
-      when: "2022 to now",
+      when: "2022 to present",
       points: [
         "Design, build and maintain websites, admin panels and installable apps for small businesses",
         "Shipped Maris Nails Studio and Blooming Grace Studio for salons in Puerto Rico, and Blessed Bakes for a Philadelphia treat maker",

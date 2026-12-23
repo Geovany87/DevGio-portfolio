@@ -23,6 +23,12 @@ describe("Resume page", () => {
     expect(hrefs.some((h) => h.startsWith("tel:"))).toBe(false);
   });
 
+  it("shows experience first, then skills and projects", () => {
+    renderResume();
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent))
+      .toEqual(["Experience", "Skills", "Selected projects", "Education", "Certifications"]);
+  });
+
   it("groups the skills", () => {
     renderResume();
     for (const name of ["Languages", "Front end", "Back end and tooling", "Testing and accessibility", "Design and media", "AI-assisted workflow"]) {

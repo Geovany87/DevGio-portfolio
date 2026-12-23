@@ -20,6 +20,7 @@ function check(field, value, e) {
 // The boot camp's contact form: name, email and message, each required, with an email format check,
 // plus what the message is about. Links from the home page preselect the topic (?topic=job).
 // Sending opens the visitor's email app with the message written, so nothing is stored on this site.
+// Visitors without an email app can copy the message and send it from wherever they read their email.
 export default function Contact() {
   const t = useT().contact;
   const [params] = useSearchParams();
@@ -27,6 +28,7 @@ export default function Contact() {
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState(empty);
   const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState("");
 
   // Read the topic after the first render, so the prerendered HTML and the browser agree.
   const asked = params.get("topic");
@@ -39,16 +41,31 @@ export default function Contact() {
   };
   const onBlur = (e) => setErrors((er) => ({ ...er, [e.target.name]: check(e.target.name, e.target.value, t.errors) }));
 
+  const compose = () => ({
+    subject: `${t.subject[topic]} ${form.name.trim()}`,
+    body: `${form.message.trim()}\n\n${form.name.trim()}\n${form.email.trim()}`,
+  });
+
   function onSubmit(e) {
     e.preventDefault();
     const next = Object.fromEntries(Object.keys(empty).map((k) => [k, check(k, form[k], t.errors)]));
     setErrors(next);
     const firstBad = Object.keys(next).find((k) => next[k]);
     if (firstBad) { document.getElementById(`c-${firstBad}`)?.focus(); return; }
-    const subject = `${t.subject[topic]} ${form.name.trim()}`;
-    const body = `${form.message.trim()}\n\n${form.name.trim()}\n${form.email.trim()}`;
+    const { subject, body } = compose();
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
+    setCopied("");
+  }
+
+  async function onCopy() {
+    const { subject, body } = compose();
+    try {
+      await navigator.clipboard.writeText(`${subject}\n\n${body}`);
+      setCopied(t.copied);
+    } catch {
+      setCopied(t.copyFailed);
+    }
   }
 
   const field = (name, props = {}) => {
@@ -87,8 +104,9 @@ export default function Contact() {
         {field("message")}
         <button className="btn" type="submit">{t.send}</button>
         <p className="form-status" role="status">
-          {sent && `${t.sent} ${profile.email}.`}
+          {sent && `${t.sent} ${profile.email}.`} {copied}
         </p>
+        {sent && <button className="btn btn-quiet" type="button" onClick={onCopy}>{t.copy}</button>}
       </form>
       </div>
     </>

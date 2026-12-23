@@ -633,6 +633,7 @@ main { min-height: 60vh; }
   .projects { grid-template-columns: 1fr 1fr; gap: 6pt 16pt; }
   .projects h4 a { color: var(--ink); min-height: 0; text-decoration: none; }
   .projects li, .entry, .stack-grid > div { break-inside: avoid; }
+  .resume section > .meta { break-after: avoid; }
   .entry h3 { font-size: 10pt !important; }
   .entry { gap: 0; }
   .entry ul { margin-top: 1pt; gap: 0; }

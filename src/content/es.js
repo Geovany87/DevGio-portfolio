@@ -29,7 +29,7 @@ const es = {
   },
 
   home: {
-    availability: "Aceptando clientes nuevos y abierto a empleo a tiempo completo",
+    availability: "Acepto clientes nuevos y estoy abierto a empleo a tiempo completo",
     title: "Páginas web que tu negocio maneja solo.",
     lead: "Sitios rápidos en español, inglés o los dos, con un panel opcional para cambiar precios, fotos y promociones tú mismo.",
     byline: "Desarrollador full stack en Filadelfia. Construyo sitios y apps con React y Next.js, en español e inglés. Experiencia en soporte técnico y CompTIA A+ obtenida en 2021.",
@@ -43,7 +43,7 @@ const es = {
 
     timeLabel: "Filadelfia",
     workTitle: "Trabajos seleccionados",
-    workLead: "Páginas funcionando hoy para salones en Puerto Rico y una repostería en Filadelfia, cada una con su propio panel.",
+    workLead: "Páginas que hoy funcionan para salones en Puerto Rico y una repostería en Filadelfia, cada una con su propio panel.",
     allWork: "Ver todos los trabajos",
     business: {
       title: "Para negocios",
@@ -70,9 +70,9 @@ const es = {
       ],
       plansTeaser: "Cuatro planes con alcance por escrito y precio fijo, desde una página inicial hasta citas y pagos en línea.",
       plansLink: "Ver planes y precios",
-      processTitle: "Cómo va un proyecto",
+      processTitle: "Así va un proyecto",
       process: [
-        { title: "Hablamos", text: "Una llamada o mensaje corto sobre tu negocio, tus clientes y lo que hoy no funciona." },
+        { title: "Hablamos", text: "Una llamada o un mensaje corto sobre tu negocio, tus clientes y lo que hoy no funciona." },
         { title: "Recibes un plan y un precio", text: "El alcance por escrito, un precio fijo y una fecha, antes de empezar." },
         { title: "Yo construyo, tú revisas", text: "Ves la página en tu celular mientras se hace y me dices qué cambiar." },
         { title: "Lanzamiento y entrega", text: "Tu dominio, tu contraseña del panel, un código QR para el mostrador y yo a un mensaje de distancia." },
@@ -84,7 +84,7 @@ const es = {
       title: "Contrátame",
       bio: [
         "Construyo y mantengo aplicaciones web que negocios reales usan a diario: tres sitios de clientes en línea, cada uno con panel para el dueño y app instalable, y un plugin de código abierto para Claude Code con 66 pruebas automáticas. Mi trabajo más reciente es para DevGio, mi propio estudio, con un flujo de ingeniería asistido por IA que yo dirijo.",
-        "Llegué al desarrollo por el soporte técnico. Reparé computadoras, preparé estaciones de trabajo y mantuve funcionando los sistemas de un fabricante de puertas y marcos en Filadelfia. Eso me enseñó a construir cosas que sigan funcionando después del lanzamiento.",
+        "También tengo experiencia práctica en soporte técnico. He reparado computadoras, preparado estaciones de trabajo y mantenido funcionando los sistemas de un fabricante de puertas y marcos en Filadelfia. Eso me enseñó el valor de las cosas que siguen funcionando.",
         "Me formé en la Universidad de Pensilvania (Penn LPS Coding Boot Camp, 2020) y obtuve CompTIA A+ en 2021. Trabajo en español e inglés.",
       ],
       facts: [
@@ -124,7 +124,7 @@ const es = {
       },
       {
         key: "comprehensive", name: "Completo", level: 9, for: "Citas, personal y pagos", pr: "$3,800", us: "$6,400",
-        includes: ["Todo lo del Recomendado, hasta 15 páginas", "Panel para varios usuarios, categorías y horarios", "Citas y pedidos más completos, con pagos en línea si los quieres", "Datos para búsquedas locales y 2 horas de adiestramiento"],
+        includes: ["Todo lo del Recomendado, hasta 15 páginas", "Panel para varios usuarios, categorías y horarios", "Citas y pedidos más completos, con pagos en línea si los quieres", "Datos estructurados para búsquedas locales y 2 horas de adiestramiento"],
       },
     ],
     care: "Plan de mantenimiento opcional después del lanzamiento: desde $45 al mes en Puerto Rico y $75 en Estados Unidos, para actualizaciones, copias de seguridad y cambios pequeños.",
@@ -152,7 +152,10 @@ const es = {
     email: "Correo electrónico",
     message: "Mensaje",
     send: "Abrir correo para enviar",
-    sent: "Tu aplicación de correo debe abrirse con el mensaje listo. Envíalo desde ahí para que me llegue. Si no se abre, escribe a",
+    sent: "Tu aplicación de correo debe abrirse con el mensaje listo. Envíalo desde ahí para que me llegue. Si no se abre, copia el mensaje y envíalo a",
+    copy: "Copiar mensaje",
+    copied: "Mensaje copiado.",
+    copyFailed: "No se pudo copiar el mensaje. Selecciona el texto de arriba y cópialo.",
     errors: {
       name: "Escribe tu nombre.",
       email: "Escribe tu correo electrónico.",
@@ -184,11 +187,11 @@ const es = {
     clientItems: [
         { name: "Maris Nails Studio", status: "En línea", text: "Sitio en Next.js, app instalable y panel del dueño para un salón de uñas en Toa Baja, Puerto Rico.", href: "https://www.marisnailstudio.com/" },
         { name: "Blooming Grace Studio", status: "En línea", text: "Sitio pensado primero para celular, con filtros de servicios, promociones por fecha y panel, para un estudio en Cabo Rojo, Puerto Rico.", href: "https://blooming-grace-site.vercel.app/" },
-        { name: "Blessed Bakes", status: "En línea", text: "Sitio y app bilingüe con animación en Three.js y formulario de pedidos por WhatsApp para una repostería en Filadelfia.", href: "https://blessed-bakes-site.vercel.app/" },
+        { name: "Blessed Bakes", status: "En línea", text: "Sitio y app bilingües con animación en Three.js y formulario de pedidos por WhatsApp para una repostería en Filadelfia.", href: "https://blessed-bakes-site.vercel.app/" },
         { name: "DevGio AgentKit", status: "Código abierto, versión 1.0.0, MIT", text: "Plugin para Claude Code con 26 agentes especialistas, controles de seguridad y 66 pruebas automáticas.", href: "https://github.com/Geovany87/devgio-agentkit" },
     ],
     studioItems: [
-        { name: "DevGio AgentKit Pro", status: "Prototipo, todavía sin venderse", text: "53 habilidades de agente para Claude Code y Codex y 24 herramientas locales de línea de comandos en Python, con pruebas unitarias." },
+        { name: "DevGio AgentKit Pro", status: "Prototipo, todavía no está a la venta", text: "53 habilidades de agente para Claude Code y Codex y 24 herramientas locales de línea de comandos en Python, con pruebas unitarias." },
         { name: "Aether Studio", status: "Vista previa privada, sin publicar", text: "Página única de vista previa de productos, sin React, que funciona sin conexión, revisada según WCAG 2.2 AA y probada con Playwright y axe en 10 temas de color. Su animación principal de 5 segundos se genera localmente con Python y FFmpeg." },
         { name: "Sistema de marca DevGio", status: "Borradores internos", text: "Logos vectoriales sobre una retícula de 12x12, originales de InDesign y Photoshop automatizados con scripts y PDF accesibles etiquetados." },
         { name: "Video promocional DevGio", status: "Interno, sin publicar", text: "Versiones de 30 y 15 segundos hechas en Remotion." },
@@ -239,7 +242,7 @@ const es = {
       client: "Repostería casera en Filadelfia",
       status: "En línea en Vercel, en español e inglés",
       summary: "Página bilingüe y app instalable. Los clientes ven fresas cubiertas de chocolate, cakesicles y cake pops con precios, y envían el pedido completo por WhatsApp o texto.",
-      goal: "Cambiar los mensajes de ida y vuelta por Instagram por un menú con precios y un formulario que le prepara al cliente el pedido completo, en español o en inglés.",
+      goal: "Reemplazar el ir y venir de mensajes en Instagram con un menú con precios y un formulario que le prepara al cliente el pedido completo, en español o en inglés.",
       built: [
         "Portada en Three.js con una fresa bañada en crema que se inclina hacia el cursor y gira al bajar, con GSAP ScrollTrigger",
         "Una animación 3D o de Paper.js para cada dulce del menú, que carga solo cerca de la pantalla y se pausa al salir",
@@ -260,8 +263,8 @@ const es = {
       goal: "Que un asistente de programación con IA trabaje como un estudio cuidadoso: planificar primero, construir en un git worktree aparte y demostrar que el trabajo pasa sus pruebas antes de darlo por terminado.",
       built: [
         "26 agentes, cada uno con una tarea específica, sus propios permisos y worktrees aislados para los que construyen, generados desde una sola fuente en Python",
-        "Una skill de enrutamiento con 13 referencias, cada dato verificado en fuentes primarias, fechado y con nivel de confianza",
-        "Hooks de seguridad en Node para Windows, macOS y Linux que bloquean cambios a archivos secretos, desvíos de TLS y borrados de raíz",
+        "Una habilidad de enrutamiento con 13 referencias, cada dato verificado en fuentes primarias, fechado y con nivel de confianza",
+        "Hooks de seguridad en Node para Windows, macOS y Linux que bloquean cambios a archivos secretos, desvíos de TLS y borrados del directorio raíz",
         "Activación automática al iniciar la sesión, para que los agentes correctos entren cuando pides crear, construir, diseñar o cotizar",
         "Un optimizador clásico que reduce suites de pruebas, un validador y 66 pruebas automáticas en Ubuntu y Windows",
       ],
@@ -278,7 +281,7 @@ const es = {
       built: [
         "El logo de DevGio en Three.js: se arma desde puntos dispersos, sigue tu cursor, se desarma al bajar y se detiene fuera de la pantalla o en pausa",
         "Cada ruta en español e inglés prerrenderizada a HTML estático, con enlaces hreflang para los buscadores",
-        "Formulario de contacto que se organiza por tema, con campos requeridos y revisión del correo",
+        "Formulario de contacto que se organiza por tema, con campos requeridos y revisión del formato del correo",
         "Lint, pruebas y compilación en cada push con GitHub Actions",
       ],
       liveLabel: "Volver a la página principal",
@@ -336,7 +339,7 @@ const es = {
     { area: "Pruebas y accesibilidad", items: ["Vitest y Testing Library", "Playwright y axe", "ESLint", "Accesibilidad (WCAG 2.2)", "SEO y Core Web Vitals"] },
     { area: "Diseño y contenido", items: ["Diseño de logos y SVG", "InDesign y Photoshop", "PDF accesibles etiquetados", "Remotion y FFmpeg"] },
     { area: "Flujo asistido por IA", items: ["Claude Code y Codex", "Habilidades y plugins de agentes", "Desarrollo con pruebas primero y revisión humana"] },
-    { area: "Soporte técnico", items: ["CompTIA A+ (2021)", "Problemas de Windows", "Reparación y mantenimiento de PC", "Instalación y diagnóstico de redes", "Preparación de estaciones de trabajo"] },
+    { area: "Soporte técnico", items: ["CompTIA A+ (2021)", "Solución de problemas de Windows", "Reparación y mantenimiento de PC", "Instalación y diagnóstico de redes", "Preparación de estaciones de trabajo"] },
   ],
 
   experience: [
@@ -354,7 +357,7 @@ const es = {
       place: "HMF Express, Filadelfia, PA",
       when: "dic. 2024 a jun. 2025",
       points: [
-        "Resolví problemas de sistemas, vigilé la red y mantuve el software",
+        "Resolví problemas de sistemas, monitoreé la red y di mantenimiento al software",
         "Reduje el tiempo perdido con estaciones de trabajo confiables y mantenimiento preventivo",
         "Fabriqué y reparé piezas de metal con soldadura MIG, siguiendo los planos técnicos de los ingenieros",
       ],
@@ -362,7 +365,7 @@ const es = {
   ],
 
   education: [
-    { title: "Certificado en Desarrollo Web Full-Stack", place: "Penn LPS Coding Boot Camp, Universidad de Pensilvania", year: "2020" },
+    { title: "Certificado en Desarrollo Web Full Stack", place: "Penn LPS Coding Boot Camp, Universidad de Pensilvania", year: "2020" },
     { title: "The Web Developer Bootcamp (curso en línea, 47 horas)", place: "Udemy, con Colt Steele", year: "2020" },
     { title: "Reparación y Mantenimiento de PC", place: "ICPR Junior College, Mayagüez, Puerto Rico", year: "2011" },
   ],

@@ -40,6 +40,17 @@ export default function Resume() {
       </PageHead>
 
       <div className="wrap page resume">
+        <section aria-labelledby="exp-title">
+          <h2 id="exp-title">{r.experience}</h2>
+          {t.experience.map((x) => (
+            <div className="entry" key={x.title}>
+              <h3>{x.title}</h3>
+              <p className="meta">{x.place}, {x.when}</p>
+              <ul>{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            </div>
+          ))}
+        </section>
+
         <section aria-labelledby="skills-title">
           <h2 id="skills-title">{r.skills}</h2>
           <div className="stack-grid">
@@ -59,17 +70,6 @@ export default function Resume() {
           <h3 className="sub-title">{r.studioGroup}</h3>
           <p className="meta">{r.aiNote}</p>
           <Projects items={r.studioItems} />
-        </section>
-
-        <section aria-labelledby="exp-title">
-          <h2 id="exp-title">{r.experience}</h2>
-          {t.experience.map((x) => (
-            <div className="entry" key={x.title}>
-              <h3>{x.title}</h3>
-              <p className="meta">{x.place}, {x.when}</p>
-              <ul>{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
-            </div>
-          ))}
         </section>
 
         <section aria-labelledby="edu-title">
