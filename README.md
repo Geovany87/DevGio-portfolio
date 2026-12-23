@@ -11,7 +11,7 @@
 
 The portfolio of Geovany Cardoza Vélez, full-stack developer, in English and Spanish. It is a React single-page application that is prerendered to static HTML, so every page is readable before any JavaScript runs. It is built on the portfolio brief from the **Penn LPS Coding Boot Camp** at the University of Pennsylvania (Full-Stack Web Development, 2020), and it is now a working site for two audiences:
 
-- **Business owners** see what I build (websites, web apps, online ordering, logos and brand identity, AI assistants and automation, and IT support), the plans and fixed prices, and the client sites I have made.
+- **Business owners** see what I build (websites, web apps, online ordering, logos and brand identity, and AI assistants and automation), the plans and fixed prices, and the client sites I have made.
 - **Employers** see my background, stack, credentials, open-source work and resume.
 
 - **Motivation:** show real, deployed work, each with its live site, its code and a recording of it in use.

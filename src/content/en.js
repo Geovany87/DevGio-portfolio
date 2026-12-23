@@ -32,13 +32,13 @@ const en = {
   home: {
     availability: "Taking on new clients and open to full-time roles",
     title: "Websites small businesses run themselves.",
-    lead: "Fast, bilingual sites with an owner panel for prices, photos and promotions. And when the office computers or Wi-Fi act up, I fix those too.",
+    lead: "Fast, bilingual sites with an owner panel for prices, photos and promotions.",
     byline: "Full-stack developer in Philadelphia building React and Next.js sites and apps, with CompTIA A+ IT support experience. English and Spanish.",
     photoAlt: "Geovany Cardoza Vélez",
     logoAlt: "The DevGio mark, a G drawn through nine points, assembled in 3D",
     doorsLabel: "Choose what brings you here",
     doors: {
-      business: { title: "I run a business", text: "Websites, apps, logos and IT support, plans and prices, and the sites I have built." },
+      business: { title: "I run a business", text: "Websites, apps and logos, plans and prices, and the sites I have built." },
       hiring: { title: "Hire me", text: "Skills, projects and resume: React, Next.js and Node.js." },
     },
 
@@ -48,7 +48,7 @@ const en = {
     allWork: "See all work",
     business: {
       title: "For businesses",
-      intro: "For salons, bakeries and other local businesses: a site that brings in bookings and orders, and an admin panel so you change prices, photos and promotions yourself. If the office computers or Wi-Fi act up, I fix those too.",
+      intro: "For salons, bakeries and other local businesses: a site that brings in bookings and orders, and an admin panel so you change prices, photos and promotions yourself.",
       servicesTitle: "What I make",
       serviceGroups: [
         {
@@ -68,10 +68,9 @@ const en = {
           ],
         },
         {
-          title: "Grow and support",
+          title: "Grow",
           items: [
             { title: "Search and Google presence", text: "Google Business Profile, Search Console, structured data and a fast site Google can read." },
-            { title: "IT support and networks", text: "PC setup and repair, Windows problems, Wi-Fi and networks, and preventive maintenance." },
           ],
         },
       ],
@@ -154,7 +153,7 @@ const en = {
     lead: "Tell me what your business does and what you need. I answer within one business day, in English or Spanish.",
     direct: "Or write to me directly at",
     topicLegend: "I'm writing about",
-    topics: { business: "A website or IT help for my business", job: "A job opening", other: "Something else" },
+    topics: { business: "A website or app for my business", job: "A job opening", other: "Something else" },
     name: "Name",
     email: "Email address",
     message: "Message",
@@ -171,7 +170,7 @@ const en = {
 
   cta: {
     title: "Build once. Run it yourself.",
-    text: "Have a project or a role in mind? Websites, apps, brands or IT. I answer within one business day, in English or Spanish.",
+    text: "Have a project or a role in mind? Websites, apps or brands. I answer within one business day, in English or Spanish.",
     button: "Start a conversation",
   },
 
@@ -377,7 +376,7 @@ const en = {
   pages: {
     "/": {
       title: "Geovany Cardoza Vélez | Full-stack developer in Philadelphia",
-      description: "Bilingual websites with an owner admin panel, plus IT support, for small businesses in Philadelphia and Puerto Rico. Open to full-time full-stack roles. CompTIA A+.",
+      description: "Bilingual websites with an owner admin panel for small businesses in Philadelphia and Puerto Rico. Open to full-time full-stack roles. CompTIA A+.",
     },
     "/portfolio": {
       title: "Work | Geovany Cardoza Vélez",

@@ -31,13 +31,13 @@ const es = {
   home: {
     availability: "Aceptando clientes nuevos y abierto a empleo a tiempo completo",
     title: "Páginas web que tu negocio maneja solo.",
-    lead: "Sitios rápidos y bilingües con un panel para cambiar precios, fotos y promociones tú mismo. Y si las computadoras o el Wi-Fi de la oficina fallan, también los arreglo.",
+    lead: "Sitios rápidos y bilingües con un panel para cambiar precios, fotos y promociones tú mismo.",
     byline: "Desarrollador full stack en Filadelfia. Construyo sitios y apps con React y Next.js, con experiencia en soporte CompTIA A+. Español e inglés.",
     photoAlt: "Geovany Cardoza Vélez",
     logoAlt: "La marca DevGio, una G trazada por nueve puntos, armada en 3D",
     doorsLabel: "Escoge qué te trae por aquí",
     doors: {
-      business: { title: "Tengo un negocio", text: "Páginas, apps, logos y soporte técnico, planes y precios, y los sitios que he hecho." },
+      business: { title: "Tengo un negocio", text: "Páginas, apps y logos, planes y precios, y los sitios que he hecho." },
       hiring: { title: "Contrátame", text: "Destrezas, proyectos y currículum: React, Next.js y Node.js." },
     },
 
@@ -47,7 +47,7 @@ const es = {
     allWork: "Ver todos los trabajos",
     business: {
       title: "Para negocios",
-      intro: "Para salones, reposterías y otros negocios locales: una página que te trae citas y pedidos, y un panel para cambiar precios, fotos y promociones tú mismo. Y si las computadoras o el Wi-Fi de la oficina fallan, también los arreglo.",
+      intro: "Para salones, reposterías y otros negocios locales: una página que te trae citas y pedidos, y un panel para cambiar precios, fotos y promociones tú mismo.",
       servicesTitle: "Lo que hago",
       serviceGroups: [
         {
@@ -67,10 +67,9 @@ const es = {
           ],
         },
         {
-          title: "Crecer y mantener",
+          title: "Crecer",
           items: [
             { title: "Búsqueda y presencia en Google", text: "Perfil de Negocio en Google, Search Console, datos estructurados y un sitio rápido que Google entiende." },
-            { title: "Soporte técnico y redes", text: "Instalación y reparación de PC, problemas de Windows, Wi-Fi y redes, y mantenimiento preventivo." },
           ],
         },
       ],
@@ -153,7 +152,7 @@ const es = {
     lead: "Cuéntame a qué se dedica tu negocio y qué necesitas. Contesto en un día laborable o menos, en español o en inglés.",
     direct: "O escríbeme directamente a",
     topicLegend: "Te escribo por",
-    topics: { business: "Una página web o soporte técnico para mi negocio", job: "Una oferta de empleo", other: "Otra cosa" },
+    topics: { business: "Una página web o app para mi negocio", job: "Una oferta de empleo", other: "Otra cosa" },
     name: "Nombre",
     email: "Correo electrónico",
     message: "Mensaje",
@@ -170,7 +169,7 @@ const es = {
 
   cta: {
     title: "Se hace una vez. Lo manejas tú.",
-    text: "¿Tienes un proyecto o un puesto en mente? Páginas, apps, marcas o soporte técnico. Contesto en un día laborable o menos, en español o en inglés.",
+    text: "¿Tienes un proyecto o un puesto en mente? Páginas, apps o marcas. Contesto en un día laborable o menos, en español o en inglés.",
     button: "Empecemos a hablar",
   },
 
@@ -375,7 +374,7 @@ const es = {
   pages: {
     "/": {
       title: "Geovany Cardoza Vélez | Desarrollador full stack en Filadelfia",
-      description: "Páginas web bilingües con panel para el dueño, y soporte técnico, para pequeños negocios en Filadelfia y Puerto Rico. Abierto a empleo full stack. CompTIA A+.",
+      description: "Páginas web bilingües con panel para el dueño, para pequeños negocios en Filadelfia y Puerto Rico. Abierto a empleo full stack. CompTIA A+.",
     },
     "/portfolio": {
       title: "Trabajos | Geovany Cardoza Vélez",
