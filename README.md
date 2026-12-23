@@ -1,4 +1,4 @@
-# Geovany Cardoza: Developer Portfolio
+# Geovany Cardoza Vélez: Developer Portfolio
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
@@ -9,7 +9,7 @@
 
 ## Description
 
-The portfolio of Geovany Cardoza, full-stack developer, in English and Spanish. It is a React single-page application that is prerendered to static HTML, so every page is readable before any JavaScript runs. It is built on the portfolio brief from the **Penn LPS Coding Boot Camp** at the University of Pennsylvania (Full-Stack Web Development, 2020), and it is now a working site for two audiences:
+The portfolio of Geovany Cardoza Vélez, full-stack developer, in English and Spanish. It is a React single-page application that is prerendered to static HTML, so every page is readable before any JavaScript runs. It is built on the portfolio brief from the **Penn LPS Coding Boot Camp** at the University of Pennsylvania (Full-Stack Web Development, 2020), and it is now a working site for two audiences:
 
 - **Business owners** see what I build (websites, web apps, online ordering, logos and brand identity, AI assistants and automation, and IT support), the plans and fixed prices, and the client sites I have made.
 - **Employers** see my background, stack, credentials, open-source work and resume.
@@ -222,7 +222,7 @@ Colors: ink `#0E1B3D`, accent `#3048E0` (`#6F86FF` on dark), paper `#F3F4F1`. Th
 
 ## License
 
-© 2026 Geovany Cardoza. All rights reserved. The code is shared for review; please ask before reusing the design or content.
+© 2026 Geovany Cardoza Vélez. All rights reserved. The code is shared for review; please ask before reusing the design or content.
 
 ## Questions
 

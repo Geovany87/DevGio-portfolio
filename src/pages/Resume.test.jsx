@@ -13,7 +13,7 @@ const renderResume = (lang = "en") =>
 describe("Resume page", () => {
   it("opens with the name, a one-line summary and contact links, and no phone number", () => {
     const { container } = renderResume();
-    expect(screen.getByRole("heading", { level: 1, name: "Geovany Cardoza" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Geovany Cardoza Vélez" })).toBeInTheDocument();
     expect(screen.getByText(/^Full-stack and front-end developer/)).toBeInTheDocument();
     const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
     expect(hrefs).toContain("mailto:devgio2026@gmail.com");

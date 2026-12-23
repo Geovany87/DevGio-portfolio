@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Portfolio of Geovany Cardoza, full stack developer. React single-page app built on the Penn LPS Coding Boot Camp portfolio brief.",
+  "description": "Portfolio of Geovany Cardoza Vélez, full stack developer. React single-page app built on the Penn LPS Coding Boot Camp portfolio brief.",
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",

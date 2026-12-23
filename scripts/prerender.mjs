@@ -42,7 +42,7 @@ function head(p, { index = true } = {}) {
       `<link rel="canonical" href="${url}" />`,
       ...alternates(base),
       `<meta property="og:type" content="${base === "/" ? "profile" : "website"}" />`,
-      `<meta property="og:site_name" content="Geovany Cardoza" />`,
+      `<meta property="og:site_name" content="Geovany Cardoza Vélez" />`,
       `<meta property="og:locale" content="${lang === "es" ? "es_PR" : "en_US"}" />`,
       `<meta property="og:locale:alternate" content="${lang === "es" ? "en_US" : "es_PR"}" />`,
       `<meta property="og:url" content="${url}" />`,

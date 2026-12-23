@@ -2,7 +2,7 @@
 // The words for each language live in src/content/en.js and src/content/es.js, keyed by the slugs and keys below.
 
 export const profile = {
-  name: "Geovany Cardoza",
+  name: "Geovany Cardoza Vélez",
   city: "Philadelphia, Pennsylvania",
   email: "devgio2026@gmail.com",
   github: "https://github.com/Geovany87",

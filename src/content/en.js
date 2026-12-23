@@ -34,7 +34,7 @@ const en = {
     title: "Websites small businesses run themselves.",
     lead: "Fast, bilingual sites with an owner panel for prices, photos and promotions. And when the office computers or Wi-Fi act up, I fix those too.",
     byline: "Full-stack developer in Philadelphia building React and Next.js sites and apps, with CompTIA A+ IT support experience. English and Spanish.",
-    photoAlt: "Geovany Cardoza",
+    photoAlt: "Geovany Cardoza Vélez",
     logoAlt: "The DevGio mark, a G drawn through nine points, assembled in 3D",
     doorsLabel: "Choose what brings you here",
     doors: {
@@ -376,29 +376,29 @@ const en = {
   // Title and description for each route: browser tab, search results and link previews.
   pages: {
     "/": {
-      title: "Geovany Cardoza | DevGio, full-stack developer in Philadelphia",
+      title: "Geovany Cardoza Vélez | Full-stack developer in Philadelphia",
       description: "Bilingual websites with an owner admin panel, plus IT support, for small businesses in Philadelphia and Puerto Rico. Open to full-time full-stack roles. CompTIA A+.",
     },
     "/portfolio": {
-      title: "Work | Geovany Cardoza",
-      description: "Live client work by Geovany Cardoza: Maris Nails Studio, Blooming Grace Studio and Blessed Bakes, plus DevGio AgentKit. Each links to the site and its code.",
+      title: "Work | Geovany Cardoza Vélez",
+      description: "Live client work by Geovany Cardoza Vélez: Maris Nails Studio, Blooming Grace Studio and Blessed Bakes, plus DevGio AgentKit. Each links to the site and its code.",
     },
     "/plans": {
-      title: "Plans and prices | Geovany Cardoza",
+      title: "Plans and prices | Geovany Cardoza Vélez",
       description: "Website plans for small businesses, from a $300 starter page to bookings and payments, with Puerto Rico and US mainland prices and an optional care plan.",
     },
     "/contact": {
-      title: "Contact | Geovany Cardoza",
-      description: "Tell Geovany Cardoza about your business, your project or your open role. He answers within one business day, in English or Spanish.",
+      title: "Contact | Geovany Cardoza Vélez",
+      description: "Tell Geovany Cardoza Vélez about your business, your project or your open role. He answers within one business day, in English or Spanish.",
     },
     "/resume": {
-      title: "Resume | Geovany Cardoza",
-      description: "Resume of Geovany Cardoza, full-stack and front-end developer in Philadelphia: React, Next.js, Node.js, projects, CompTIA A+. Download the PDF.",
+      title: "Resume | Geovany Cardoza Vélez",
+      description: "Resume of Geovany Cardoza Vélez, full-stack and front-end developer in Philadelphia: React, Next.js, Node.js, projects, CompTIA A+. Download the PDF.",
     },
   },
-  caseStudyTitle: (title) => `${title}, case study | Geovany Cardoza`,
-  notFoundPage: { title: "Page not found | Geovany Cardoza", description: "This page does not exist." },
-  ogAlt: "DevGio: websites small businesses run themselves. Geovany Cardoza, full-stack developer and IT support in Philadelphia",
+  caseStudyTitle: (title) => `${title}, case study | Geovany Cardoza Vélez`,
+  notFoundPage: { title: "Page not found | Geovany Cardoza Vélez", description: "This page does not exist." },
+  ogAlt: "DevGio: websites small businesses run themselves. Geovany Cardoza Vélez, full-stack developer and IT support in Philadelphia",
 };
 
 export default en;

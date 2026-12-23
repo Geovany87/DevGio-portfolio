@@ -16,5 +16,5 @@ The fonts may be used, self-hosted and bundled with the site; they may not be so
 MIT works keep their copyright notice and licence text with copies of the software.
 
 Everything else in this repository (code, words, the DevGio mark, the photos and the project screenshots)
-belongs to Geovany Cardoza. See `docs/brand/licensing-check.md` for the open items (trademark search for
+belongs to Geovany Cardoza Vélez. See `docs/brand/licensing-check.md` for the open items (trademark search for
 "DevGio", the origin of the brand graphics, portfolio-use permission from clients).

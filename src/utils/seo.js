@@ -45,7 +45,7 @@ export function structuredData(path, lang = "en") {
     "@id": `${SITE_URL}/#website`,
     url: `${SITE_URL}/`,
     name: profile.name,
-    alternateName: ["Geovany Cardoza Portfolio", "Geovany Cardoza, full-stack developer"],
+    alternateName: ["Geovany Cardoza", "Geovany Cardoza Portfolio", "Geovany Cardoza, full-stack developer"],
     inLanguage: ["en", "es"],
     publisher: { "@id": `${SITE_URL}/#person` },
   };
