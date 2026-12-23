@@ -19,8 +19,8 @@ function Projects({ items }) {
   );
 }
 
-// The resume: what a recruiter reads on screen, and the same page printed to the downloadable PDF
-// (scripts/resume-pdf.mjs).
+// The resume a recruiter reads on screen. The downloadable PDF is a separate one-page file, made for
+// applicant tracking software and kept in public/.
 export default function Resume() {
   const lang = useLang();
   const t = useT();
@@ -28,6 +28,7 @@ export default function Resume() {
   return (
     <div className="resume-doc">
       <PageHead title={profile.name} lead={r.summary} className="resume-head">
+        <p className="actions screen-only"><a className="btn btn-light" href={r.file} download><DownloadIcon /> {t.ui.downloadPdf}</a></p>
         <ul className="contact-list" aria-label={r.contactLabel}>
           <li>{r.location}</li>
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
@@ -36,7 +37,6 @@ export default function Resume() {
           <li><a href={profile.linkedin}>{bare(profile.linkedin)}</a></li>
           <li><a href={profile.facebook}>{bare(profile.facebook)}</a></li>
         </ul>
-        <p className="actions screen-only"><a className="btn btn-light" href={r.file} download><DownloadIcon /> {t.ui.downloadPdf}</a></p>
       </PageHead>
 
       <div className="wrap page resume">
@@ -49,6 +49,16 @@ export default function Resume() {
               <ul>{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
             </div>
           ))}
+          <p className="meta">{r.fullHistory}</p>
+        </section>
+
+        <section aria-labelledby="proj-title">
+          <h2 id="proj-title">{r.projects}</h2>
+          <h3 className="sub-title">{r.clientGroup}</h3>
+          <Projects items={r.clientItems} />
+          <h3 className="sub-title">{r.studioGroup}</h3>
+          <p className="meta">{r.aiNote}</p>
+          <Projects items={r.studioItems} />
         </section>
 
         <section aria-labelledby="skills-title">
@@ -61,15 +71,6 @@ export default function Resume() {
               </div>
             ))}
           </div>
-        </section>
-
-        <section aria-labelledby="proj-title">
-          <h2 id="proj-title">{r.projects}</h2>
-          <h3 className="sub-title">{r.clientGroup}</h3>
-          <Projects items={r.clientItems} />
-          <h3 className="sub-title">{r.studioGroup}</h3>
-          <p className="meta">{r.aiNote}</p>
-          <Projects items={r.studioItems} />
         </section>
 
         <section aria-labelledby="edu-title">

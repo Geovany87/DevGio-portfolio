@@ -31,10 +31,11 @@ const en = {
   },
 
   home: {
-    availability: "Taking on new clients and open to full-time roles",
+    availability: "Open to developer roles, Philadelphia or remote",
     title: "Websites small businesses run themselves.",
     lead: "Fast sites in English, Spanish or both, with an optional owner panel for prices, photos and promotions.",
     byline: "Full-stack developer in Philadelphia building React and Next.js sites and apps, in English and Spanish. IT support background, CompTIA A+ Core 1 exam passed.",
+    bylineShort: "React, Next.js and Node.js developer in Philadelphia. IT support, bilingual.",
     photoAlt: "Geovany Cardoza Vélez",
     logoAlt: "The DevGio mark, a G drawn through nine points, assembled in 3D",
     doorsLabel: "Choose what brings you here",
@@ -189,7 +190,8 @@ const en = {
     projects: "Selected projects",
     clientGroup: "Client work and open source",
     studioGroup: "DevGio, my sole proprietorship in Philadelphia",
-    experience: "Experience",
+    experience: "Relevant experience",
+    fullHistory: "The PDF lists every job since 2015.",
     education: "Education",
     certifications: "Exams",
     clientItems: [
@@ -201,8 +203,6 @@ const en = {
     studioItems: [
         { name: "DevGio AgentKit Pro", status: "Prototype, not yet sold", text: "53 agent skills for Claude Code and Codex and 24 local Python command-line tools, with a unit test suite." },
         { name: "Aether Studio", status: "Private preview, not deployed", text: "Single-page product preview without React that works offline, checked against WCAG 2.2 AA and tested with Playwright and axe across 10 color themes. Its 5-second hero animation is rendered locally with Python and FFmpeg." },
-        { name: "DevGio brand system", status: "Internal drafts", text: "Vector logo marks on a 12x12 construction grid, script-automated InDesign and Photoshop masters, and tagged accessible PDFs." },
-        { name: "DevGio promo video", status: "Internal, not published", text: "30-second and 15-second cuts built in Remotion." },
     ],
     aiNote: "The DevGio projects were built with AI coding agents (Claude Code and Codex) under my direction, as part of an AI-assisted engineering workflow.",
   },
@@ -365,8 +365,9 @@ const en = {
       place: "HMF Express, Philadelphia, PA",
       when: "Dec 2024 to Jun 2025",
       points: [
-        "Troubleshot systems, monitored the network and maintained software",
-        "Cut downtime with reliable workstation setups and preventive maintenance",
+        "Set up shop-floor computers, maintained systems, and troubleshot hardware and networks to reduce downtime",
+        "Audited the network server cabinet and wrote a practical modernization plan",
+        "Turned daily tracking problems into a JavaScript kiosk prototype with badge login, barcode and QR part tracking, and station routing",
         "Fabricated and repaired metal parts with MIG welding, working from engineers' technical drawings",
       ],
     },

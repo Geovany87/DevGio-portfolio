@@ -23,10 +23,10 @@ describe("Resume page", () => {
     expect(hrefs.some((h) => h.startsWith("tel:"))).toBe(false);
   });
 
-  it("shows experience first, then skills and projects", () => {
+  it("shows experience first, then projects and skills", () => {
     renderResume();
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent))
-      .toEqual(["Experience", "Skills", "Selected projects", "Education", "Exams"]);
+      .toEqual(["Relevant experience", "Selected projects", "Skills", "Education", "Exams"]);
   });
 
   it("groups the skills", () => {
@@ -39,7 +39,7 @@ describe("Resume page", () => {
   it("lists selected projects with an honest status and says how they were built", () => {
     renderResume();
     const projects = screen.getByRole("region", { name: "Selected projects" });
-    for (const name of ["Maris Nails Studio", "Blooming Grace Studio", "Blessed Bakes", "DevGio AgentKit", "DevGio AgentKit Pro", "Aether Studio", "DevGio brand system", "DevGio promo video"]) {
+    for (const name of ["Maris Nails Studio", "Blooming Grace Studio", "Blessed Bakes", "DevGio AgentKit", "DevGio AgentKit Pro", "Aether Studio"]) {
       expect(within(projects).getByRole("heading", { level: 4, name })).toBeInTheDocument();
     }
     expect(within(projects).getByText("Prototype, not yet sold")).toBeInTheDocument();

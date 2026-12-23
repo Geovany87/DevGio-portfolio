@@ -26,7 +26,7 @@ export const projects = [
     live: "https://www.marisnailstudio.com/",
     image: "/images/maris-poster",
     media: [
-      { key: "admin", src: "/videos/maris-walkthrough.mp4", ratio: "2 / 1", poster: "/images/maris-poster-1280.webp", shape: "wide" },
+      { key: "admin", src: "/videos/maris-walkthrough.mp4", ratio: "2 / 1", poster: "/images/maris-admin-1280.webp", shape: "wide" },
       { key: "phone", src: "/videos/maris-scroll.mp4", poster: "/images/maris-mobile.webp", shape: "tall" },
     ],
   },

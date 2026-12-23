@@ -47,7 +47,7 @@ export default function Home() {
     <>
       <section className="band hero" ref={stage} aria-labelledby="hero-title">
         <div className="hero-scene">
-          <img className="hero-logo-3d" src="/brand/devgio-3d-hero.png" alt="" aria-hidden="true" width="1920" height="1080" />
+          <img className="hero-logo-3d" src="/brand/devgio-3d-hero-960.webp" srcSet="/brand/devgio-3d-hero-960.webp 960w, /brand/devgio-3d-hero-1920.webp 1920w" sizes="(min-width: 900px) 56vw, 100vw" alt="" aria-hidden="true" width="1920" height="1080" />
           <LogoScene label={h.logoAlt} stage={stage} paused={paused} />
         </div>
         <div className="wrap hero-inner">
@@ -55,19 +55,19 @@ export default function Home() {
             <p className="availability"><span className="dot" aria-hidden="true" /> {h.availability}</p>
             <div className="who">
               <img className="who-photo" src={profile.photo480} alt="" width="480" height="480" fetchPriority="high" />
-              <p><strong>{profile.name}</strong> <span>{h.byline}</span></p>
+              <p><strong>{profile.name}</strong> <span className="who-full">{h.byline}</span><span className="who-short">{h.bylineShort}</span></p>
             </div>
           </div>
           <RevealTitle id="hero-title" text={h.title} />
           <p className="lead">{h.lead}</p>
           <nav className="doors" aria-label={h.doorsLabel}>
-            <a className="door" href="#for-business">
-              <span className="door-title">{h.doors.business.title}</span>
-              <span className="door-text">{h.doors.business.text}</span>
-            </a>
             <a className="door" href="#for-employers">
               <span className="door-title">{h.doors.hiring.title}</span>
               <span className="door-text">{h.doors.hiring.text}</span>
+            </a>
+            <a className="door" href="#for-business">
+              <span className="door-title">{h.doors.business.title}</span>
+              <span className="door-text">{h.doors.business.text}</span>
             </a>
           </nav>
           <div className="hero-foot">
@@ -148,6 +148,11 @@ export default function Home() {
       <section id="for-employers" className="section wrap" aria-labelledby="hiring-title">
         <header className="section-head">
           <h2 id="hiring-title">{h.hiring.title}</h2>
+          <p className="actions">
+            <LLink className="btn" to="/resume">{t.ui.viewResume}</LLink>
+            <a className="btn btn-quiet" href={t.resume.file} download><DownloadIcon /> {t.ui.download}</a>
+            <LLink className="btn btn-quiet" to="/contact?topic=job">{h.hiring.cta}</LLink>
+          </p>
         </header>
 
         <div className="bio">
@@ -191,10 +196,8 @@ export default function Home() {
         </ol>
 
         <p className="actions">
-          <LLink className="btn" to="/resume">{t.ui.viewResume}</LLink>
-          <a className="btn btn-quiet" href={t.resume.file} download><DownloadIcon /> {t.ui.download}</a>
           <a className="btn btn-quiet" href={profile.github} target="_blank" rel="noopener noreferrer"><GitHubIcon /> GitHub<span className="sr-only"> ({t.ui.newTab})</span></a>
-          <LLink className="btn btn-quiet" to="/contact?topic=job">{h.hiring.cta}</LLink>
+          <LLink className="btn" to="/contact?topic=job">{h.hiring.cta}</LLink>
         </p>
       </section>
     </>

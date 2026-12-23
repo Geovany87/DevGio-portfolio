@@ -30,10 +30,11 @@ const es = {
   },
 
   home: {
-    availability: "Acepto clientes nuevos y estoy abierto a empleo a tiempo completo",
+    availability: "Abierto a empleo, Filadelfia o remoto",
     title: "Páginas web que tu negocio maneja solo.",
     lead: "Sitios rápidos en español, inglés o los dos, con un panel opcional para cambiar precios, fotos y promociones tú mismo.",
     byline: "Desarrollador full stack en Filadelfia. Construyo sitios y apps con React y Next.js, en español e inglés. Experiencia en soporte técnico y examen CompTIA A+ Core 1 aprobado.",
+    bylineShort: "Desarrollador React, Next.js y Node.js en Filadelfia. Soporte técnico, bilingüe.",
     photoAlt: "Geovany Cardoza Vélez",
     logoAlt: "La marca DevGio, una G trazada por nueve puntos, armada en 3D",
     doorsLabel: "Escoge qué te trae por aquí",
@@ -188,7 +189,8 @@ const es = {
     projects: "Proyectos seleccionados",
     clientGroup: "Trabajo para clientes y código abierto",
     studioGroup: "DevGio, mi negocio unipersonal en Filadelfia",
-    experience: "Experiencia",
+    experience: "Experiencia relevante",
+    fullHistory: "El PDF incluye cada empleo desde 2015.",
     education: "Educación",
     certifications: "Exámenes",
     clientItems: [
@@ -200,8 +202,6 @@ const es = {
     studioItems: [
         { name: "DevGio AgentKit Pro", status: "Prototipo, todavía no está a la venta", text: "53 habilidades de agente para Claude Code y Codex y 24 herramientas locales de línea de comandos en Python, con pruebas unitarias." },
         { name: "Aether Studio", status: "Vista previa privada, sin publicar", text: "Página única de vista previa de productos, sin React, que funciona sin conexión, revisada según WCAG 2.2 AA y probada con Playwright y axe en 10 temas de color. Su animación principal de 5 segundos se genera localmente con Python y FFmpeg." },
-        { name: "Sistema de marca DevGio", status: "Borradores internos", text: "Logos vectoriales sobre una retícula de 12x12, originales de InDesign y Photoshop automatizados con scripts y PDF accesibles etiquetados." },
-        { name: "Video promocional DevGio", status: "Interno, sin publicar", text: "Versiones de 30 y 15 segundos hechas en Remotion." },
     ],
     aiNote: "Los proyectos de DevGio se construyeron con agentes de IA para programar (Claude Code y Codex) bajo mi dirección, un flujo de ingeniería asistido por IA.",
   },
@@ -364,8 +364,9 @@ const es = {
       place: "HMF Express, Filadelfia, PA",
       when: "dic. 2024 a jun. 2025",
       points: [
-        "Resolví problemas de sistemas, monitoreé la red y di mantenimiento al software",
-        "Reduje el tiempo perdido con estaciones de trabajo confiables y mantenimiento preventivo",
+        "Instalé computadoras de taller, di mantenimiento a los sistemas y resolví fallas de hardware y red para reducir el tiempo perdido",
+        "Revisé el gabinete de servidores y red y escribí un plan práctico de modernización",
+        "Convertí problemas diarios de seguimiento en un prototipo de quiosco en JavaScript, con acceso por credencial, seguimiento de piezas por código de barras y QR, y rutas por estación",
         "Fabriqué y reparé piezas de metal con soldadura MIG, siguiendo los planos técnicos de los ingenieros",
       ],
     },
