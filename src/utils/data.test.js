@@ -14,7 +14,7 @@ const exists = (url) => fs.existsSync(path.join(pub, url));
 // Guards against broken images, videos and links when a project is added or edited.
 describe("project data", () => {
   it.each(projects.map((p) => [p.slug, p]))("%s has every file and link it needs", (_, p) => {
-    expect(p.repo).toMatch(/^https:\/\/github\.com\/Geovany87\//);
+    if (p.repo) expect(p.repo).toMatch(/^https:\/\/github\.com\/Geovany87\//);
     expect(p.live === "/" || p.live.startsWith("https://")).toBe(true);
     expect(exists(`${p.image}-720.webp`)).toBe(true);
     expect(exists(`${p.image}-1280.webp`)).toBe(true);
@@ -110,5 +110,24 @@ describe("featured client work", () => {
       expect(text).toContain("HMF Express, ");
       expect(text).not.toContain("Eliason");
     }
+  });
+});
+
+describe("what a recruiter can open", () => {
+  it("links to code only when the repository is public", () => {
+    // The three client repositories are private, so a link to them is a 404 for visitors.
+    for (const p of projects.filter((x) => x.forClient)) expect(p.repo).toBeUndefined();
+    for (const p of projects.filter((x) => x.openSource)) expect(p.repo).toMatch(/^https:\/\/github\.com\//);
+  });
+
+  it("says remote work is welcome, in both languages", () => {
+    expect(en.resume.location).toMatch(/remote/i);
+    expect(es.resume.location).toMatch(/remoto/i);
+  });
+
+  it("sends basic security headers", () => {
+    const { headers } = JSON.parse(fs.readFileSync(path.join(pub, "../vercel.json"), "utf8"));
+    const keys = headers[0].headers.map((h) => h.key);
+    expect(keys).toEqual(expect.arrayContaining(["X-Content-Type-Options", "Referrer-Policy", "Content-Security-Policy"]));
   });
 });

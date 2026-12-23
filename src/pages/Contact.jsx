@@ -103,7 +103,7 @@ export default function Contact({ direct = __CONTACT_DIRECT__ }) {
 
   return (
     <>
-      <PageHead title={t.title} lead={t.lead}>
+      <PageHead title={t.title} lead={topic === "job" ? t.leadJob : t.lead}>
         <p className="direct">{t.direct} <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
       </PageHead>
       <div className="wrap page contact">

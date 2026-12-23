@@ -19,6 +19,7 @@ const en = {
     viewResume: "View resume",
     downloadPdf: "Download resume (PDF)",
     seeCode: "See the code on GitHub",
+    codePrivate: "The code is private because it belongs to a client project. I can walk you through it on a call.",
     visitLive: "Visit the live site",
     readCase: "Read the case study",
     backToWork: "All work",
@@ -89,11 +90,11 @@ const en = {
         "I started teaching myself to code in 2017 with books, courses, video tutorials and official documentation. I then completed the Penn LPS Coding Boot Camp at the University of Pennsylvania in 2020 and passed the CompTIA A+ Core 1 exam. I work in English and Spanish.",
       ],
       facts: [
-        ["Based in", "Philadelphia, PA"],
+        ["Based in", "Philadelphia, PA. Open to remote work"],
         ["Trained at", "Penn LPS Coding Boot Camp, 2020"],
         ["Passed", "CompTIA A+ Core 1 exam"],
         ["Works in", "English and Spanish"],
-        ["Looking for", "A full-time full-stack or front-end role"],
+        ["Looking for", "A full-time full-stack or front-end role, in Philadelphia or remote"],
       ],
       stackTitle: "What I work with",
       credentialsTitle: "Credentials",
@@ -134,7 +135,7 @@ const en = {
 
   work: {
     title: "Work",
-    lead: "Sites for real clients, live on the web, plus open-source tooling. Each case study has the live site, the code and recordings of it in use.",
+    lead: "Sites for real clients, live on the web, plus open-source tooling. Each case study has the live site and recordings of it in use. The open-source work links to its code.",
     clientWork: "Client work",
     otherWork: "Open source and this site",
     goal: "The goal",
@@ -146,6 +147,7 @@ const en = {
   contact: {
     title: "Contact",
     lead: "Tell me what your business does and what you need. I answer within one business day, in English or Spanish.",
+    leadJob: "Tell me about the role and your team. I am open to full-time work in Philadelphia or remote, and I answer within one business day.",
     direct: "Or write to me directly at",
     topicLegend: "I'm writing about",
     topics: { business: "A website or app for my business", job: "A job opening", other: "Something else" },
@@ -181,7 +183,7 @@ const en = {
     title: "Resume",
     summary: "Full-stack and front-end developer who builds React, Next.js and Node.js sites and apps, in English and Spanish, with an IT support background. Passed the CompTIA A+ Core 1 exam.",
     file: "/Geovany-Cardoza-Resume.pdf",
-    location: "Philadelphia, PA",
+    location: "Philadelphia, PA, or remote",
     contactLabel: "Contact",
     skills: "Skills",
     projects: "Selected projects",
@@ -384,7 +386,7 @@ const en = {
     },
     "/portfolio": {
       title: "Work | Geovany Cardoza Vélez",
-      description: "Live client work by Geovany Cardoza Vélez: Maris Nails Studio, Blooming Grace Studio and Blessed Bakes, plus DevGio AgentKit. Each links to the site and its code.",
+      description: "Live client work by Geovany Cardoza Vélez: Maris Nails Studio, Blooming Grace Studio and Blessed Bakes, plus the open-source DevGio AgentKit. Each links to the live work.",
     },
     "/plans": {
       title: "Plans and prices | Geovany Cardoza Vélez",

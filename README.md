@@ -14,7 +14,7 @@ The portfolio of Geovany Cardoza Vélez, full-stack developer, in English and Sp
 - **Business owners** see what I build (websites, web apps, online ordering, logos and brand identity, and AI assistants and automation), the plans and fixed prices, and the client sites I have made.
 - **Employers** see my background, stack, credentials, open-source work and resume.
 
-- **Motivation:** show real, deployed work, each with its live site, its code and a recording of it in use.
+- **Motivation:** show real, deployed work, each with its live site and a recording of it in use, plus the code when the repository is public.
 - **Why I built it:** to rebuild the course's React portfolio with what I have learned since, and to run it the way I run client work: plan, build, test, document, deliver.
 - **Problem it solves:** in one place, a visitor can see who I am, what I have built, what it costs, how to contact me and my resume.
 - **Current version (v5, the DevGio blueprint):** a grid-based identity. The logo is a G drawn through points on a 3 x 3 grid, and the site uses dark ink bands, a 3D mark built with Three.js in the hero, and one accent colour for the current section.
@@ -63,7 +63,7 @@ SO THAT I can assess whether they're a good candidate for an open position
 | Clicking a title loads that section without a page reload | React Router routes in `routes.jsx` |
 | About Me is the default section on first load | the index route `/` |
 | About Me has a recent photo and a short bio | `pages/Home.jsx` (the photo beside my name in the hero, and the "For employers" bio) |
-| Portfolio shows titled images of applications, linking to the deployed app and its GitHub repo | `pages/Work.jsx` and `components/ProjectCard.jsx`; each project has a case study (`pages/CaseStudy.jsx`) with the live site and GitHub links |
+| Portfolio shows titled images of applications, linking to the deployed app and its GitHub repo | `pages/Work.jsx` and `components/ProjectCard.jsx`; each project has a case study (`pages/CaseStudy.jsx`) with the live site, and a GitHub link when the repository is public |
 | Contact has name, email and message, with required-field and email-format validation | `pages/Contact.jsx` and `utils/helpers.js` |
 | Resume has a link to download the resume and a list of proficiencies | `pages/Resume.jsx` and `public/Geovany-Cardoza-Resume.pdf` |
 | The footer has GitHub, LinkedIn and a third profile | `components/Footer.jsx` (GitHub, LinkedIn and email) |

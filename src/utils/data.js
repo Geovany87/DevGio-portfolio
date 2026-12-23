@@ -24,7 +24,6 @@ export const projects = [
     forClient: true,
     stack: ["Next.js 16", "React 19", "Vercel Blob", "PWA", "CSS Grid"],
     live: "https://www.marisnailstudio.com/",
-    repo: "https://github.com/Geovany87/marisstudio",
     image: "/images/maris-poster",
     media: [
       { key: "admin", src: "/videos/maris-walkthrough.mp4", ratio: "2 / 1", poster: "/images/maris-poster-1280.webp", shape: "wide" },
@@ -36,7 +35,6 @@ export const projects = [
     forClient: true,
     stack: ["Next.js 16", "React 19", "Vercel Blob", "JSON-LD", "PWA"],
     live: "https://blooming-grace-site.vercel.app/",
-    repo: "https://github.com/Geovany87/blooming-grace-site",
     image: "/images/blooming-desktop",
     media: [
       { key: "phone", src: "/videos/blooming-scroll.mp4", poster: "/images/blooming-mobile.webp", shape: "tall" },
@@ -47,7 +45,6 @@ export const projects = [
     forClient: true,
     stack: ["Next.js 16", "React 19", "Three.js", "GSAP", "Paper.js", "Vercel Blob", "PWA"],
     live: "https://blessed-bakes-site.vercel.app/",
-    repo: "https://github.com/Geovany87/blessed-bakes-site",
     image: "/images/blessed-desktop",
     media: [
       { key: "laptop", src: "/videos/blessed-walkthrough.mp4", ratio: "16 / 10", poster: "/images/blessed-desktop-1280.webp", shape: "wide" },

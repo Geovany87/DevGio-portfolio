@@ -33,8 +33,9 @@ export default function CaseStudy() {
             {external
               ? <a className="btn btn-light" href={p.live} {...newTab}>{liveLabel}<span className="sr-only"> ({t.ui.newTab})</span></a>
               : <LLink className="btn btn-light" to={p.live}>{liveLabel}</LLink>}
-            <a className="btn btn-ghost" href={p.repo} {...newTab}>{t.ui.seeCode}<span className="sr-only"> ({t.ui.newTab})</span></a>
+            {p.repo && <a className="btn btn-ghost" href={p.repo} {...newTab}>{t.ui.seeCode}<span className="sr-only"> ({t.ui.newTab})</span></a>}
           </p>
+          {!p.repo && <p>{t.ui.codePrivate}</p>}
         </div>
       </header>
 

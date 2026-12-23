@@ -54,6 +54,7 @@ describe("Contact form", () => {
     const { box, restore } = captureHref();
     renderAt("/contact?topic=job");
     expect(screen.getByLabelText("A job opening")).toBeChecked();
+    expect(screen.getByText(/Tell me about the role and your team/)).toBeInTheDocument();
     await user.type(screen.getByLabelText("Name"), "Ana");
     await user.type(screen.getByLabelText("Email address"), "ana@example.com");
     await user.type(screen.getByLabelText("Message"), "We have a React role.");

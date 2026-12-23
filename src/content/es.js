@@ -18,6 +18,7 @@ const es = {
     viewResume: "Ver currículum",
     downloadPdf: "Descargar currículum (PDF)",
     seeCode: "Ver el código en GitHub",
+    codePrivate: "El código es privado porque es de un proyecto para un cliente. Puedo mostrártelo en una llamada.",
     visitLive: "Visitar el sitio",
     readCase: "Ver el caso completo",
     backToWork: "Todos los trabajos",
@@ -88,11 +89,11 @@ const es = {
         "Empecé a aprender programación por mi cuenta en 2017, con libros, cursos, videotutoriales y documentación oficial. Después completé el Penn LPS Coding Boot Camp de la Universidad de Pensilvania en 2020 y aprobé el examen CompTIA A+ Core 1. Trabajo en español e inglés.",
       ],
       facts: [
-        ["Vivo en", "Filadelfia, PA"],
+        ["Vivo en", "Filadelfia, PA. Abierto a trabajo remoto"],
         ["Estudié en", "Penn LPS Coding Boot Camp, 2020"],
         ["Aprobado", "Examen CompTIA A+ Core 1"],
         ["Idiomas", "Español e inglés"],
-        ["Busco", "Empleo a tiempo completo como desarrollador full stack o front end"],
+        ["Busco", "Empleo a tiempo completo como desarrollador full stack o front end, en Filadelfia o remoto"],
       ],
       stackTitle: "Con qué trabajo",
       credentialsTitle: "Credenciales",
@@ -133,7 +134,7 @@ const es = {
 
   work: {
     title: "Trabajos",
-    lead: "Páginas para clientes reales, en línea hoy, y herramientas de código abierto. Cada caso tiene el sitio, el código y grabaciones de cómo se usa.",
+    lead: "Páginas para clientes reales, en línea hoy, y herramientas de código abierto. Cada caso tiene el sitio y grabaciones de cómo se usa. El trabajo de código abierto enlaza a su código.",
     clientWork: "Trabajo para clientes",
     otherWork: "Código abierto y este sitio",
     goal: "El objetivo",
@@ -145,6 +146,7 @@ const es = {
   contact: {
     title: "Contacto",
     lead: "Cuéntame a qué se dedica tu negocio y qué necesitas. Contesto en un día laborable o menos, en español o en inglés.",
+    leadJob: "Cuéntame del puesto y de tu equipo. Estoy abierto a empleo a tiempo completo en Filadelfia o remoto, y contesto en un día laborable o menos.",
     direct: "O escríbeme directamente a",
     topicLegend: "Te escribo por",
     topics: { business: "Una página web o app para mi negocio", job: "Una oferta de empleo", other: "Otra cosa" },
@@ -180,7 +182,7 @@ const es = {
     title: "Currículum",
     summary: "Desarrollador full stack y front end que construye sitios y apps con React, Next.js y Node.js, en español e inglés, con experiencia en soporte técnico. Examen CompTIA A+ Core 1 aprobado.",
     file: "/Geovany-Cardoza-Resume-ES.pdf",
-    location: "Filadelfia, PA",
+    location: "Filadelfia, PA, o remoto",
     contactLabel: "Contacto",
     skills: "Destrezas",
     projects: "Proyectos seleccionados",
@@ -382,7 +384,7 @@ const es = {
     },
     "/portfolio": {
       title: "Trabajos | Geovany Cardoza Vélez",
-      description: "Trabajo para clientes de Geovany Cardoza Vélez: Maris Nails Studio, Blooming Grace Studio y Blessed Bakes, más DevGio AgentKit. Cada uno con su sitio y código.",
+      description: "Trabajo para clientes de Geovany Cardoza Vélez: Maris Nails Studio, Blooming Grace Studio y Blessed Bakes, más DevGio AgentKit, de código abierto. Cada uno con su enlace.",
     },
     "/plans": {
       title: "Planes y precios | Geovany Cardoza Vélez",
