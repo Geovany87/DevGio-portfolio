@@ -2,7 +2,7 @@
 
 const es = {
   lang: "es",
-  role: "Desarrollador full stack y soporte técnico",
+  role: "Desarrollador full stack",
 
   ui: {
     skip: "Ir al contenido",

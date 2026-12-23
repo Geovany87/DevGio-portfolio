@@ -3,7 +3,7 @@
 
 const en = {
   lang: "en",
-  role: "Full-stack developer and IT support",
+  role: "Full-stack developer",
 
   ui: {
     skip: "Skip to content",
